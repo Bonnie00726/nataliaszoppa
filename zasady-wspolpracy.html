@@ -7,9 +7,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         --bg-color: #ffffff;
         --text-black: #111111;
         --text-gray: #3d3d3d;
-        --text-muted: #787878;
+        --text-muted: #767676;
         --bg-subtle: #fafafa;
-        --border-color: #e8e8e8;
+        --bg-tint: #faf7fd;
+        --border-color: #e6e6e6;
         --gradient: linear-gradient(135deg, #7b2cbf, #f77f00);
         --gradient-horizontal: linear-gradient(90deg, #7b2cbf, #f77f00);
         --accent-purple: #7b2cbf;
@@ -20,7 +21,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     .nowrap { white-space: nowrap; }
 
-    /* ===== HIGHLIGHTER Z ZAWIJANYMI BOCZKAMI (TYLKO W H1) ===== */
+    /* ===== HIGHLIGHTER Z ZAWIJANYMI BOCZKAMI (W H1) ===== */
     .marker-highlight {
         position: relative;
         display: inline-block;
@@ -129,25 +130,42 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         white-space: nowrap;
     }
 
+    /* ===== IZOLACJA MARGINESÓW WEWNĄTRZ PRZEWODNIKA (#ed-guide) ===== */
+    #ed-guide section,
+    #ed-guide h2,
+    #ed-guide h3,
+    #ed-guide h4,
+    #ed-guide p,
+    #ed-guide ul,
+    #ed-guide ol,
+    #ed-guide li,
+    #ed-guide table,
+    #ed-guide label,
+    #ed-guide details,
+    #ed-guide summary {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
     /* ===== UKŁAD REDAKCYJNY: BOCZNY SPIS TREŚCI + KOLUMNA CZYTANIA ===== */
-    .editorial-layout {
-        max-width: 1060px;
+    #ed-guide.editorial-layout {
+        max-width: 1100px;
         margin: 0 auto 100px auto;
         padding: 0 24px;
         display: grid;
-        grid-template-columns: 215px minmax(0, 740px);
-        gap: 68px;
+        grid-template-columns: 220px minmax(0, 780px);
+        gap: 56px;
         justify-content: center;
         align-items: start;
     }
 
     /* Boczny spis treści */
-    .toc-sidebar {
+    #ed-guide .toc-sidebar {
         position: sticky;
         top: 36px;
         padding-top: 4px;
     }
-    .toc-title {
+    #ed-guide .toc-title {
         font-family: 'Mulish', sans-serif;
         font-size: 10.5px;
         font-weight: 800;
@@ -157,16 +175,12 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         margin: 0 0 16px 0;
         padding-left: 14px;
     }
-    .toc-list {
+    #ed-guide .toc-list {
         list-style: none;
-        margin: 0;
         padding: 0;
         border-left: 1px solid var(--border-color);
     }
-    .toc-list li {
-        margin: 0;
-    }
-    .toc-link {
+    #ed-guide .toc-link {
         display: block;
         font-family: 'Mulish', sans-serif;
         font-size: 13px;
@@ -179,15 +193,15 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         line-height: 1.4;
         transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .toc-link.toc-sub {
-        padding-left: 26px;
+    #ed-guide .toc-link.toc-sub {
+        padding: 5px 0 5px 26px;
         font-size: 12px;
         font-weight: 500;
     }
-    .toc-link:hover {
+    #ed-guide .toc-link:hover {
         color: var(--text-black);
     }
-    .toc-link.is-active {
+    #ed-guide .toc-link.is-active {
         color: var(--text-black);
         font-weight: 800;
         border-left: 2px solid transparent;
@@ -195,28 +209,35 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     }
 
     /* Kolumna treści */
-    .editorial-content {
+    #ed-guide .editorial-content {
         min-width: 0;
         font-family: 'Mulish', sans-serif;
         color: var(--text-gray);
         text-align: left;
     }
 
-    .anchor-target {
+    #ed-guide .anchor-target {
         scroll-margin-top: 36px;
     }
 
-    /* ===== RYTM SEKCJI I WSPÓLNA TYPOGRAFIA ===== */
-    .ed-section {
-        padding: 56px 0;
+    /* ===== SYMETRYCZNY RYTM SEKCJI I LINII SEPARACYJNYCH ===== */
+    #ed-guide .ed-section {
+        padding: 48px 0;
         border-top: 1px solid var(--border-color);
     }
-    .ed-section:first-child {
+    #ed-guide .ed-section.is-first {
         padding-top: 0;
         border-top: none;
     }
+    /* Gdy sekcja kończy się własnym pasmem z linią (np. krokami lub wierszem ceny), dolny odstęp przejmuje to pasmo */
+    #ed-guide .ed-section.ends-with-band {
+        padding-bottom: 0;
+    }
+    #ed-guide .ed-section.is-last {
+        padding-bottom: 0;
+    }
 
-    .eyebrow {
+    #ed-guide .eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 10px;
@@ -228,7 +249,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--text-muted);
         margin-bottom: 10px;
     }
-    .eyebrow::before {
+    #ed-guide .eyebrow::before {
         content: '';
         display: inline-block;
         width: 20px;
@@ -237,7 +258,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         border-radius: 2px;
     }
 
-    .ed-h2 {
+    #ed-guide .ed-h2 {
         font-family: 'Lora', serif;
         font-size: clamp(26px, 3.4vw, 34px);
         font-weight: 600;
@@ -247,14 +268,17 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         letter-spacing: -0.3px;
     }
 
-    .ed-lead {
+    #ed-guide .ed-lead {
         font-size: 16px;
         line-height: 1.78;
         color: var(--text-gray);
         margin: 0 0 28px 0;
     }
-    .ed-lead a,
-    .inline-link {
+    #ed-guide .ed-lead.no-bottom {
+        margin-bottom: 0;
+    }
+    #ed-guide .ed-lead a,
+    #ed-guide .inline-link {
         color: var(--text-black);
         font-weight: 700;
         text-decoration: underline;
@@ -262,25 +286,28 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         text-underline-offset: 3px;
         transition: color 0.2s ease, text-decoration-color 0.2s ease;
     }
-    .ed-lead a:hover,
-    .inline-link:hover {
+    #ed-guide .ed-lead a:hover,
+    #ed-guide .inline-link:hover {
         color: var(--accent-purple);
         text-decoration-color: var(--accent-purple);
     }
 
     /* ===== 1. WSTĘP I METAFORA BIZNESOWA ===== */
-    .intro-lead-text p {
+    #ed-guide .intro-lead-text p {
         font-size: 17px;
         line-height: 1.82;
         color: var(--text-black);
         margin: 0 0 14px 0;
     }
-    .intro-story-block {
+    #ed-guide .intro-lead-text p:last-child {
+        margin-bottom: 0;
+    }
+    #ed-guide .intro-story-block {
         position: relative;
         margin-top: 28px;
         padding-left: 26px;
     }
-    .intro-story-block::before {
+    #ed-guide .intro-story-block::before {
         content: '';
         position: absolute;
         left: 0;
@@ -290,37 +317,39 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         background: var(--gradient);
         border-radius: 3px;
     }
-    .intro-story-block h2 {
+    #ed-guide .intro-story-block h2 {
         font-family: 'Lora', serif;
         font-size: 23px;
         color: var(--text-black);
         margin: 0 0 14px 0;
         line-height: 1.35;
     }
-    .intro-story-block p {
+    #ed-guide .intro-story-block p {
         font-size: 15.5px;
         line-height: 1.82;
         margin: 0 0 14px 0;
         color: var(--text-gray);
     }
-    .intro-story-block p:last-child { margin-bottom: 0; }
-    .intro-story-block strong { color: var(--text-black); font-weight: 700; }
-
-    /* ===== 2. ŚCIEŻKA AUTORA — CZYSTA PIONOWA LISTA KROKÓW BEZ KART ===== */
-    .steps-timeline {
-        margin-top: 8px;
+    #ed-guide .intro-story-block p:last-child {
+        margin-bottom: 0;
     }
-    .step-row {
+    #ed-guide .intro-story-block strong {
+        color: var(--text-black);
+        font-weight: 700;
+    }
+
+    /* ===== 2. ŚCIEŻKA AUTORA — RÓWNE ODSTĘPY MIĘDZY LINIAMI ===== */
+    #ed-guide .steps-timeline {
+        margin-top: 28px;
+    }
+    #ed-guide .step-row {
         display: grid;
         grid-template-columns: 42px 1fr;
         gap: 16px;
-        padding: 24px 0;
+        padding: 28px 0;
         border-top: 1px solid var(--border-color);
     }
-    .step-row:last-child {
-        padding-bottom: 0;
-    }
-    .step-num {
+    #ed-guide .step-num {
         font-family: 'Lora', serif;
         font-size: 20px;
         font-weight: 700;
@@ -329,27 +358,26 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
-    .step-body h3 {
+    #ed-guide .step-body h3 {
         font-family: 'Lora', serif;
         font-size: 19.5px;
         color: var(--text-black);
         margin: 0 0 4px 0;
         line-height: 1.3;
     }
-    .step-desc {
+    #ed-guide .step-desc {
         font-size: 14px;
         color: var(--text-muted);
         margin: 0 0 14px 0;
         line-height: 1.55;
     }
 
-    /* Czyste checkboxy na papierze (bez ramek i szarych teł) */
-    .plain-checklist {
+    #ed-guide .plain-checklist {
         display: flex;
         flex-direction: column;
         gap: 10px;
     }
-    .plain-check {
+    #ed-guide .plain-check {
         display: flex;
         align-items: flex-start;
         gap: 11px;
@@ -358,7 +386,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         line-height: 1.62;
         color: var(--text-gray);
     }
-    .plain-check input[type="checkbox"] {
+    #ed-guide .plain-check input[type="checkbox"] {
         appearance: none;
         -webkit-appearance: none;
         width: 17px;
@@ -372,14 +400,14 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         background: #ffffff;
         transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .plain-check:hover input[type="checkbox"] {
-        border-color: var(--text-black);
+    #ed-guide .plain-check:hover input[type="checkbox"] {
+        border-color: var(--accent-purple);
     }
-    .plain-check input[type="checkbox"]:checked {
-        background: var(--text-black);
-        border-color: var(--text-black);
+    #ed-guide .plain-check input[type="checkbox"]:checked {
+        background: var(--accent-purple);
+        border-color: var(--accent-purple);
     }
-    .plain-check input[type="checkbox"]:checked::after {
+    #ed-guide .plain-check input[type="checkbox"]:checked::after {
         content: '';
         position: absolute;
         top: 45%;
@@ -390,82 +418,87 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         border-width: 0 2px 2px 0;
         transform: translate(-50%, -50%) rotate(45deg);
     }
-    .plain-check input[type="checkbox"]:checked + span {
+    #ed-guide .plain-check input[type="checkbox"]:checked + span {
         color: var(--text-muted);
         text-decoration: line-through;
         text-decoration-color: #cccccc;
     }
-    .plain-check strong { color: var(--text-black); }
+    #ed-guide .plain-check strong {
+        color: var(--text-black);
+    }
 
-    .step-jump {
+    #ed-guide .step-jump {
         display: inline-block;
-        margin-top: 12px;
+        margin-top: 14px;
         font-size: 12.5px;
         font-weight: 800;
         color: var(--text-black);
         text-decoration: none;
         letter-spacing: 0.3px;
     }
-    .step-jump:hover { color: var(--accent-purple); }
-
-    /* ===== MOSTEK PRZED USŁUGAMI ===== */
-    .services-bridge {
-        padding: 34px 0 0 0;
-        border-top: 1px solid var(--border-color);
-        margin-bottom: -20px;
+    #ed-guide .step-jump:hover {
+        color: var(--accent-purple);
     }
-    .services-bridge p {
+
+    /* Symetryczny mostek przed usługami (28px nad i 28px pod tekstem) */
+    #ed-guide .services-bridge {
+        padding: 28px 0;
+        border-top: 1px solid var(--border-color);
+    }
+    #ed-guide .services-bridge p {
         font-size: 14.5px;
         color: var(--text-muted);
         line-height: 1.7;
-        margin: 0;
     }
 
-    /* ===== DWUKOLUMNOWE LISTY ZAKRESU (BEZ CZERWIENI I RAMEK) ===== */
-    .scope-cols {
+    /* ===== DWUKOLUMNOWE LISTY ZAKRESU ===== */
+    #ed-guide .scope-cols {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 38px;
-        margin-top: 26px;
+        margin-top: 28px;
     }
-    .scope-col h3 {
+    #ed-guide .scope-col h3 {
         font-family: 'Mulish', sans-serif;
         font-size: 12px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1.4px;
         color: var(--text-black);
-        margin: 0 0 14px 0;
-        padding-bottom: 10px;
+        padding-bottom: 14px;
+        margin: 0 0 20px 0;
         border-bottom: 1px solid var(--border-color);
     }
-    .scope-col.is-excluded h3 {
+    #ed-guide .scope-col.is-excluded h3 {
         color: var(--text-muted);
     }
-    .scope-list {
+    #ed-guide .scope-list {
         list-style: none;
-        margin: 0;
         padding: 0;
     }
-    .scope-list li {
+    #ed-guide .scope-list li {
         position: relative;
         padding-left: 22px;
-        margin-bottom: 11px;
+        margin-bottom: 12px;
         font-size: 14.5px;
         line-height: 1.65;
         color: var(--text-gray);
     }
-    .scope-list li:last-child { margin-bottom: 0; }
-    .scope-list li strong { color: var(--text-black); }
-    .scope-list.list-yes li::before {
+    #ed-guide .scope-list li:last-child {
+        margin-bottom: 0;
+    }
+    #ed-guide .scope-list li strong {
+        color: var(--text-black);
+    }
+    #ed-guide .scope-list.list-yes li::before {
         content: '✓';
         position: absolute;
         left: 0;
         top: 0;
         font-weight: 800;
-        color: var(--text-black);
+        color: var(--accent-purple);
     }
-    .scope-list.list-no li::before {
+    #ed-guide .scope-list.list-no li::before {
         content: '—';
         position: absolute;
         left: 0;
@@ -473,56 +506,68 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--text-muted);
     }
 
-    /* ===== SPOKOJNA NOTATKA REDAKCYJNA Z PASKIEM GRADIENTOWYM ===== */
-    .ed-callout {
+    /* ===== NOTATKI REDAKCYJNE Z PASKIEM GRADIENTOWYM ===== */
+    #ed-guide .ed-callout {
         position: relative;
         margin-top: 32px;
         padding: 4px 0 4px 22px;
     }
-    .ed-callout::before {
+    #ed-guide .ed-callout.is-highlighted {
+        background: var(--bg-tint);
+        padding: 22px 26px 22px 28px;
+        border-radius: 0 12px 12px 0;
+    }
+    #ed-guide .ed-callout::before {
         content: '';
         position: absolute;
         left: 0;
-        top: 2px;
-        bottom: 2px;
-        width: 3px;
+        top: 0;
+        bottom: 0;
+        width: 3.5px;
         background: var(--gradient);
         border-radius: 3px;
     }
-    .ed-callout h4 {
+    #ed-guide .ed-callout h4 {
         font-family: 'Mulish', sans-serif;
         font-size: 15px;
         font-weight: 800;
         color: var(--text-black);
         margin: 0 0 8px 0;
     }
-    .ed-callout p {
+    #ed-guide .ed-callout p {
         font-size: 14.5px;
         line-height: 1.72;
         color: var(--text-gray);
         margin: 0 0 8px 0;
     }
-    .ed-callout p:last-child { margin-bottom: 0; }
-    .ed-callout strong { color: var(--text-black); }
-    .ed-callout ul {
+    #ed-guide .ed-callout p:last-child {
+        margin-bottom: 0;
+    }
+    #ed-guide .ed-callout strong {
+        color: var(--text-black);
+    }
+    #ed-guide .ed-callout ul {
         margin: 10px 0 0 0;
         padding-left: 18px;
         font-size: 14.2px;
         line-height: 1.68;
     }
-    .ed-callout ul li { margin-bottom: 6px; }
-    .ed-callout ul li:last-child { margin-bottom: 0; }
-
-    /* ===== ROZWIJANY PODGLĄD ZRZUTU EKRANU ===== */
-    .ed-details {
-        margin-top: 26px;
-        border-top: 1px solid var(--border-color);
-        border-bottom: 1px solid var(--border-color);
+    #ed-guide .ed-callout ul li {
+        margin-bottom: 6px;
     }
-    .ed-details summary {
+    #ed-guide .ed-callout ul li:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ===== ROZWIJANY PODGLĄD ZRZUTU EKRANU (SYMETRYCZNY ODSTĘP 24PX) ===== */
+    #ed-guide .ed-details {
+        margin-top: 32px;
+        border-top: 1px solid var(--border-color);
+    }
+    #ed-guide .ed-details summary {
         list-style: none;
         cursor: pointer;
-        padding: 14px 0;
+        padding: 24px 0;
         font-size: 14px;
         font-weight: 700;
         color: var(--text-black);
@@ -531,138 +576,146 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         justify-content: space-between;
         gap: 12px;
     }
-    .ed-details summary::-webkit-details-marker { display: none; }
-    .ed-details summary::after {
+    #ed-guide .ed-details summary::-webkit-details-marker { display: none; }
+    #ed-guide .ed-details summary::after {
         content: '+';
         font-size: 18px;
         font-weight: 400;
         color: var(--text-muted);
     }
-    .ed-details[open] summary::after {
+    #ed-guide .ed-details[open] summary::after {
         content: '−';
     }
-    .ed-details-body {
-        padding: 4px 0 20px 0;
+    #ed-guide .ed-details-body {
+        padding: 0 0 28px 0;
     }
-    .ed-details-body img {
+    #ed-guide .ed-details-body img {
         max-width: 100%;
         height: auto;
         border: 1px solid var(--border-color);
         border-radius: 8px;
+        display: block;
     }
 
-    /* ===== PODSEKCJE WEWNĄTRZ REDAKCJI JĘZYKOWEJ (TABELA + ZASADY WORD) ===== */
-    .ed-subsection {
-        margin-top: 40px;
-        padding-top: 34px;
+    /* ===== PODSEKCJE WEWNĄTRZ REDAKCJI JĘZYKOWEJ (REWIZJA + PRACA W WORDZIE) ===== */
+    #ed-guide .ed-subsection {
+        margin-top: 36px;
+        padding-top: 36px;
         border-top: 1px solid var(--border-color);
     }
-    .ed-subsection h3 {
+    #ed-guide .ed-subsection.after-caption {
+        margin-top: 24px;
+    }
+    #ed-guide .ed-subsection h3 {
         font-family: 'Lora', serif;
         font-size: 22px;
         color: var(--text-black);
         margin: 0 0 10px 0;
         line-height: 1.32;
     }
-    .ed-subsection > p {
+    #ed-guide .ed-sublead {
         font-size: 14.8px;
         line-height: 1.72;
         color: var(--text-gray);
-        margin: 0 0 22px 0;
+        margin: 0 0 24px 0;
     }
 
-    /* Lekka tabela typograficzna */
-    .table-scroll {
+    /* Lekka tabela typograficzna z równym światłem nad i pod każdą linią */
+    #ed-guide .table-scroll {
         overflow-x: auto;
     }
-    .ed-table {
+    #ed-guide .ed-table {
         width: 100%;
         border-collapse: collapse;
         text-align: left;
-        border-top: 2px solid var(--text-black);
-        border-bottom: 1px solid var(--text-black);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
     }
-    .ed-table th {
-        padding: 14px 16px 14px 0;
+    #ed-guide .ed-table th {
+        padding: 20px 18px 20px 0;
         font-size: 13.5px;
         font-weight: 800;
         color: var(--text-black);
-        border-bottom: 1px solid var(--text-black);
+        border-bottom: 1px solid #d0d0d0;
         vertical-align: bottom;
         line-height: 1.45;
     }
-    .ed-table th:not(:first-child),
-    .ed-table td:not(:first-child) {
-        padding-left: 16px;
+    #ed-guide .ed-table th:not(:first-child),
+    #ed-guide .ed-table td:not(:first-child) {
+        padding-left: 18px;
     }
-    .th-eyebrow {
+    #ed-guide .th-eyebrow {
         display: block;
         font-size: 10.5px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 1.2px;
-        color: var(--text-muted);
-        margin-bottom: 3px;
+        color: var(--accent-purple);
+        margin-bottom: 4px;
     }
-    .ed-table td {
-        padding: 16px 16px 16px 0;
+    #ed-guide .ed-table td {
+        padding: 20px 18px 20px 0;
         font-size: 14px;
         line-height: 1.65;
         color: var(--text-gray);
         border-bottom: 1px solid var(--border-color);
         vertical-align: top;
     }
-    .ed-table tr:last-child td {
+    #ed-guide .ed-table tr:last-child td {
         border-bottom: none;
     }
-    .ed-table td.row-title {
+    #ed-guide .ed-table td.row-title {
         width: 23%;
         font-weight: 700;
         color: var(--text-black);
     }
-    .ed-table td strong { color: var(--text-black); }
-    .table-caption {
-        font-size: 12.5px;
+    #ed-guide .ed-table td strong {
+        color: var(--text-black);
+    }
+    /* Przypis pod tabelą — równy odstęp od dolnej linii tabeli (24px góra / 24px dół) */
+    #ed-guide .table-caption {
+        font-size: 12.8px;
         color: var(--text-muted);
-        line-height: 1.6;
-        margin: 12px 0 0 0;
+        line-height: 1.65;
+        padding: 24px 0 0 0;
     }
 
-    /* 5 zasad pracy w pliku MS Word */
-    .word-rules {
+    /* 5 zasad pracy w pliku MS Word — każda pozycja równo 22px od górnej i dolnej linii */
+    #ed-guide .word-rules {
         list-style: none;
         padding: 0;
-        margin: 18px 0 0 0;
+        margin-top: 22px;
     }
-    .word-rules li {
+    #ed-guide .word-rules li {
         display: grid;
-        grid-template-columns: 32px 1fr;
+        grid-template-columns: 34px 1fr;
         gap: 10px;
-        padding: 14px 0;
-        border-bottom: 1px solid var(--border-color);
+        padding: 22px 0;
+        border-top: 1px solid var(--border-color);
         font-size: 14.5px;
         line-height: 1.68;
     }
-    .word-rules li:last-child { border-bottom: none; padding-bottom: 0; }
-    .word-rule-num {
+    #ed-guide .word-rule-num {
         font-family: 'Lora', serif;
         font-weight: 700;
-        color: var(--text-muted);
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
     }
-    .word-rules strong.rule-title {
+    #ed-guide .word-rules strong.rule-title {
         color: var(--text-black);
         font-weight: 800;
     }
 
     /* Wzory składu DTP */
-    .dtp-samples {
+    #ed-guide .dtp-samples {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        margin-top: 14px;
+        margin-top: 16px;
         padding-left: 22px;
     }
-    .dtp-sample-tag {
+    #ed-guide .dtp-sample-tag {
         font-size: 11.5px;
         font-weight: 700;
         color: var(--text-gray);
@@ -672,95 +725,111 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         background: var(--bg-subtle);
     }
 
-    /* ===== WIERSZ WYCENY I PRZYCISKÓW POD USŁUGĄ ===== */
-    .service-footer {
+    /* ===== WIERSZ WYCENY I PRZYCISKÓW — W JEDNEJ LINII + RÓWNE 28PX GÓRA/DÓŁ ===== */
+    #ed-guide .service-footer {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 20px;
-        margin-top: 34px;
-        padding-top: 20px;
+        gap: 24px;
+        flex-wrap: nowrap;
+        margin-top: 32px;
+        padding: 28px 0;
         border-top: 1px solid var(--border-color);
-        flex-wrap: wrap;
     }
-    .price-info {
+    /* Gdy poprzedzający element (details lub lista zasad Word) ma już własny dolny padding */
+    #ed-guide .service-footer.flush-top {
+        margin-top: 0;
+    }
+    #ed-guide .price-info {
+        flex: 1 1 auto;
+        min-width: 0;
         font-size: 15.5px;
+        line-height: 1.45;
         color: var(--text-black);
     }
-    .price-info strong {
+    #ed-guide .price-info strong {
         font-weight: 800;
     }
-    .price-sub {
+    #ed-guide .price-sub {
         display: block;
         font-size: 12.5px;
+        line-height: 1.5;
         color: var(--text-muted);
-        margin-top: 2px;
+        margin-top: 3px;
     }
-    .action-links {
+    #ed-guide .action-links {
         display: flex;
         align-items: center;
         gap: 10px;
-        flex-wrap: wrap;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        white-space: nowrap;
     }
-    .btn-outline {
+    #ed-guide .btn-outline {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        box-sizing: border-box;
         padding: 10px 18px;
         border-radius: 8px;
-        border: 1px solid var(--border-color);
+        border: 1px solid #d8d8d8;
         background: #ffffff;
         color: var(--text-black);
         font-family: 'Mulish', sans-serif;
         font-size: 13.5px;
         font-weight: 700;
+        line-height: 1.3;
         text-decoration: none;
         transition: border-color 0.2s ease, color 0.2s ease;
     }
-    .btn-outline:hover {
-        border-color: var(--text-black);
-        color: var(--text-black);
+    #ed-guide .btn-outline:hover {
+        border-color: var(--accent-purple);
+        color: var(--accent-purple);
     }
-    .btn-primary-dark {
+    #ed-guide .btn-gradient {
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        box-sizing: border-box;
         gap: 8px;
         padding: 10px 20px;
         border-radius: 8px;
-        background: var(--text-black);
+        border: 1px solid transparent;
+        background: var(--gradient) border-box;
         color: #ffffff;
         font-family: 'Mulish', sans-serif;
         font-size: 13.5px;
-        font-weight: 700;
+        font-weight: 800;
+        line-height: 1.3;
         text-decoration: none;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+        box-shadow: 0 4px 14px rgba(123, 44, 191, 0.18);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    .btn-primary-dark:hover {
-        background: var(--gradient);
-        color: #ffffff;
+    #ed-guide .btn-gradient:hover {
         transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(123, 44, 191, 0.28);
+        color: #ffffff;
+        opacity: 0.96;
     }
 
-    /* ===== FULL PAKIET — LEKKA OPRAWA Z CIENKĄ LINIĄ W GRADIENCIE ===== */
-    .full-pack-editorial {
-        margin: 12px 0;
-        padding: 40px 38px;
+    /* ===== FULL PAKIET — OPRAWA Z CIENKĄ LINIĄ W GRADIENCIE I SYMETRIĄ 28PX ===== */
+    #ed-guide .full-pack-editorial {
+        padding: 38px 38px;
         border-radius: 14px;
         border: 1.5px solid transparent;
         background:
             linear-gradient(#ffffff, #ffffff) padding-box,
             var(--gradient) border-box;
     }
-    .full-pack-cols {
+    #ed-guide .full-pack-cols {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 34px;
-        margin: 24px 0 28px 0;
-        padding-top: 22px;
+        margin-top: 28px;
+        padding: 28px 0;
         border-top: 1px solid var(--border-color);
     }
-    .full-pack-cols h3 {
+    #ed-guide .full-pack-cols h3 {
         font-family: 'Mulish', sans-serif;
         font-size: 12px;
         font-weight: 800;
@@ -769,87 +838,96 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--text-black);
         margin: 0 0 12px 0;
     }
-    .full-pack-cols ul,
-    .full-pack-cols p {
+    #ed-guide .full-pack-cols ul,
+    #ed-guide .full-pack-cols p {
         font-size: 14.3px;
         line-height: 1.68;
         color: var(--text-gray);
-        margin: 0;
     }
-    .full-pack-cols ul {
+    #ed-guide .full-pack-cols p {
+        margin: 0 0 12px 0;
+    }
+    #ed-guide .full-pack-cols p:last-child {
+        margin-bottom: 0;
+    }
+    #ed-guide .full-pack-cols ul {
         padding-left: 18px;
     }
-    .full-pack-cols ul li {
+    #ed-guide .full-pack-cols ul li {
         margin-bottom: 8px;
     }
-    .full-pack-cols strong { color: var(--text-black); }
-    .btn-gradient {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        background: var(--gradient);
-        color: #ffffff;
-        padding: 11px 22px;
-        border-radius: 8px;
-        font-family: 'Mulish', sans-serif;
-        font-size: 13.5px;
-        font-weight: 800;
-        text-decoration: none;
-        transition: transform 0.2s ease, opacity 0.2s ease;
+    #ed-guide .full-pack-cols ul li:last-child {
+        margin-bottom: 0;
     }
-    .btn-gradient:hover {
-        transform: translateY(-1px);
-        color: #ffffff;
-        opacity: 0.94;
+    #ed-guide .full-pack-cols strong {
+        color: var(--text-black);
+    }
+    #ed-guide .full-pack-editorial .service-footer {
+        margin-top: 0;
+        padding: 28px 0 0 0;
     }
 
-    /* ===== ZASADY ORGANIZACYJNE — CZYSTA SIATKA REDAKCYJNA BEZ IKON ===== */
-    .rules-grid {
+    /* ===== ZASADY ORGANIZACYJNE ===== */
+    #ed-guide .rules-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 28px 40px;
-        margin-top: 12px;
     }
-    .rule-item h3 {
+    #ed-guide .rule-item h3 {
         font-family: 'Lora', serif;
         font-size: 18px;
         color: var(--text-black);
         margin: 0 0 6px 0;
     }
-    .rule-item p {
+    #ed-guide .rule-item p {
         font-size: 14.3px;
         line-height: 1.68;
         color: var(--text-gray);
-        margin: 0;
     }
 
-    /* ===== STOPKA FORMALNA (KOLOFON: UMOWA I PŁATNOŚĆ Z GÓRY) ===== */
-    .formal-closing {
-        margin-top: 48px;
-        padding-top: 28px;
-        border-top: 2px solid transparent;
-        border-image: var(--gradient-horizontal) 1;
+    /* ===== WYRÓŻNIONY BOKS NA GRADIENCIE: UMOWA I PŁATNOŚĆ Z GÓRY ===== */
+    #ed-guide .upfront-gradient-card {
+        margin-top: 44px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        background: var(--gradient);
+        border-radius: 16px;
+        padding: 34px 38px;
+        color: #ffffff;
+        box-shadow: 0 14px 34px rgba(123, 44, 191, 0.2);
     }
-    .formal-closing p {
-        font-size: 15.5px;
-        line-height: 1.75;
-        color: var(--text-gray);
-        margin: 0;
+    #ed-guide .upfront-gradient-card i {
+        font-size: 46px;
+        color: #ffffff;
+        flex-shrink: 0;
     }
-    .formal-closing strong {
-        color: var(--text-black);
+    #ed-guide .upfront-card-body h3 {
+        font-family: 'Lora', serif;
+        font-size: 21px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+    }
+    #ed-guide .upfront-card-body p {
+        font-size: 15px;
+        line-height: 1.68;
+        color: rgba(255, 255, 255, 0.96);
+    }
+    #ed-guide .upfront-card-body strong {
+        color: #ffffff;
         font-weight: 800;
     }
 
     /* ===== RESPONSYWNOŚĆ ===== */
-    @media (max-width: 960px) {
-        .editorial-layout {
+    @media (max-width: 980px) {
+        #ed-guide.editorial-layout {
             grid-template-columns: 1fr;
-            max-width: 760px;
+            max-width: 780px;
             gap: 36px;
         }
-        .toc-sidebar {
+        #ed-guide .toc-sidebar {
             position: sticky;
             top: 0;
             z-index: 900;
@@ -860,8 +938,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             padding: 10px 24px;
             border-bottom: 1px solid var(--border-color);
         }
-        .toc-title { display: none; }
-        .toc-list {
+        #ed-guide .toc-title { display: none; }
+        #ed-guide .toc-list {
             display: flex;
             align-items: center;
             gap: 18px;
@@ -870,26 +948,26 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             white-space: nowrap;
             scrollbar-width: none;
         }
-        .toc-list::-webkit-scrollbar { display: none; }
-        .toc-list li.toc-sub-item { display: none; }
-        .toc-link {
+        #ed-guide .toc-list::-webkit-scrollbar { display: none; }
+        #ed-guide .toc-link,
+        #ed-guide .toc-link.toc-sub {
             padding: 6px 0;
             margin-left: 0;
             border-left: none;
             border-bottom: 2px solid transparent;
             font-size: 12.5px;
         }
-        .toc-link.is-active {
+        #ed-guide .toc-link.is-active {
             border-left: none;
             border-bottom: 2px solid transparent;
             border-image: var(--gradient-horizontal) 1;
         }
-        .anchor-target {
+        #ed-guide .anchor-target {
             scroll-margin-top: 72px;
         }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 720px) {
         .subpage-title { font-size: 30px; }
         .credibility-bar-wrapper { margin-bottom: 32px; }
         .credibility-bar {
@@ -898,21 +976,32 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             gap: 14px;
             padding: 18px 22px;
         }
-        .scope-cols,
-        .full-pack-cols,
-        .rules-grid {
+        #ed-guide .scope-cols,
+        #ed-guide .full-pack-cols,
+        #ed-guide .rules-grid {
             grid-template-columns: 1fr;
             gap: 24px;
         }
-        .full-pack-editorial {
+        #ed-guide .service-footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        #ed-guide .action-links {
+            flex-wrap: wrap;
+        }
+        #ed-guide .full-pack-editorial {
             padding: 28px 22px;
         }
-        .step-row {
+        #ed-guide .step-row {
             grid-template-columns: 32px 1fr;
             gap: 12px;
         }
-        .ed-section {
-            padding: 44px 0;
+        #ed-guide .upfront-gradient-card {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 28px 24px;
+            gap: 16px;
         }
     }
 </style>
@@ -947,7 +1036,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 </div>
 
 <!-- GŁÓWNY UKŁAD REDAKCYJNY -->
-<div class="editorial-layout">
+<div id="ed-guide" class="editorial-layout">
 
     <!-- BOCZNY SPIS TREŚCI -->
     <aside class="toc-sidebar" aria-label="Spis treści przewodnika">
@@ -957,7 +1046,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             <li><a href="#drogowskaz" class="toc-link">Ścieżka autora</a></li>
             <li><a href="#struktura" class="toc-link">01. Redakcja strukturalna</a></li>
             <li><a href="#jezyk" class="toc-link">02. Redakcja językowa</a></li>
-            <li class="toc-sub-item"><a href="#rewizja" class="toc-link toc-sub">Rewizja i praca w Wordzie</a></li>
+            <li><a href="#rewizja" class="toc-link toc-sub">Rewizja po redakcji</a></li>
+            <li><a href="#praca-w-wordzie" class="toc-link toc-sub">Praca w Wordzie</a></li>
             <li><a href="#korekta" class="toc-link">03. Korekta końcowa</a></li>
             <li><a href="#dtp" class="toc-link">04. Skład DTP i e-booki</a></li>
             <li><a href="#full-pakiet" class="toc-link">Full Pakiet wydawniczy</a></li>
@@ -971,7 +1061,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              1. WSTĘP I METAFORA SZEF – MENEDŻER PROJEKTU
         ====================================================== -->
-        <section id="wstep" class="ed-section anchor-target">
+        <section id="wstep" class="ed-section is-first anchor-target">
             <div class="intro-lead-text">
                 <p>Współpraca redaktora i autora opiera się przede wszystkim na dialogu. Brzmi kiczowato? Trochę tak. Ale już tłumaczę, o co w tym naprawdę chodzi.</p>
                 <p>Jeszcze się taki autor nie zdarzył, który napisałby książkę idealną w pierwszym podejściu – i to zupełnie w pojedynkę.</p>
@@ -988,10 +1078,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              2. ŚCIEŻKA AUTORA — PIONOWA LISTA KROKÓW BEZ BOKSÓW
         ====================================================== -->
-        <section id="drogowskaz" class="ed-section anchor-target">
+        <section id="drogowskaz" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Checklista przed kontaktem</span>
             <h2 class="ed-h2">Ścieżka autora – sprawdź swój etap</h2>
-            <p class="ed-lead">Odhacz punkty poniżej, aby szybko ustalić, czego w tej chwili potrzebuje Twój tekst. Bezpłatne arkusze i instrukcje znajdziesz w zakładce <a href="{{ '/oferta.html' | relative_url }}">Oferta</a>.</p>
+            <p class="ed-lead no-bottom">Odhacz punkty poniżej, aby szybko ustalić, czego w tej chwili potrzebuje Twój tekst. Bezpłatne arkusze i instrukcje znajdziesz w zakładce <a href="{{ '/oferta.html' | relative_url }}">Oferta</a>.</p>
 
             <div class="steps-timeline">
                 <!-- KROK 1 -->
@@ -1118,7 +1208,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             </div>
         </section>
 
-        <!-- Kotwica pomocnicza dla odnośników do przeglądu usług -->
+        <!-- Symetryczny mostek przed usługami -->
         <div id="wybor-uslugi" class="services-bridge anchor-target">
             <p>Jeśli potrzebujesz konkretnego etapu prac, poznaj szczegóły czterech pojedynczych usług poniżej. Jeśli wolisz powierzyć książkę kompleksowo od pierwszego szkicu, przejdź od razu do <a href="#full-pakiet" class="inline-link">Full Pakietu wydawniczego</a>.</p>
         </div>
@@ -1126,10 +1216,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              3. USŁUGA 01 — REDAKCJA STRUKTURALNA
         ====================================================== -->
-        <section id="struktura" class="ed-section anchor-target">
+        <section id="struktura" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Usługa 01 • Fundament opowieści</span>
             <h2 class="ed-h2">Redakcja strukturalna</h2>
-            <p class="ed-lead">Szczegółowa analiza całego utworu pod kątem jego kompozycji, logiki przyczynowo-skutkowej oraz konstrukcji narracyjnej. Zabezpiecza fundamenty opowieści przed rozpoczęciem prac nad warstwą językową.</p>
+            <p class="ed-lead no-bottom">Szczegółowa analiza całego utworu pod kątem jego kompozycji, logiki przyczynowo-skutkowej oraz konstrukcji narracyjnej. Zabezpiecza fundamenty opowieści przed rozpoczęciem prac nad warstwą językową.</p>
 
             <div class="scope-cols">
                 <div class="scope-col">
@@ -1166,14 +1256,14 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
             </details>
 
-            <div class="service-footer">
+            <div class="service-footer flush-top">
                 <div class="price-info">
                     Cena orientacyjna: <strong>od <span class="nowrap">150 zł</span></strong>
                     <span class="price-sub">Wycena indywidualna na podstawie objętości i próbek tekstu</span>
                 </div>
                 <div class="action-links">
                     <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20strukturalna" class="btn-primary-dark">Zapytaj o termin</a>
+                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20strukturalna" class="btn-gradient">Zapytaj o termin</a>
                 </div>
             </div>
         </section>
@@ -1181,10 +1271,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              4. USŁUGA 02 — REDAKCJA JĘZYKOWA + REWIZJA + WORD
         ====================================================== -->
-        <section id="jezyk" class="ed-section anchor-target">
+        <section id="jezyk" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Usługa 02 • Najczęściej wybierana</span>
             <h2 class="ed-h2">Redakcja językowa</h2>
-            <p class="ed-lead">Głęboka praca nad warstwą językową tekstów o zamkniętej fabule. Poprawiam i przebudowuję kulejącą składnię, usuwam powtórzenia, kalki językowe oraz niezręczności stylistyczne, dbam o naturalność dialogów, gramatykę, ortografię i interpunkcję. Tam, gdzie zdanie trzeba przepisać, aby było czytelne i poprawne, proponuję jego nowe brzmienie.</p>
+            <p class="ed-lead no-bottom">Głęboka praca nad warstwą językową tekstów o zamkniętej fabule. Poprawiam i przebudowuję kulejącą składnię, usuwam powtórzenia, kalki językowe oraz niezręczności stylistyczne, dbam o naturalność dialogów, gramatykę, ortografię i interpunkcję. Tam, gdzie zdanie trzeba przepisać, aby było czytelne i poprawne, proponuję jego nowe brzmienie.</p>
 
             <div class="scope-cols">
                 <div class="scope-col">
@@ -1208,20 +1298,20 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
             </div>
 
-            <!-- Deklaracja zamkniętej fabuły -->
-            <div id="luki-fabularne" class="ed-callout anchor-target">
-                <h4>Deklaracja zamkniętej fabuły przed startem (płatność z góry)</h4>
-                <p>Pracę rozpoczynam po opłaceniu usługi z góry i nie rozliczam ani nie zwracam części wynagrodzenia wstecz w połowie zlecenia. Dlatego przed podjęciem współpracy przesyłasz próbki z początku, środka i końca książki oraz <strong>jasno deklarujesz, że jesteś pewna/pewny zamkniętej fabuły</strong> i zamawiasz wyłącznie redakcję językową.</p>
+            <!-- Deklaracja zamkniętej fabuły i płatności z góry -->
+            <div id="luki-fabularne" class="ed-callout is-highlighted anchor-target">
+                <h4>Deklaracja zamkniętej fabuły przed startem (umowa i płatność z góry)</h4>
+                <p>Pracę rozpoczynam po podpisaniu umowy i <strong>opłaceniu usługi w 100% z góry</strong> – nie rozliczam ani nie zwracam części wynagrodzenia wstecz w połowie zlecenia. Dlatego przed podjęciem współpracy przesyłasz próbki z początku, środka i końca książki oraz <strong>jasno deklarujesz, że jesteś pewna/pewny zamkniętej fabuły</strong> i zamawiasz wyłącznie redakcję językową.</p>
                 <ul>
                     <li><strong>Masz wątpliwości co do logiki fabuły?</strong> Poinformuj mnie o tym przed podpisaniem umowy – dobierzemy wtedy najpierw <em>Redakcję strukturalną</em> albo ustalimy szerszy pakiet łączony.</li>
                     <li><strong>Co jeśli luki fabularne ujawnią się w trakcie redakcji językowej?</strong> Realizuję zamówioną usługę językową – zauważone nieścisłości fabularne mogę krótko zaznaczyć w komentarzu, ale ich nie naprawiam. Poprawiasz je we własnym zakresie po otrzymaniu pliku.</li>
                 </ul>
             </div>
 
-            <!-- Tabela dwutorowej rewizji -->
+            <!-- Podsekcja 1: Tabela dwutorowej rewizji -->
             <div id="rewizja" class="ed-subsection anchor-target">
                 <h3>Dwie ścieżki po redakcji językowej – jak działa rewizja?</h3>
-                <p>Przy pełnowymiarowych książkach liczba zmian językowych jest tak duża, że rzetelne sprawdzenie poprawek autora wymaga pełnego drugiego czytania. Dlatego przebieg współpracy po odesłaniu pliku zależy od objętości tekstu:</p>
+                <p class="ed-sublead">Przy pełnowymiarowych książkach liczba zmian językowych jest tak duża, że rzetelne sprawdzenie poprawek autora wymaga pełnego drugiego czytania. Dlatego przebieg współpracy po odesłaniu pliku zależy od objętości tekstu:</p>
 
                 <div class="table-scroll">
                     <table class="ed-table">
@@ -1260,8 +1350,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 <p class="table-caption">*<span class="nowrap">1 arkusz</span> wydawniczy = <span class="nowrap">40 000 znaków</span> ze spacjami (ok. <span class="nowrap">22 strony</span> znormalizowane). Rewizja w Ścieżce 1 obejmuje wyłącznie warstwę językową i techniczną zmienionych miejsc.</p>
             </div>
 
-            <!-- Zasady pracy w MS Word -->
-            <div class="ed-subsection">
+            <!-- Podsekcja 2: Zasady pracy w MS Word -->
+            <div id="praca-w-wordzie" class="ed-subsection after-caption anchor-target">
                 <h3>Jak pracujemy na pliku MS Word po redakcji?</h3>
                 <ol class="word-rules">
                     <li>
@@ -1287,14 +1377,14 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </ol>
             </div>
 
-            <div class="service-footer">
+            <div class="service-footer flush-top">
                 <div class="price-info">
                     Cena orientacyjna: <strong>od <span class="nowrap">200 zł</span></strong>
                     <span class="price-sub">Stawka za arkusz dopasowana do stanu językowego próbek tekstu</span>
                 </div>
                 <div class="action-links">
                     <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20jezykowa" class="btn-primary-dark">Wyślij próbki do wyceny</a>
+                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20jezykowa" class="btn-gradient">Wyślij próbki do wyceny</a>
                 </div>
             </div>
         </section>
@@ -1302,10 +1392,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              5. USŁUGA 03 — KOREKTA KOŃCOWA
         ====================================================== -->
-        <section id="korekta" class="ed-section anchor-target">
+        <section id="korekta" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Usługa 03 • Ostateczny szlif</span>
             <h2 class="ed-h2">Korekta końcowa</h2>
-            <p class="ed-lead">Ostatnie, uważne czytanie kontrolne dla tekstów, które są już dopracowane językowo i mają zatwierdzone wszystkie poprawki redakcyjne. Celem jest wyeliminowanie drobnych usterek przed składem lub publikacją.</p>
+            <p class="ed-lead no-bottom">Ostatnie, uważne czytanie kontrolne dla tekstów, które są już dopracowane językowo i mają zatwierdzone wszystkie poprawki redakcyjne. Celem jest wyeliminowanie drobnych usterek przed składem lub publikacją.</p>
 
             <div class="scope-cols">
                 <div class="scope-col">
@@ -1335,7 +1425,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
                 <div class="action-links">
                     <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Korekta" class="btn-primary-dark">Zapytaj o korektę</a>
+                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Korekta" class="btn-gradient">Zapytaj o korektę</a>
                 </div>
             </div>
         </section>
@@ -1343,10 +1433,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <!-- =====================================================
              6. USŁUGA 04 — SKŁAD DTP I E-BOOKI
         ====================================================== -->
-        <section id="dtp" class="ed-section anchor-target">
+        <section id="dtp" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Usługa 04 • Gotowa publikacja</span>
             <h2 class="ed-h2">Skład DTP i e-booki</h2>
-            <p class="ed-lead">Przeniesienie ostatecznie zamkniętego tekstu do profesjonalnej makiety drukarskiej (PDF) oraz plików czytnikowych (EPUB, MOBI) – zawsze wraz z korektą poskładową na gotowych kolumnach. Usługa dla autorów, którzy nie planują już dopisywać scen ani zmieniać brzmienia akapitów.</p>
+            <p class="ed-lead no-bottom">Przeniesienie ostatecznie zamkniętego tekstu do profesjonalnej makiety drukarskiej (PDF) oraz plików czytnikowych (EPUB, MOBI) – zawsze wraz z korektą poskładową na gotowych kolumnach. Usługa dla autorów, którzy nie planują już dopisywać scen ani zmieniać brzmienia akapitów.</p>
 
             <div class="scope-cols">
                 <div class="scope-col">
@@ -1376,7 +1466,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
             </div>
 
-            <div class="ed-callout">
+            <div class="ed-callout is-highlighted">
                 <h4>Zamknięty tekst, drukarnia i licencje</h4>
                 <p><strong>Skład wyłącznie na zamkniętym tekście:</strong> po przeniesieniu pliku do programu graficznego nie dopisujemy scen i nie zmieniamy brzmienia akapitów. Duże zmiany treściowe w trakcie DTP oznaczają złamanie książki od nowa (płatne jak nowy skład).</p>
                 <p><strong>Druk i materiały:</strong> dostarczam pliki gotowe pod specyfikację wybranej drukarni, ale nie pośredniczę w zlecaniu druku fizycznego. Do własnych grafik i niestandardowych fontów musisz posiadać ważną <strong>licencję komercyjną</strong>.</p>
@@ -1389,19 +1479,19 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
                 <div class="action-links">
                     <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Sklad%20DTP" class="btn-primary-dark">Zapytaj o skład</a>
+                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Sklad%20DTP" class="btn-gradient">Zapytaj o skład</a>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================
-             7. FULL PAKIET WYDAWNICZY (POD POJEDYNCZYMI USŁUGAMI)
+             7. FULL PAKIET WYDAWNICZY
         ====================================================== -->
         <section id="full-pakiet" class="ed-section anchor-target">
             <div class="full-pack-editorial">
                 <span class="eyebrow">Kompleksowa opieka • Tryb wydawniczy</span>
                 <h2 class="ed-h2">Full Pakiet: od redakcji strukturalnej po gotową książkę</h2>
-                <p class="ed-lead" style="margin-bottom: 0;">Pełny proces wydawniczy stworzony dla osób, które napisały książkę, ale nie chcą oddawać jej beta-czytelnikom ani pokazywać surowego tekstu przypadkowym osobom – wolą od pierwszego kroku pracować bezpośrednio z profesjonalistką. To dłuższa, uporządkowana współpraca obejmująca kolejno fabułę, język, korektę oraz (opcjonalnie) skład.</p>
+                <p class="ed-lead no-bottom">Pełny proces wydawniczy stworzony dla osób, które napisały książkę, ale nie chcą oddawać jej beta-czytelnikom ani pokazywać surowego tekstu przypadkowym osobom – wolą od pierwszego kroku pracować bezpośrednio z profesjonalistką. To dłuższa, uporządkowana współpraca obejmująca kolejno fabułę, język, korektę oraz (opcjonalnie) skład.</p>
 
                 <div class="full-pack-cols">
                     <div>
@@ -1415,27 +1505,28 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                     </div>
                     <div>
                         <h3>Dla kogo tak, a dla kogo nie</h3>
-                        <p style="margin-bottom: 12px;"><strong>Kto skorzysta najbardziej:</strong> autorzy chcący przejść całą drogę wydawniczą w jednym miejscu, a także osoby, które już na starcie wiedzą, że ich tekst wymaga jednoczesnego uporządkowania fabuły i głębokiej redakcji językowej.</p>
+                        <p><strong>Kto skorzysta najbardziej:</strong> autorzy chcący przejść całą drogę wydawniczą w jednym miejscu, a także osoby, które już na starcie wiedzą, że ich tekst wymaga jednoczesnego uporządkowania fabuły i głębokiej redakcji językowej.</p>
                         <p><strong>Kto nie skorzysta:</strong> osoby liczące na ekspresowe wydanie książki w dwa tygodnie – pełny tryb wydawniczy wymaga czasu na pracę własną autora po etapie strukturalnym oraz przerwy przed korektą.</p>
                     </div>
                 </div>
 
-                <div class="service-footer" style="margin-top: 0;">
+                <div class="service-footer">
                     <div class="price-info">
-                        <span class="price-sub" style="font-size: 13.5px;">Szczegółowe zasady wyceny pakietowej znajdziesz w zakładce Cennik lub otrzymasz w odpowiedzi na zapytanie.</span>
+                        Wycena: <strong>indywidualna wycena pakietowa</strong>
+                        <span class="price-sub">Szczegółowe zasady znajdziesz w Cenniku lub otrzymasz w odpowiedzi na zapytanie</span>
                     </div>
                     <div class="action-links">
                         <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                        <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Full%20Pakiet%20Wydawniczy" class="btn-gradient">Zapytaj o Full Pakiet →</a>
+                        <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Full%20Pakiet%20Wydawniczy" class="btn-gradient">Zapytaj o Full Pakiet</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- =====================================================
-             8. ZASADY ORGANIZACYJNE + UMOWA I PŁATNOŚĆ Z GÓRY
+             8. ZASADY ORGANIZACYJNE + WYRÓŻNIONY BOKS UMOWY I PŁATNOŚCI Z GÓRY
         ====================================================== -->
-        <section id="organizacja" class="ed-section anchor-target" style="padding-bottom: 0;">
+        <section id="organizacja" class="ed-section is-last anchor-target">
             <span class="eyebrow">Kwestie organizacyjne</span>
             <h2 class="ed-h2">Co warto wiedzieć wcześniej?</h2>
             <p class="ed-lead">Stałe zasady współpracy obowiązujące przy każdej pojedynczej usłudze oraz w Full Pakiecie.</p>
@@ -1467,9 +1558,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
             </div>
 
-            <!-- DOMKNIĘCIE FORMALNE -->
-            <div class="formal-closing">
-                <p><strong>Umowa i płatność z góry.</strong> Nie rozpoczynam pracy bez podpisanej umowy (elektronicznie przez profil zaufany) oraz opłaconej faktury. To przejrzysty standard, który zabezpiecza obie strony i rezerwuje czas wyłącznie dla Twojego projektu.</p>
+            <!-- WYRÓŻNIONY BOKS NA GRADIENCIE: UMOWA I PŁATNOŚĆ Z GÓRY -->
+            <div class="upfront-gradient-card">
+                <i class="las la-file-contract"></i>
+                <div class="upfront-card-body">
+                    <h3>Umowa i 100% płatności z góry przed startem prac</h3>
+                    <p>Nie rozpoczynam pracy nad tekstem bez <strong>podpisanej umowy</strong> (elektronicznie przez profil zaufany) oraz <strong>opłaconej z góry faktury</strong>. To przejrzysty standard, który zabezpiecza obie strony i rezerwuje termin w kalendarzu wyłącznie dla Twojego projektu.</p>
+                </div>
             </div>
         </section>
 
@@ -1478,7 +1573,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
 <script>
     (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+        var links = Array.prototype.slice.call(document.querySelectorAll('#ed-guide .toc-link'));
         var targets = links
             .map(function (link) {
                 var id = link.getAttribute('href');
@@ -1489,11 +1584,12 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         if (!targets.length) return;
 
         function updateActiveLink() {
-            var scrollPos = window.scrollY + 140;
+            var triggerLine = window.scrollY + 150;
             var currentId = targets[0].id;
 
             for (var i = 0; i < targets.length; i++) {
-                if (targets[i].offsetTop <= scrollPos) {
+                var elTop = targets[i].getBoundingClientRect().top + window.scrollY;
+                if (elTop <= triggerLine) {
                     currentId = targets[i].id;
                 }
             }
@@ -1505,6 +1601,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         }
 
         window.addEventListener('scroll', updateActiveLink, { passive: true });
+        window.addEventListener('resize', updateActiveLink, { passive: true });
         updateActiveLink();
     })();
 </script>
