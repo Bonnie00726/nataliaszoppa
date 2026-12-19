@@ -1,30 +1,31 @@
 ---
 layout: default
-title: Zasady współpracy - Przewodnik
+title: Zasady współpracy i szczegóły pakietów - Przewodnik
 ---
 <style>
     :root {
         --bg-color: #ffffff;
         --text-black: #111111;
-        --text-gray: #444444; 
+        --text-gray: #444444;
         --text-muted: #888888;
-        --bg-muted: #f4f5f6; 
+        --bg-muted: #f4f5f6;
         --border-color: #eaeaea;
         --gradient: linear-gradient(135deg, #7b2cbf, #f77f00);
         --accent-purple: #7b2cbf;
         --radius-lg: 16px;
     }
 
+    html { scroll-behavior: smooth; }
     body { background-color: #ffffff; }
 
     /* ===== NAGŁÓWEK PODSTRONY ===== */
     .subpage-header {
         text-align: center;
-        padding: 80px 20px 40px 20px;
+        padding: 70px 20px 35px 20px;
         max-width: 1000px;
         margin: 0 auto;
     }
-    
+
     .breadcrumbs {
         font-family: 'Mulish', sans-serif;
         font-size: 11px;
@@ -32,24 +33,26 @@ title: Zasady współpracy - Przewodnik
         text-transform: uppercase;
         letter-spacing: 2px;
         color: var(--text-muted);
-        margin-bottom: 25px;
+        margin-bottom: 24px;
         display: flex;
         justify-content: center;
         align-items: center;
         gap: 10px;
+        flex-wrap: wrap;
     }
+    .breadcrumbs a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .breadcrumbs a:hover { color: var(--accent-purple); }
     .breadcrumbs span { color: var(--accent-purple); }
-    
+
     .subpage-title {
         font-family: 'Lora', serif;
         font-size: clamp(32px, 5vw, 48px);
         color: var(--text-black);
         margin-bottom: 20px;
-        line-height: 1.3;
+        line-height: 1.25;
         letter-spacing: -0.5px;
     }
 
-    /* PASTELOWY MARKER Z KURESYWĄ W TYTULE */
     .title-highlight {
         position: relative;
         display: inline-block;
@@ -62,7 +65,7 @@ title: Zasady współpracy - Przewodnik
     .title-highlight::before {
         content: '';
         position: absolute;
-        inset: 4px -5px -2px -5px; 
+        inset: 4px -5px -2px -5px;
         z-index: -1;
         background: linear-gradient(90deg, #e4cbf9 0%, #eedcf9 50%, #e4cbf9 100%);
         border-radius: 4px 8px 4px 8px;
@@ -73,15 +76,15 @@ title: Zasady współpracy - Przewodnik
         font-family: 'Mulish', sans-serif;
         font-size: 16px;
         color: var(--text-gray);
-        max-width: 700px;
+        max-width: 720px;
         margin: 0 auto;
-        line-height: 1.6;
+        line-height: 1.7;
     }
 
-   /* ===== CREDIBILITY BAR (Czarna pigułka z gradientowymi ikonami) ===== */
+    /* ===== CREDIBILITY BAR (SECURITY BADGE) ===== */
     .credibility-pill-wrapper {
         text-align: center;
-        margin-bottom: 80px;
+        margin-bottom: 45px;
         padding: 0 20px;
     }
     .credibility-pill {
@@ -101,7 +104,7 @@ title: Zasady współpracy - Przewodnik
         gap: 10px;
     }
     .cred-item i {
-        font-size: 20px; /* Lekko powiększyłem z 18px, żeby gradient był lepiej widoczny */
+        font-size: 20px;
         background: var(--gradient);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -115,166 +118,774 @@ title: Zasady współpracy - Przewodnik
         color: #ffffff;
     }
 
-    /* ===== SEKCJA: WSTĘP (Metafora biznesowa) ===== */
-    .intro-section {
-        max-width: 900px; /* Poszerzone */
-        margin: 0 auto 80px auto;
+    /* ===== PRZYPIĘTY SPIS TREŚCI (STICKY NAV) ===== */
+    .sticky-toc-wrapper {
+        position: sticky;
+        top: 12px;
+        z-index: 900;
         padding: 0 20px;
+        margin-bottom: 65px;
+    }
+    .sticky-toc {
+        max-width: 1040px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: 100px;
+        padding: 10px 16px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .toc-pill {
+        font-family: 'Mulish', sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text-gray);
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        padding: 8px 15px;
+        border-radius: 100px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+    .toc-pill:hover, .toc-pill.active {
+        background: var(--text-black);
+        color: #ffffff;
+        border-color: var(--text-black);
+    }
+
+    /* ===== KONTENERY I NAGŁÓWKI SEKCJI ===== */
+    .guide-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .anchor-target {
+        scroll-margin-top: 95px;
+    }
+
+    .section-block {
+        margin-bottom: 90px;
+    }
+
+    .section-tag {
+        display: inline-block;
+        font-family: 'Mulish', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent-purple);
+        margin-bottom: 10px;
+    }
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .section-heading h2 {
+        font-family: 'Lora', serif;
+        font-size: clamp(26px, 4vw, 36px);
+        color: var(--text-black);
+        margin: 0 0 14px 0;
+        line-height: 1.3;
+    }
+    .section-heading p {
+        font-family: 'Mulish', sans-serif;
+        font-size: 15.5px;
+        color: var(--text-gray);
+        max-width: 720px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    /* ===== WSTĘP: METAFORA BIZNESOWA ===== */
+    .intro-section {
+        max-width: 900px;
+        margin: 0 auto 80px auto;
         font-family: 'Mulish', sans-serif;
         font-size: 16px;
         line-height: 1.8;
         color: var(--text-gray);
         text-align: center;
     }
-    .intro-section p { margin-bottom: 20px; }
+    .intro-section p { margin-bottom: 18px; }
     .intro-section strong { color: var(--text-black); font-weight: 700; }
-    
+
     .intro-highlight-box {
         background: var(--bg-muted);
         border: 1px solid var(--border-color);
         border-radius: var(--radius-lg);
-        padding: 40px;
-        margin-top: 50px;
+        padding: 38px 40px;
+        margin-top: 35px;
         text-align: left;
     }
     .intro-highlight-box h3 {
         font-family: 'Lora', serif;
         font-size: 24px;
         color: var(--text-black);
+        margin-top: 0;
         margin-bottom: 15px;
     }
 
-    /* ===== SEKCJA: KROK PO KROKU (Z CYFRĄ W TLE) ===== */
-    .steps-section {
-        max-width: 900px; /* Poszerzone */
-        margin: 0 auto 100px auto;
-        padding: 0 20px;
-    }
-    
-    .section-heading {
-        text-align: center;
-        margin-bottom: 80px;
-    }
-    .section-heading h2 {
-        font-family: 'Lora', serif;
-        font-size: 34px;
-        color: var(--text-black);
-    }
-
-    .process-step {
+    /* ===== DROGOWSKAZ AUTORA (TIMELINE + CHECKLISTA) ===== */
+    .timeline {
         position: relative;
-        margin-bottom: 90px;
-        padding-left: 20px; 
+        padding-left: 48px;
+        max-width: 860px;
+        margin: 0 auto;
+    }
+    .timeline::before {
+        content: '';
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 14px;
+        width: 2px;
+        background: var(--border-color);
         z-index: 1;
     }
-    
-    .step-bg-number {
+    .timeline-step {
+        position: relative;
+        margin-bottom: 28px;
+        text-align: left;
+    }
+    .timeline-step:last-child { margin-bottom: 0; }
+    .step-marker {
         position: absolute;
-        top: -65px;
-        left: -35px;
+        left: -48px;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        background: #ffffff;
+        border: 2px solid var(--accent-purple);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         font-family: 'Mulish', sans-serif;
-        font-size: 220px;
         font-weight: 800;
-        color: #f0f1f3; 
-        z-index: -1;
-        line-height: 0.75;
-        user-select: none;
+        font-size: 14px;
+        color: var(--accent-purple);
+        z-index: 2;
     }
-
-    .step-content h3 {
-        font-family: 'Mulish', sans-serif;
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--text-black);
-        margin-bottom: 15px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
+    .timeline-box {
+        background: var(--bg-muted);
+        border-radius: 14px;
+        padding: 24px 28px;
+        border: 1px solid var(--border-color);
     }
-    
-    .step-content p, .step-content ul {
+    .timeline-box.step-final {
+        border: 2px solid var(--accent-purple);
+        background: #fdfbfb;
+    }
+    .timeline-box h3 {
         font-family: 'Lora', serif;
-        font-size: 18px;
-        color: var(--text-gray);
-        line-height: 1.85;
-        margin-bottom: 20px;
+        font-size: 21px;
+        margin: 0 0 8px 0;
+        color: var(--text-black);
+        display: flex;
+        align-items: center;
+        gap: 10px;
     }
-    .step-content p:last-child { margin-bottom: 0; }
-    
-    .step-content ul {
-        padding-left: 20px;
-    }
-    .step-content ul li {
-        margin-bottom: 10px;
-    }
-
-    .step-benefit, .step-warning {
+    .timeline-desc {
         font-family: 'Mulish', sans-serif;
-        margin-top: 25px;
-        padding: 20px 25px;
-        border-radius: 8px;
-        font-size: 15px;
+        font-size: 14px;
+        color: var(--text-gray);
+        margin-bottom: 18px;
         line-height: 1.6;
     }
-    .step-benefit {
-        background: rgba(123, 44, 191, 0.05);
-        border-left: 3px solid var(--accent-purple);
-        color: var(--text-black);
+    .checklist {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
-    .step-warning {
-        background: #FFF5F5;
-        border-left: 3px solid #E53E3E;
-        color: #991B1B;
+    .check-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        cursor: pointer;
+        padding: 13px 16px;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        margin: 0;
+    }
+    .check-item:hover { border-color: var(--accent-purple); }
+    .check-item input[type="checkbox"] {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 22px;
+        height: 22px;
+        border: 2px solid #cccccc;
+        border-radius: 6px;
+        margin-top: 2px;
+        cursor: pointer;
+        position: relative;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+        background: #ffffff;
+    }
+    .check-item input[type="checkbox"]:checked {
+        background-color: var(--accent-purple);
+        border-color: var(--accent-purple);
+    }
+    .check-item input[type="checkbox"]:checked::after {
+        content: '';
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        width: 6px;
+        height: 11px;
+        border: solid #ffffff;
+        border-width: 0 2.5px 2.5px 0;
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .check-text {
+        font-family: 'Mulish', sans-serif;
+        font-size: 13.5px;
+        color: var(--text-black);
+        line-height: 1.55;
+    }
+    .check-text strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 14px;
+    }
+    .check-item:has(input[type="checkbox"]:checked) {
+        background: rgba(243, 229, 245, 0.5);
+        border-color: rgba(107, 53, 200, 0.3);
+    }
+    .check-item:has(input[type="checkbox"]:checked) .check-text strong {
+        color: var(--accent-purple);
     }
 
-    /* ===== SEKCJA: ZASADY WSPÓŁPRACY (Szare tło) ===== */
+    /* ===== KARTY PAKIETÓW (SZCZEGÓŁY OFERTY) ===== */
+    .package-panel {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        margin-bottom: 75px;
+        position: relative;
+    }
+    .package-panel::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--gradient);
+    }
+    .package-inner {
+        padding: 44px 42px;
+    }
+    .package-header {
+        margin-bottom: 28px;
+        text-align: left;
+    }
+    .package-header h2 {
+        font-family: 'Lora', serif;
+        font-size: clamp(26px, 3.5vw, 34px);
+        color: var(--text-black);
+        margin: 4px 0 14px 0;
+        line-height: 1.25;
+    }
+    .package-header p {
+        font-family: 'Mulish', sans-serif;
+        font-size: 15.5px;
+        color: var(--text-gray);
+        line-height: 1.75;
+        margin: 0;
+    }
+
+    /* DWIE KOLUMNY: CO OBEJMUJE / CZEGO NIE OBEJMUJE */
+    .split-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 26px;
+    }
+    .split-box {
+        padding: 26px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        background: #ffffff;
+        text-align: left;
+    }
+    .split-box.scope-included {
+        background: rgba(243, 229, 245, 0.35);
+        border-color: rgba(107, 53, 200, 0.2);
+    }
+    .split-box.scope-included h4 { color: var(--accent-purple); }
+    .split-box.scope-excluded {
+        background: #FFF5F5;
+        border-color: #FAD4D4;
+    }
+    .split-box.scope-excluded h4 { color: #C53030; }
+    .split-box.scope-neutral {
+        background: var(--bg-muted);
+        border-color: var(--border-color);
+    }
+    .split-box.scope-neutral h4 { color: var(--text-black); }
+
+    .split-box h4 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Mulish', sans-serif;
+        font-size: 14.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0 0 16px 0;
+    }
+    .split-box ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .split-box ul li {
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        color: var(--text-gray);
+        margin-bottom: 10px;
+        position: relative;
+        padding-left: 22px;
+        line-height: 1.6;
+    }
+    .split-box ul li:last-child { margin-bottom: 0; }
+    .split-box ul li strong { color: var(--text-black); }
+    .split-box.scope-included ul li::before,
+    .split-box.scope-neutral ul li::before {
+        content: '\f00c';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        left: 0;
+        top: 3px;
+        font-size: 12px;
+        color: var(--accent-purple);
+    }
+    .split-box.scope-neutral ul li::before { color: var(--text-black); }
+    .split-box.scope-excluded ul li::before {
+        content: '\f00d';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        position: absolute;
+        left: 1px;
+        top: 3px;
+        font-size: 12px;
+        color: #C53030;
+    }
+
+    /* TABELA DWUTOROWEJ REWIZJI */
+    .table-subsection {
+        margin-top: 36px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border-color);
+        text-align: left;
+    }
+    .table-subsection h3 {
+        font-family: 'Lora', serif;
+        font-size: 24px;
+        color: var(--text-black);
+        margin: 0 0 10px 0;
+    }
+    .table-subsection > p {
+        font-family: 'Mulish', sans-serif;
+        font-size: 14.5px;
+        color: var(--text-gray);
+        line-height: 1.7;
+        margin: 0 0 22px 0;
+    }
+
+    .comparison-table-wrap {
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+    }
+    .revision-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Mulish', sans-serif;
+        text-align: left;
+        background: #ffffff;
+    }
+    .revision-table th {
+        background: #111111;
+        color: #ffffff;
+        padding: 18px 20px;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        vertical-align: top;
+    }
+    .revision-table th span.th-badge {
+        display: inline-block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        border-radius: 100px;
+        background: rgba(255,255,255,0.14);
+        margin-bottom: 6px;
+    }
+    .revision-table th.highlight-col {
+        background: #221338;
+    }
+    .revision-table td {
+        padding: 16px 20px;
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.65;
+        border-bottom: 1px solid var(--border-color);
+        vertical-align: top;
+    }
+    .revision-table tr:last-child td { border-bottom: none; }
+    .revision-table td.row-label {
+        font-weight: 700;
+        color: var(--text-black);
+        background: #fafbfc;
+        width: 22%;
+    }
+    .revision-table td strong { color: var(--text-black); }
+    .table-footnote {
+        font-family: 'Mulish', sans-serif;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 12px;
+        line-height: 1.6;
+    }
+
+    /* BOKSY INFORMACYJNE, ZASADA STOP I DOSTAWA */
+    .callout-box {
+        padding: 22px 24px;
+        margin-top: 26px;
+        border-radius: 14px;
+        border: 1px solid rgba(107, 53, 200, 0.22);
+        background: rgba(243, 229, 245, 0.35);
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--text-gray);
+        text-align: left;
+    }
+    .callout-box h4 {
+        font-family: 'Mulish', sans-serif;
+        font-size: 15.5px;
+        font-weight: 800;
+        color: var(--text-black);
+        margin: 0 0 8px 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .callout-box p { margin: 0 0 10px 0; }
+    .callout-box p:last-child { margin-bottom: 0; }
+    .callout-box ul { margin: 10px 0 0 0; padding-left: 20px; }
+    .callout-box ul li { margin-bottom: 8px; }
+    .callout-box strong { color: var(--text-black); }
+    .callout-box a { color: var(--accent-purple); font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(123, 44, 191, 0.35); }
+
+    .callout-box.warning {
+        background: #FFF5F5;
+        border-color: #FAD4D4;
+    }
+    .callout-box.warning h4,
+    .callout-box.warning strong { color: #991B1B; }
+
+    .delivery-box {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        background: var(--bg-muted);
+        padding: 22px 24px;
+        border-radius: 14px;
+        margin-top: 28px;
+        border: 1px solid var(--border-color);
+        text-align: left;
+    }
+    .delivery-box > i {
+        font-size: 28px;
+        color: var(--accent-purple);
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    .delivery-title {
+        display: block;
+        font-family: 'Mulish', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--text-black);
+        margin-bottom: 6px;
+    }
+    .delivery-box p {
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        color: var(--text-gray);
+        margin: 0;
+        line-height: 1.65;
+    }
+
+    .feature-banner-dark {
+        background: #111111;
+        color: #ffffff;
+        padding: 22px 26px;
+        margin: 26px 0;
+        border-radius: 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        text-align: left;
+    }
+    .feature-banner-dark > i {
+        font-size: 28px;
+        color: #f77f00;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    .feature-banner-dark h4 {
+        margin: 0 0 6px 0;
+        color: #ffffff;
+        font-family: 'Mulish', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .feature-banner-dark p {
+        margin: 0;
+        color: rgba(255, 255, 255, 0.85);
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+    .feature-banner-dark strong { color: #ffffff; }
+
+    /* LISTA NUMEROWANA WERYFIKACJI PLIKU */
+    .tech-steps-list {
+        list-style: none;
+        padding: 0;
+        margin: 18px 0 0 0;
+        display: grid;
+        gap: 14px;
+    }
+    .tech-steps-list li {
+        background: #fafbfc;
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 20px;
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        color: var(--text-gray);
+        line-height: 1.65;
+    }
+    .tech-steps-list li strong {
+        color: var(--text-black);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14.5px;
+    }
+
+    /* PRZYKŁAD ZRZUTU Z KOMENTARZAMI I WZORY DTP */
+    .image-example-wrap {
+        margin-top: 26px;
+        text-align: center;
+    }
+    .image-example-label {
+        font-family: 'Mulish', sans-serif;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--text-black);
+    }
+    .image-example-wrap img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .dtp-template-picker {
+        background: #ffffff;
+        border: 1px solid var(--border-color);
+        padding: 14px 16px;
+        border-radius: 10px;
+        margin-top: 16px;
+    }
+    .dtp-template-picker-title {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--text-black);
+        font-family: 'Mulish', sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+    }
+    .dtp-template-btns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .dtp-template-btn {
+        border: 1px solid var(--border-color);
+        color: var(--text-black);
+        padding: 6px 14px;
+        border-radius: 100px;
+        text-decoration: none;
+        font-family: 'Mulish', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        background: #fafbfc;
+        transition: all 0.18s ease;
+    }
+    .dtp-template-btn:hover {
+        border-color: var(--accent-purple);
+        background: #f3e5f5;
+        color: var(--accent-purple);
+    }
+
+    /* STOPKA PAKIETU Z CENĄ I PRZYCISKIEM */
+    .package-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding: 22px 42px;
+        background: #fafbfc;
+        border-top: 1px solid var(--border-color);
+        flex-wrap: wrap;
+    }
+    .package-price {
+        font-family: 'Mulish', sans-serif;
+        font-size: 17px;
+        color: var(--text-black);
+        text-align: left;
+    }
+    .package-price strong {
+        font-weight: 800;
+        color: var(--accent-purple);
+    }
+    .package-price-sub {
+        display: block;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+    .package-cta-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+    .btn-dark-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--text-black);
+        color: #ffffff;
+        padding: 12px 24px;
+        border-radius: 100px;
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .btn-dark-pill:hover {
+        background: var(--accent-purple);
+        color: #ffffff;
+        transform: translateY(-2px);
+    }
+    .btn-light-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #ffffff;
+        color: var(--text-black);
+        border: 1px solid var(--border-color);
+        padding: 12px 22px;
+        border-radius: 100px;
+        font-family: 'Mulish', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+    .btn-light-pill:hover {
+        border-color: var(--accent-purple);
+        color: var(--accent-purple);
+    }
+
+    /* ===== SEKCJA: ZASADY WSPÓŁPRACY (SZARE TŁO) ===== */
     .rules-wrapper {
         background-color: var(--bg-muted);
-        padding: 80px 20px;
-        margin-top: 60px;
+        padding: 85px 20px;
+        margin-top: 40px;
     }
     .rules-container {
-        max-width: 1000px; /* Poszerzone */
+        max-width: 1000px;
         margin: 0 auto;
     }
     .rules-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 30px;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 28px;
     }
     .rule-box {
         background: #ffffff;
         border: 1px solid var(--border-color);
         border-radius: var(--radius-lg);
-        padding: 40px;
-        transition: transform 0.3s ease;
+        padding: 36px 32px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        text-align: left;
     }
-    .rule-box:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .rule-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
     .rule-icon {
-        width: 50px; height: 50px;
+        width: 50px;
+        height: 50px;
         background: rgba(123, 44, 191, 0.08);
         border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: var(--accent-purple);
         font-size: 24px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
     }
     .rule-box h4 {
         font-family: 'Lora', serif;
         font-size: 20px;
         color: var(--text-black);
-        margin-bottom: 12px;
+        margin: 0 0 10px 0;
     }
     .rule-box p {
         font-family: 'Mulish', sans-serif;
-        font-size: 15px;
+        font-size: 14.5px;
         color: var(--text-gray);
-        line-height: 1.6;
+        line-height: 1.65;
+        margin: 0;
     }
 
-   /* ===== SEKCJA: PŁATNOŚĆ I UMOWA (Białe tło, Gradientowy Box) ===== */
+    /* ===== SEKCJA: PŁATNOŚĆ I UMOWA (GRADIENTOWY BOX) ===== */
     .warning-section {
         background-color: #ffffff;
-        padding: 100px 40px; /* Teraz jest idealnie wyśrodkowane w pionie */
+        padding: 90px 20px;
     }
     .warning-container {
         max-width: 1000px;
@@ -284,173 +895,66 @@ title: Zasady współpracy - Przewodnik
         display: flex;
         gap: 30px;
         align-items: center;
-        background: var(--gradient); /* Gradient by mocno się wyróżniał */
+        background: var(--gradient);
         border-radius: var(--radius-lg);
-        padding: 45px;
+        padding: 44px;
         box-shadow: 0 15px 30px rgba(123, 44, 191, 0.25);
         color: #ffffff;
+        text-align: left;
     }
-    .warning-card i { 
-        font-size: 54px; 
-        color: #ffffff; 
+    .warning-card i {
+        font-size: 52px;
+        color: #ffffff;
         flex-shrink: 0;
     }
-    .warning-card p { 
-        font-family: 'Mulish', sans-serif; 
-        font-size: 17px; 
-        color: #ffffff; 
-        margin: 0; 
-        line-height: 1.6; 
+    .warning-card p {
+        font-family: 'Mulish', sans-serif;
+        font-size: 16.5px;
+        color: #ffffff;
+        margin: 0;
+        line-height: 1.65;
     }
     .warning-card strong {
         font-weight: 800;
-        letter-spacing: 0.5px;
+        letter-spacing: 0.3px;
     }
 
     /* RESPONSIVE */
+    @media (max-width: 860px) {
+        .split-grid { grid-template-columns: 1fr; }
+        .package-inner { padding: 30px 22px; }
+        .package-footer { padding: 20px 22px; flex-direction: column; align-items: flex-start; }
+        .sticky-toc { border-radius: 18px; padding: 10px; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+    }
     @media (max-width: 768px) {
         .subpage-title { font-size: 32px; }
-        .credibility-pill { gap: 20px; padding: 15px 20px; flex-direction: column; align-items: flex-start; border-radius: 20px; width: 100%; max-width: 300px; margin: 0 auto 60px auto; }
-        
-        .process-step { padding-left: 10px; margin-bottom: 60px; }
-        .step-bg-number { font-size: 140px; top: -35px; left: -15px; } 
-        
-        .warning-card { flex-direction: column; text-align: center; padding: 35px 25px; }
-    }
-    /* ===== FLOATING BUTTON (Pobieranie pliku) ===== */
-    .floating-buttons-container {
-        display: flex;
-        gap: 15px; /* Odstęp między przyciskami */
-        margin-top: 10px;
-        margin-bottom: 10px;
-        flex-wrap: wrap; /* Przyciski zawiną się na małych ekranach */
-    }
-
-    .floating-file-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        background: var(--gradient);
-        color: #ffffff;
-        padding: 14px 28px;
-        border-radius: 50px;
-        text-decoration: none;
-        font-family: 'Mulish', sans-serif;
-        font-weight: 700;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        box-shadow: 0 10px 20px rgba(123, 44, 191, 0.25);
-        transition: all 0.3s ease;
-        /* Wywołanie animacji lewitowania */
-        animation: floatUpDown 2.5s ease-in-out infinite;
-    }
-
-    /* Drugi przycisk może mieć np. odwrócony kierunek animacji, żeby wyglądało to ciekawiej */
-    .floating-file-btn:nth-child(2) {
-        animation-delay: 0.5s; /* Opóźnienie animacji */
-    }
-
-    .floating-file-btn i {
-        font-size: 26px;
-    }
-
-    /* Efekt po najechaniu myszką (zatrzymuje się i lekko powiększa) */
-    .floating-file-btn:hover {
-        transform: scale(1.05);
-        box-shadow: 0 15px 25px rgba(123, 44, 191, 0.4);
-        color: #ffffff;
-        animation-play-state: paused; 
-    }
-
-    /* Definicja animacji góra-dół */
-    @keyframes floatUpDown {
-        0% { transform: translateY(0); }
-        50% { transform: translateY(-8px); }
-        100% { transform: translateY(0); }
-    }
-    /* ===== GRAFIKA NA CAŁĄ SZEROKOŚĆ (Pełen ekran) ===== */
-    .fullwidth-banner {
-        width: 100vw;
-        position: relative;
-        left: 50%;
-        right: 50%;
-        margin-left: -50vw;
-        margin-right: -50vw;
-        margin-bottom: 80px; /* Odstęp między obrazkiem a nagłówkiem "Od rękopisu..." */
-        margin-top: 20px;
-    }
-    
-    .fullwidth-banner img {
-        width: 100%;
-        height: auto;
-        display: block;
-        /* Wyłączenie domyślnych ramek/marginesów dla obrazka */
-        margin: 0;
-        padding: 0;
-    }
-  /* ===== PŁYWAJĄCY PRZYCISK KONTAKTOWY (Lewy dolny róg, nad Dark Mode) ===== */
-    .floating-contact-btn {
-        position: fixed;
-        bottom: 100px; /* Zwiększony odstęp od dołu, by zrobić miejsce na Dark Mode */
-        left: 30px;    /* Przycisk przypięty do lewej krawędzi */
-        width: 60px;
-        height: 60px;
-        background: var(--gradient);
-        color: #ffffff;
-        border-radius: 50%; /* Idealne koło */
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 30px; /* Wielkość koperty */
-        box-shadow: 0 10px 25px rgba(123, 44, 191, 0.4);
-        z-index: 9999; /* Zawsze na wierzchu */
-        text-decoration: none;
-        transition: all 0.3s ease;
-        /* Delikatna animacja pulsowania */
-        animation: pulseGlow 2s infinite;
-    }
-
-    .floating-contact-btn i {
-        color: #ffffff;
-    }
-
-    /* Efekt po najechaniu myszką */
-    .floating-contact-btn:hover {
-        transform: translateY(-5px) scale(1.05);
-        box-shadow: 0 15px 35px rgba(123, 44, 191, 0.6);
-        animation: none;
-    }
-
-    @keyframes pulseGlow {
-        0% { box-shadow: 0 0 0 0 rgba(123, 44, 191, 0.5); }
-        70% { box-shadow: 0 0 0 15px rgba(123, 44, 191, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(123, 44, 191, 0); }
-    }
-
-    /* Dopasowanie na telefonach */
-    @media (max-width: 768px) {
-        .floating-contact-btn {
-            bottom: 85px; /* Na telefonach przyciski zazwyczaj są mniejsze, więc można go dać ciut niżej */
-            left: 20px;
-            width: 50px;
-            height: 50px;
-            font-size: 26px;
+        .credibility-pill {
+            gap: 16px;
+            padding: 16px 22px;
+            flex-direction: column;
+            align-items: flex-start;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 310px;
+            margin: 0 auto;
         }
+        .intro-highlight-box { padding: 28px 24px; }
+        .warning-card { flex-direction: column; text-align: center; padding: 34px 24px; }
     }
 </style>
-<!-- PŁYWAJĄCY PRZYCISK KONTAKTOWY (Prawy dolny róg) -->
 
 <!-- NAGŁÓWEK PODSTRONY -->
 <header class="subpage-header">
     <div class="breadcrumbs">
-        STRONA GŁÓWNA &nbsp;<i class="las la-angle-right"></i>&nbsp; <span>ZASADY WSPÓŁPRACY</span>
+        <a href="{{ '/' | relative_url }}">STRONA GŁÓWNA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
+        <a href="{{ '/oferta.html' | relative_url }}">OFERTA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
+        <span>ZASADY WSPÓŁPRACY I PAKIETY</span>
     </div>
     <h1 class="subpage-title">Jak wygląda <i class="title-highlight">współpraca?</i></h1>
-    <p class="subpage-subtitle">Zebrałam w jednym miejscu wszystko, co warto wiedzieć przed startem. Sprawdź krok po kroku, jak dopracujemy Twój tekst.</p>
+    <p class="subpage-subtitle">Zebrałam w jednym miejscu pełny zakres wszystkich pakietów, zasady dwutorowej rewizji oraz wymagania techniczne. Bez niedomówień i rozproszonych zakładek – wszystko masz pod ręką.</p>
 </header>
 
-<!-- CREDIBILITY BAR (CZARNA PIGUŁKA) -->
+<!-- CREDIBILITY BAR (SECURITY BADGE) -->
 <div class="credibility-pill-wrapper">
     <div class="credibility-pill">
         <div class="cred-item">
@@ -468,162 +972,451 @@ title: Zasady współpracy - Przewodnik
     </div>
 </div>
 
-<!-- WSTĘP (METAFORA) -->
-<section class="intro-section">
-    <p>Współpraca redaktora i autora opiera się przede wszystkim na dialogu. Brzmi kiczowato? Trochę tak. Ale już tłumaczę, o co w tym naprawdę chodzi.</p>
-    <p>Jeszcze się taki autor nie zdarzył, który napisałby książkę idealną w pierwszym podejściu. I to jest całkowicie sam.</p>
-
-    <div class="intro-highlight-box">
-        <h3>Wyobraź sobie, że jako twórca jesteś szefem wielkiej firmy.</h3>
-        <p>Musisz ogarnąć dziesięciu pracowników (postaci), pilnować, żeby każdy z nich miał własne cele. Do tego dochodzi ten jeden niesforny pracownik (antagonista), którego też musisz upilnować. Na koniec musisz urządzić biuro (stworzyć świat) i dbać, by wszystko było na swoim miejscu.</p>
-        <p>A teraz zastanów się: <strong>czy prezesi wielkich firm zarządzają wszystkim całkowicie sami?</strong> Oczywiście, że nie. Mają od tego ludzi – menedżerów, którzy informują ich o postępach i proponują rozwiązania. Gdyby szef chciał robić wszystko sam, zatonąłby w papierach.</p>
-        <p style="margin-bottom: 0;">Właśnie tak wygląda relacja autor – redaktor. <strong>Autor to szef, a redaktor to menedżer projektu.</strong> Trzymam rękę na pulsie, wskazuję rozwiązania i daję sugestie, które rozwiną Twoją fabułę. Jako szef możesz zrobić wiele sam, ale z profesjonalnym wsparciem zajdziesz znacznie dalej.</p>
+<!-- PRZYPIĘTY SPIS TREŚCI -->
+<nav class="sticky-toc-wrapper" aria-label="Spis treści przewodnika">
+    <div class="sticky-toc">
+        <a href="#drogowskaz" class="toc-pill">Twój drogowskaz</a>
+        <a href="#struktura" class="toc-pill">1. Redakcja strukturalna</a>
+        <a href="#jezyk" class="toc-pill">2. Szlif językowy</a>
+        <a href="#rewizja" class="toc-pill">Rewizja (do / pow. 5 ark.)</a>
+        <a href="#luki-fabularne" class="toc-pill">Zasada „Stop”</a>
+        <a href="#dtp" class="toc-pill">3. Skład DTP i e-booki</a>
+        <a href="#organizacja" class="toc-pill">Zasady i umowa</a>
     </div>
-</section>
+</nav>
 
-<!-- ========== NOWA GRAFIKA NA CAŁĄ SZEROKOŚĆ ========== -->
-<div class="fullwidth-banner">
-    <img src="https://i.imgur.com/weDkg3l.png" alt="Etapy współpracy - grafika; krok po kroku jak przebiega współpraca" />
+<div class="guide-container">
+
+    <!-- WSTĘP: METAFORA -->
+    <section class="intro-section">
+        <p>Współpraca redaktorki i autora opiera się przede wszystkim na dialogu. Brzmi jak slogan? Trochę tak – ale w pracy nad książką przekłada się na bardzo konkretny podział ról.</p>
+        <p>Jeszcze nie spotkałam autora, który napisałby książkę gotową do druku w pierwszym szkicu. I to zupełnie naturalne – nikt nie ma wystarczającego dystansu do własnego tekstu.</p>
+
+        <div class="intro-highlight-box">
+            <h3>Wyobraź sobie, że jako twórca jesteś szefem wielkiej firmy.</h3>
+            <p>Musisz zapanować nad dziesięciorgiem pracowników (postaci) i pilnować, żeby każdy z nich miał własną motywację. Do tego dochodzi ten jeden niesforny pracownik (antagonista), który wywraca plany do góry nogami, oraz całe biuro do urządzenia (świat przedstawiony).</p>
+            <p><strong>Czy prezesi dużych firm robią wszystko sami?</strong> Nie – współpracują z menedżerami projektów, którzy widzą proces z boku, informują o postępach i wskazują wąskie gardła.</p>
+            <p style="margin-bottom: 0;">Dokładnie tak pracujemy razem: <strong>Ty jesteś szefem swojej książki, a ja menedżerką projektu tekstowego.</strong> Pilnuję logiki, języka i harmonogramu, regularnie daję Ci znać, na jakim etapie jestem, i proponuję rozwiązania – a ostateczna decyzja należy do Ciebie.</p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SEKCJA 0: DROGOWSKAZ AUTORA
+    =========================================== -->
+    <section id="drogowskaz" class="section-block anchor-target">
+        <div class="section-heading">
+            <span class="section-tag">Zanim wybierzesz usługę</span>
+            <h2>Twój <i class="title-highlight">drogowskaz</i> gotowości tekstu</h2>
+            <p>Zaznacz odpowiednie pola poniżej i sprawdź, na który etap prac Twój rękopis jest gotowy już dziś. Pamiętaj, że przed wysłaniem pliku warto skorzystać z moich bezpłatnych arkuszy na stronie <a href="{{ '/oferta.html' | relative_url }}" style="color: var(--accent-purple); font-weight: 700;">Oferta</a>.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-step">
+                <div class="step-marker">1</div>
+                <div class="timeline-box">
+                    <h3><i class="las la-project-diagram" style="color: var(--accent-purple);"></i> Etap 1: Redakcja strukturalna</h3>
+                    <p class="timeline-desc">Fundamenty opowieści. Sprawdzamy konstrukcję, logikę wydarzeń i motywacje postaci, zanim zaczniesz polerować pojedyncze zdania.</p>
+                    <div class="checklist">
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Rozumiem cel tego etapu</strong>
+                                Wiem, że w komentarzach mogą pojawić się sugestie dopisania scen, przebudowania rozdziałów lub wycięcia wątków, które spowalniają akcję.
+                            </span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Mam gotowość na pracę własną nad fabułą</strong>
+                                Mam otwartą głowę na konstruktywne uwagi i chcę samodzielnie przepracować strukturę tekstu (oraz skonsultować ją z beta-czytelnikami) przed szlifem językowym.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-step">
+                <div class="step-marker">2</div>
+                <div class="timeline-box">
+                    <h3><i class="las la-pen-nib" style="color: var(--accent-purple);"></i> Etap 2: Szlif językowy (redakcja i korekta)</h3>
+                    <p class="timeline-desc">Praca nad stylem, rytmem zdań, dialogami, składnią i interpunkcją w pliku MS Word.</p>
+                    <div class="checklist">
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Fabuła i kompozycja są zamknięte</strong>
+                                Książka przeszła moją autodiagnozę (i najlepiej lekturę beta-czytelników). Nie planuję już dopisywać nowych wątków, postaci ani zmieniać zakończenia.
+                            </span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Znam podstawy trybu śledzenia zmian w Wordzie</strong>
+                                Wiem, jak przełączyć widok na <em>Proste adiustacje</em>, jak akceptować i odrzucaj poprawki oraz jak pracować z komentarzami.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-step">
+                <div class="step-marker">3</div>
+                <div class="timeline-box step-final">
+                    <h3><i class="las la-book-open" style="color: var(--accent-purple);"></i> Etap 3: Skład DTP i publikacja</h3>
+                    <p class="timeline-desc">Wychodzimy z Worda i zamieniamy tekst w gotową książkę do druku oraz pliki EPUB/MOBI.</p>
+                    <div class="checklist">
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Tekst jest ostatecznie zatwierdzony</strong>
+                                Rozumiem, że w programie do składu nie przepisujemy już akapitów ani nie dopisujemy scen – wprowadzamy wyłącznie kosmetyczne poprawki korektorskie.
+                            </span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span class="check-text">
+                                <strong>Mam wybrany kierunek wizualny</strong>
+                                Wiem, czy wybieram szybki <em>Pakiet Standard</em> (gotowy szablon), czy <em>Projekt Indywidualny</em> z dedykowaną makietą.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PAKIET 1: REDAKCJA STRUKTURALNA
+    =========================================== -->
+    <article id="struktura" class="package-panel anchor-target">
+        <div class="package-inner">
+            <div class="package-header">
+                <span class="section-tag">Pakiet 1 • Fundament historii</span>
+                <h2>Redakcja strukturalna</h2>
+                <p>Szczegółowa analiza całego utworu pod kątem jego kompozycji, logiki oraz konstrukcji narracyjnej. Zabezpiecza fundamenty opowieści, zanim poświęcisz czas i budżet na dopracowywanie warstwy językowej.</p>
+            </div>
+
+            <div class="split-grid">
+                <div class="split-box scope-included">
+                    <h4><i class="las la-check-circle" style="font-size: 1.35rem;"></i> Co obejmuje?</h4>
+                    <ul>
+                        <li>Badanie ciągu przyczynowo-skutkowego oraz logicznego układu scen i akapitów.</li>
+                        <li>Weryfikację spójności perspektywy narracyjnej (narracja pierwszoosobowa, trzecioosobowa itp.).</li>
+                        <li>Analizę kreacji bohaterów – ich motywacji, konsekwencji działań oraz relacji z czytelnikiem.</li>
+                        <li>Ocenę konstrukcji fabularnej: punktów zwrotnych, stawek i momentów kryzysowych.</li>
+                        <li>Wskazanie miejsc z <em>plot armor</em> oraz <em>info-dumpingiem</em> (przytłaczającymi ekspozycjami).</li>
+                        <li>Ocenę tempa opowieści (<em>pacing</em>) oraz naturalności i funkcji dialogów.</li>
+                        <li>Weryfikację spójności oraz satysfakcjonującego domknięcia wątków w finale.</li>
+                    </ul>
+                </div>
+
+                <div class="split-box scope-excluded">
+                    <h4><i class="las la-times-circle" style="font-size: 1.35rem;"></i> Czego NIE obejmuje?</h4>
+                    <ul>
+                        <li>Redakcji językowej, poprawiania stylu, ortografii oraz interpunkcji (na tym etapie tekst wciąż zmienia kształt).</li>
+                        <li>Formatowania technicznego dokumentu oraz ujednolicania zapisu dialogów.</li>
+                        <li>Pisania scen lub rozdziałów za autora oraz tworzenia osobnych tabel w Excelu.</li>
+                        <li>Ponownego czytania (rewizji) całego pliku po przepisaniu książki przez autora.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="delivery-box">
+                <i class="las la-box-open"></i>
+                <div>
+                    <strong class="delivery-title">Co otrzymujesz w pakiecie?</strong>
+                    <p>Otrzymujesz <strong>swój plik źródłowy (.docx)</strong> opatrzony rozbudowanymi komentarzami bocznymi oraz wskazówkami umieszczonymi bezpośrednio w kontekście konkretnych scen. Dzięki temu podczas lektury od razu widzisz, które miejsce szwankuje, dlaczego wybija z rytmu i w jakim kierunku możesz je przepracować.</p>
+                </div>
+            </div>
+
+            <div class="image-example-wrap">
+                <p class="image-example-label">Jak wyglądają moje komentarze strukturalne w praktyce?</p>
+                <img src="https://i.imgur.com/vgcvANk.png" alt="Przykład komentarzy z redakcji strukturalnej" referrerpolicy="no-referrer">
+            </div>
+
+            <div class="callout-box">
+                <h4><i class="las la-lightbulb"></i> Zanim wyślesz tekst na redakcję strukturalną</h4>
+                <p>Uwagi strukturalne mają charakter analityczny i rozwojowy – ich celem nie jest ocenianie Ciebie, lecz wydobycie pełnego potencjału z Twojej historii. W wiadomości z zapytaniem napisz krótko, co sprawiło Ci największą trudność podczas pisania i które wątki lub postacie budzą Twoje największe wątpliwości.</p>
+            </div>
+        </div>
+
+        <div class="package-footer">
+            <div class="package-price">
+                Cena orientacyjna: <strong>od 150 zł</strong>
+                <span class="package-price-sub">Wycena indywidualna na podstawie objętości i próbek tekstu</span>
+            </div>
+            <div class="package-cta-group">
+                <a href="{{ '/cennik.html' | relative_url }}" class="btn-light-pill">Sprawdź pełny cennik</a>
+                <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20strukturalna" class="btn-dark-pill">Zapytaj o termin</a>
+            </div>
+        </div>
+    </article>
+
+    <!-- ==========================================
+         PAKIET 2: SZLIF JĘZYKOWY + DWUTOROWA REWIZJA + ZASADA STOP
+    =========================================== -->
+    <article id="jezyk" class="package-panel anchor-target">
+        <div class="package-inner">
+            <div class="package-header">
+                <span class="section-tag">Pakiet 2 • Najczęściej wybierany</span>
+                <h2>Szlif językowy (redakcja językowa i korekta)</h2>
+                <p>Kompleksowa praca nad warstwą językową tekstów o zamkniętej, przemyślanej fabule. Szlifuję składnię, rytm zdań i naturalność dialogów, eliminuję powtórzenia oraz kalki językowe, dbam o poprawność gramatyczną, ortograficzną i interpunkcyjną, zachowując Twój autorski styl.</p>
+            </div>
+
+            <div class="split-grid">
+                <div class="split-box scope-included">
+                    <h4><i class="las la-check-circle" style="font-size: 1.35rem;"></i> Co obejmuje?</h4>
+                    <ul>
+                        <li>Poprawność ortograficzną, interpunkcyjną (w tym zapis dialogów) oraz gramatyczną.</li>
+                        <li>Poprawę składni, płynności zdań, związków zgody i rządu oraz usuwanie powtórzeń.</li>
+                        <li>Weryfikację związków frazeologicznych, kolokacji i wyłapywanie kalek językowych.</li>
+                        <li>Dbałość o spójny ton narracji, jednolity zapis nazw własnych oraz czystość techniczną pliku.</li>
+                        <li><strong>Bieżące update’y w trakcie pracy</strong> oraz <strong>indywidualny plik podsumowujący</strong> Twoje najczęstsze pułapki językowe.</li>
+                    </ul>
+                </div>
+
+                <div class="split-box scope-excluded">
+                    <h4><i class="las la-times-circle" style="font-size: 1.35rem;"></i> Czego NIE obejmuje?</h4>
+                    <ul>
+                        <li>Naprawiania poważnych dziur fabularnych, nielogiczności świata i błędów kompozycyjnych.</li>
+                        <li>Przebudowywania struktury książki oraz pisania scen i rozdziałów od nowa.</li>
+                        <li><em>Wyjątek:</em> drobne potknięcia (np. okazjonalny <em>head-hopping</em> czy przypadkową zmianę koloru oczu bohatera) sygnalizuję w komentarzu na marginesie.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PODSEKCJA: ZASADA STOP PRZY LUKACH FABULARNYCH -->
+            <div id="luki-fabularne" class="callout-box warning anchor-target" style="margin-top: 32px;">
+                <h4><i class="las la-hand-paper" style="font-size: 1.3rem;"></i> Zasada „Stop”: co jeśli w trakcie redakcji językowej wyjdą dziury fabularne?</h4>
+                <p>Przed wyceną zawsze proszę o <strong>trzy krótkie próbki – z początku, środka i końca książki</strong>. Mimo to głębsze luki w logice czy rozpadająca się konstrukcja potrafią ujawnić się dopiero w połowie lektury całości. Zamawiając szlif językowy, przyjmujemy założenie, że fabuła jest już gotowa.</p>
+                <p>Jeśli jednak w trakcie pracy zauważę poważne problemy konstrukcyjne, nie przemilczę ich ani nie będę po cichu przepisywać książki – zatrzymam pracę i szczerze dam Ci o tym znać, abyś nie tracił(-a) budżetu na polerowanie zdań w scenach wymagających przebudowy. Masz wtedy dwie uczciwe ścieżki do wyboru:</p>
+                <ul>
+                    <li><strong>Krok wstecz na redakcję strukturalną:</strong> wstrzymujemy szlif językowy (rozliczając wykonaną część) i najpierw porządkujemy konstrukcję historii, a do języka wracamy po Twoich poprawkach.</li>
+                    <li><strong>Kontynuacja wyłącznie językowa (na Twoją decyzję):</strong> jeśli nie chcesz już ruszać fabuły, szanuję to – pracuję dalej nad stylem, gramatyką i interpunkcją, sygnalizując jedynie największe nieścisłości krótkim komentarzem, bez odpowiedzialności za logikę fabularną.</li>
+                </ul>
+            </div>
+
+            <!-- PODSEKCJA: DWUTOROWE ZASADY REWIZJI -->
+            <div id="rewizja" class="table-subsection anchor-target">
+                <h3>Dwie ścieżki po redakcji językowej – jak działa rewizja?</h3>
+                <p>W pełnowymiarowej powieści zmian językowych są często tysiące – szybkie „rzucenie okiem” po poprawkach autora nie daje wtedy realnej gwarancji jakości, bo w praktyce wymaga pełnego drugiego czytania. Dlatego przebieg prac po odesłaniu zredagowanego pliku uczciwie dzielę według objętości tekstu:</p>
+
+                <div class="comparison-table-wrap">
+                    <table class="revision-table">
+                        <thead>
+                            <tr>
+                                <th>Kryterium</th>
+                                <th>
+                                    <span class="th-badge">Ścieżka 1 • Krótsze teksty</span><br>
+                                    Do 5 arkuszy wydawniczych*
+                                </th>
+                                <th class="highlight-col">
+                                    <span class="th-badge">Ścieżka 2 • Książki i dłuższe formy</span><br>
+                                    Powyżej 5 arkuszy wydawniczych*
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-label">Dla jakich tekstów?</td>
+                                <td>Opowiadania, krótsze e-booki, miniporadniki, artykuły eksperckie (do ok. 200 000 zzs).</td>
+                                <td>Powieści, zbiory opowiadań, obszerne książki popularnonaukowe (powyżej 200 000 zzs).</td>
+                            </tr>
+                            <tr>
+                                <td class="row-label">Co zawiera cena redakcji?</td>
+                                <td>Redakcję językową w trybie śledzenia zmian, indywidualny plik podsumowujący błędy, 1 rundę pytań oraz <strong>1 rundę rewizji w cenie</strong>.</td>
+                                <td>Redakcję językową w trybie śledzenia zmian, <strong>rozbudowany plik podsumowujący Twoje pułapki językowe ze wskazówkami do pracy własnej</strong> oraz 1 zbiorczą rundę pytań i wyjaśnień.</td>
+                            </tr>
+                            <tr>
+                                <td class="row-label">Co dzieje się po Twojej weryfikacji?</td>
+                                <td>Odsyłasz plik z włączonym śledzeniem zmian. Sprawdzam miejsca zmodyfikowane przez Ciebie i drobne dopiski (do łącznej objętości ok. 3–5 tys. znaków / 2–3 stron w skali pliku) oraz czystość techniczną dokumentu.</td>
+                                <td><strong>Nie wykonuję rewizji po redakcji.</strong> Po tym, jak zatwierdzisz zmiany, rekomendowanym kolejnym krokiem jest pełna, <strong>osobno wyceniana korekta</strong> (drugie czytanie od deski do deski).</td>
+                            </tr>
+                            <tr>
+                                <td class="row-label">Kto wykonuje korektę?</td>
+                                <td>Opcjonalnie możesz domówić osobną korektę po krótkiej przerwie lub przejść do składu.</td>
+                                <td>Możesz zamówić korektę u mnie (zawsze po przerwie zapewniającej świeże spojrzenie) albo przekazać plik innej korektorce – moje podsumowanie błędów znacznie ułatwi dalszą pracę.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-footnote">*1 arkusz wydawniczy to 40 000 znaków ze spacjami (ok. 22 strony znormalizowane). 5 arkuszy odpowiada 200 000 znaków ze spacjami (ok. 110 stron). Rewizja w Ścieżce 1 dotyczy warstwy językowej i technicznej miejsc zmienionych – nie obejmuje ponownej analizy fabuły ani redakcji nowych rozdziałów.</p>
+            </div>
+
+            <!-- PODSEKCJA: WYMAGANIA TECHNICZNE I PRACA Z PLIKIEM -->
+            <div class="table-subsection">
+                <h3>Jak pracujemy na pliku MS Word? (Wymagania techniczne)</h3>
+                <p>Wszystkie poprawki wprowadzam w programie Microsoft Word w <strong>trybie śledzenia zmian</strong>. Abyś po otwarciu pliku nie poczuł(-a) przytłoczenia liczbą skreśleń i aby nasza współpraca szła sprawnie, trzymamy się pięciu prostych zasad:</p>
+
+                <ul class="tech-steps-list">
+                    <li>
+                        <strong>1. Zacznij od indywidualnego pliku podsumowującego</strong>
+                        Nie dopisuję komentarza do każdego przestawionego przecinka – przy kilkuset dymkach dokument stałby się nieczytelny. Najpierw przeczytaj przygotowane przeze mnie podsumowanie Twoich najczęstszych błędów, a zdecydowana większość poprawek w tekście stanie się od razu oczywista.
+                    </li>
+                    <li>
+                        <strong>2. Przełącz widok w Wordzie na „Proste adiustacje”</strong>
+                        Zamiast czytać tekst pełen czerwonych przekreśleń (<em>Wszystkie adiustacje</em>), wybierz w zakładce <em>Recenzja</em> widok <strong>Proste adiustacje</strong>. Zobaczysz czystą, docelową wersję zdań (dokładnie tak pracuję sama na finiszu redakcji, żeby wyłapać podwójne kropki czy zgrzyty rytmiczne), a w razie potrzeby jednym kliknięciem podejrzysz wersję pierwotną.
+                    </li>
+                    <li>
+                        <strong>3. Przepisujesz zdanie po swojemu? Przeczytaj je na głos w całości</strong>
+                        Jeśli moja propozycja nie pasuje do Twojego stylu, śmiało napisz fragment po swojemu – pamiętaj jednak, że zaznaczone miejsce kryło jakiś problem. Przy ręcznym łączeniu starej i nowej wersji najłatwiej zgubić przecinek, zostawić podwójną spację albo zepsuć odmianę sąsiedniego słowa. (Jeśli plik wraca do mnie na rewizję do 5 arkuszy, <strong>koniecznie miej włączone Śledzenie zmian</strong>).
+                    </li>
+                    <li>
+                        <strong>4. Komentarze w pliku zostaw wyłącznie na złożone kwestie</strong>
+                        Nie prowadzimy w komentarzach rozmowy pod każdą drobną poprawką językową. Używaj komentarzy tylko tam, gdzie odpowiadasz na moje pytanie o sens sceny, uzasadniasz pozostawienie ważnego sformułowania lub naprawdę nie rozumiesz przyczyny zmiany.
+                    </li>
+                    <li>
+                        <strong>5. Wszystkie pytania zbierz w jedną wiadomość zwrotną</strong>
+                        Podczas lektury zapisuj wątpliwości na boku, a po przejrzeniu całości wyślij je <strong>jednorazowo w zbiorczym e-mailu</strong> lub jednym pliku zwrotnym. Nie prowadzę rozproszonej konsultacji przez komunikatory ani w serii pojedynczych maili.
+                    </li>
+                </ul>
+
+                <div class="callout-box" style="margin-top: 20px;">
+                    <p><strong>Potrzebujesz krótkiej ściągawki z obsługi Worda?</strong> Przygotowałam prostą instrukcję krok po kroku (z możliwością zapisu do PDF przez Ctrl+P): <a href="{{ '/sledzenie-zmian-word.html' | relative_url }}">Jak pracować w trybie śledzenia zmian →</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="package-footer">
+            <div class="package-price">
+                Cena orientacyjna: <strong>od 200 zł</strong>
+                <span class="package-price-sub">Stawka za arkusz dopasowana do stanu językowego próbki tekstu</span>
+            </div>
+            <div class="package-cta-group">
+                <a href="{{ '/cennik.html' | relative_url }}" class="btn-light-pill">Sprawdź pełny cennik</a>
+                <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Szlif%20jezykowy" class="btn-dark-pill">Wyślij próbki do wyceny</a>
+            </div>
+        </div>
+    </article>
+
+    <!-- ==========================================
+         PAKIET 3: SKŁAD DTP I E-BOOKI
+    =========================================== -->
+    <article id="dtp" class="package-panel anchor-target">
+        <div class="package-inner">
+            <div class="package-header">
+                <span class="section-tag">Pakiet 3 • Gotowa publikacja</span>
+                <h2>Skład DTP i e-booki (PDF, EPUB, MOBI)</h2>
+                <p>Ostatni etap przed spotkaniem z czytelnikami. Wybierz szybki, ekonomiczny <strong>Pakiet Standard</strong> oparty na gotowym szablonie albo zdecyduj się na <strong>Projekt Indywidualny</strong> z autorską makietą dopasowaną do klimatu Twojej książki.</p>
+            </div>
+
+            <div class="split-grid">
+                <div class="split-box scope-neutral">
+                    <h4><i class="las la-bolt" style="font-size: 1.35rem; color: var(--accent-purple);"></i> Pakiet Standard (Szybki)</h4>
+                    <ul>
+                        <li><strong>Zamknięta forma:</strong> wybierasz 1 z 4 gotowych, dopracowanych wzorów typograficznych (bez zmiany krojów pisma, wstawiania grafik czy dymków SMS).</li>
+                        <li><strong>Szybka realizacja:</strong> pomijamy etap projektowania makiety od zera, dzięki czemu skład przebiega znacznie sprawniej.</li>
+                        <li><strong>Plik bazowy:</strong> w cenie <strong>200 zł / arkusz</strong> otrzymujesz złożony plik PDF.</li>
+                        <li><strong>Przygotowanie pod konkretną drukarnię:</strong> dostosowanie spadów i wymogów technicznych wybranej drukarni to dopłata <strong>10 zł / arkusz</strong>.</li>
+                    </ul>
+                    <div class="dtp-template-picker">
+                        <span class="dtp-template-picker-title">Dostępne wzory szablonów (podgląd na życzenie):</span>
+                        <div class="dtp-template-btns">
+                            <span class="dtp-template-btn">Wzór 1</span>
+                            <span class="dtp-template-btn">Wzór 2</span>
+                            <span class="dtp-template-btn">Wzór 3</span>
+                            <span class="dtp-template-btn">Wzór 4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-box scope-included">
+                    <h4><i class="las la-paint-brush" style="font-size: 1.35rem;"></i> Projekt Indywidualny i e-booki</h4>
+                    <ul>
+                        <li><strong>Pełna personalizacja:</strong> ozdobne otwarcia rozdziałów, dobór niestandardowych fontów, dymki wiadomości, ilustracje i detale budujące klimat książki.</li>
+                        <li><strong>Projekt makiety (400–500 zł):</strong> unikalny layout przygotowany pod Twój tytuł wraz z <strong>5 rundami poprawek w cenie</strong> (kolejne zmiany wyceniane osobno).</li>
+                        <li><strong>Zniżka 25% na makietę za dobre przygotowanie:</strong> przychodzisz z konkretnymi inspiracjami i jasnymi wytycznymi? Oszczędzamy czas na poszukiwaniach i obniżamy koszt makiety o ćwierć!</li>
+                        <li><strong>Konwersja do e-booka (EPUB / MOBI):</strong> responsywny plik na czytniki i platformy dystrybucyjne w cenie <strong>300 zł</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-banner-dark">
+                <i class="las la-award"></i>
+                <div>
+                    <h4>W cenie obu wariantów: korekta poskładowa</h4>
+                    <p>Każdy złożony tekst czytam po raz ostatni już bezpośrednio na gotowych kolumnach. Eliminuję błędy składu (wdowy, sieroty, bękarty, niezgrabne przeniesienia) oraz <strong>wyłapuję ostatnie literówki czy zgubione przecinki</strong>.</p>
+                </div>
+            </div>
+
+            <div class="table-subsection" style="margin-top: 24px; padding-top: 24px;">
+                <h3>Zasady bezpieczeństwa przy składzie i druku</h3>
+                <p><strong>Skład wyłącznie na zamkniętym tekście:</strong> zanim przeniesiemy plik z Worda do programu graficznego, zatwierdzasz jego ostateczną treść. Po rozpoczęciu składu wprowadzamy już tylko drobne poprawki korektorskie – nie dopisujemy scen i nie przebudowujemy akapitów. Większa ingerencja w treść na etapie DTP wymaga ponownego wklejenia, złamania i sczytania książki, co oznacza opłacenie nowego składu. Daj sobie 2–3 dni oddechu po korekcie, zanim dasz zielone światło na skład.</p>
+                <p style="margin-bottom: 0;"><strong>Kontakt z drukarnią:</strong> dostarczam Ci komplet profesjonalnych plików przygotowanych dokładnie według specyfikacji wybranej przez Ciebie drukarni oraz platform e-bookowych (np. Amazon KDP, Empik Selfpublishing, Legimi), natomiast wybór drukarni, zlecenie druku i rozliczenie nakładu leżą bezpośrednio po Twojej stronie.</p>
+
+                <div class="callout-box warning">
+                    <h4><i class="las la-exclamation-triangle" style="font-size: 1.25rem;"></i> Prawa autorskie i licencje komercyjne</h4>
+                    <p>Jeśli w ramach Projektu Indywidualnego przekazujesz do składu własne ilustracje, mapy, zdjęcia lub wybrane kroje pisma, upewnij się, że posiadasz do nich <strong>licencję na użytek komercyjny</strong>. Za legalność dostarczonych materiałów zewnętrznych odpowiada autor.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="package-footer">
+            <div class="package-price">
+                Skład DTP: <strong>od 200 zł / arkusz</strong>
+                <span class="package-price-sub">(+10 zł/ark. za przygotowanie pliku pod wymogi konkretnej drukarni)</span>
+            </div>
+            <div class="package-cta-group">
+                <a href="{{ '/cennik.html' | relative_url }}" class="btn-light-pill">Sprawdź pełny cennik</a>
+                <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Sklad%20DTP" class="btn-dark-pill">Zapytaj o skład</a>
+            </div>
+        </div>
+    </article>
+
 </div>
-<!-- ==================================================== -->
 
-<!-- ŚCIEŻKA KROK PO KROKU (CZYSTY UKŁAD Z CYFRĄ W TLE) -->
-<section class="steps-section">
-    <div class="section-heading">
-        <h2>Od rękopisu do gotowej książki</h2>
-    </div>
-
-  <div class="process-step">
-        <div class="step-bg-number">1</div>
-        <div class="step-content">
-            <h3>Autodiagnoza</h3>
-            <p>Wypełnij Arkusz Diagnostyczny. Usiądź na spokojnie, przeanalizuj swoją fabułę i – co najważniejsze – jako autor nie oszukuj samego siebie. Ten etap to wyłącznie Twoja samodzielna praca. Pozwoli Ci ona wyłapać największe luki fabularne i wstępnie poprawić tekst.</p>
-               
-            <!-- ZMIANA: Zmieniony kontener i dodany drugi przycisk -->
-            <div class="floating-buttons-container">
-                <a href="https://nataliaszoppa.com/arkusz%20diagnostyczny.html" target="_blank" class="floating-file-btn">
-                    <i class="las la-file-download"></i>
-                    <span>Fabuła</span>
-                </a>
-                <a href="https://nataliaszoppa.com/arkusz%20językowy.html" target="_blank" class="floating-file-btn">
-                    <i class="las la-file-download"></i>
-                    <span>Język</span>
-                </a>
-            </div>
-            
-            <div class="step-benefit">
-                <strong>Korzyść dla Ciebie:</strong> Dzięki temu samodzielnie wyeliminujesz klasyczne błędy debiutantów i unikniesz płacenia mi za wskazywanie potknięć, które jesteś w stanie naprawić sam(-a).
-            </div>
-        </div>
-    </div>
-    <div class="process-step">
-        <div class="step-bg-number">2</div>
-        <div class="step-content">
-            <h3>Darmowa konsultacja</h3>
-            <p>Pracowałeś intensywnie z arkuszem, załatałeś dziury, ale dalej nie masz pewności, czy idziesz w dobrym kierunku? Czas na pierwszy test.</p>
-            <p>Wyślij mi próbkę swojego tekstu (do 9000 znaków ze spacjami) przez formularz zgłoszeniowy. Ocenię wybrany przez Ciebie problem (np. <i>head hopping</i> lub dynamikę dialogów) i wskażę obszary, nad którymi warto jeszcze popracować.</p>
-        </div>
-    </div>
-
-    <div class="process-step">
-        <div class="step-bg-number">3</div>
-        <div class="step-content">
-            <h3>Redakcja Strukturalna (opcjonalnie)</h3>
-            <p>Jeśli po darmowej konsultacji uznasz, że potrzebujesz głębokiej, całościowej diagnozy swojej książki, możesz zamówić redakcję strukturalną. Na tym etapie skupiam się wyłącznie na mechanice fabuły – nie szlifuję jeszcze języka i nie piszę za Ciebie akapitów, ale precyzyjnie wskazuję fragmenty nielogiczne, nudne lub wstrzymujące akcję.</p>
-            <div class="step-warning">
-                <strong>Ważna zasada:</strong> W ramach tej usługi otrzymujesz zbiór szczegółowych komentarzy w swoim pliku. Poprawki nanosisz samodzielnie, a nową wersję tekstu warto przed kolejnym krokiem skonsultować ze swoimi beta-czytelnikami.
-            </div>
-        </div>
-    </div>
-
-    <div class="process-step">
-        <div class="step-bg-number">4</div>
-        <div class="step-content">
-            <h3>Weryfikacja przed redakcją językową</h3>
-            <p>Gdy struktura jest już zamknięta, fabuła trzyma się kupy, a beta-czytelnicy nie zgłaszają uwag merytorycznych, podsyłasz mi gotowy plik w formacie MS Word. Dokonuję szybkiego wglądu w materiał, opierając się na mojej wiedzy ze studiów i praktyki redakcyjnej. Oceniam, czy tekst jest już w pełni gotowy na ostateczne szlifowanie stylu.</p>
-        </div>
-    </div>
-
-    <div class="process-step">
-        <div class="step-bg-number">5</div>
-        <div class="step-content">
-            <h3>Oferta i formalności</h3>
-            <p>Jeśli plik przeszedł pomyślnie weryfikację i nadaje się do finałowego szlifu, odsyłam Ci informację zwrotną wraz z:</p>
-            <ul>
-                <li>szczegółową opinią o stanie tekstu,</li>
-                <li>konkretną ofertą cenową i zakresem prac,</li>
-                <li>propozycją terminów.</li>
-            </ul>
-            <p>Wszystkie warunki zabezpieczamy umową. Z chwilą podpisania dokumentów i opłacenia zlecenia, oficjalnie rezerwuję dla Ciebie czas w moim kalendarzu.</p>
-        </div>
-    </div>
-
-    <div class="process-step">
-        <div class="step-bg-number">6</div>
-        <div class="step-content">
-            <h3>Praca nad językiem</h3>
-            <p>Przystępuję do właściwej pracy nad Twoim tekstem. Usuwam potknięcia językowe, błędy stylistyczne i powtórzenia, dbając o to, by Twój autorski głos wybrzmiał jak najpełniej. Całą redakcję przeprowadzam w programie MS Word przy włączonej funkcji „Śledź zmiany” – dzięki temu widzisz każdą dodaną przeze mnie spację czy zmieniony szyk zdania i zachowujesz pełną kontrolę.</p>
-        </div>
-    </div>
-
-    <div class="process-step">
-        <div class="step-bg-number">7</div>
-        <div class="step-content">
-            <h3>Rewizja i korekta</h3>
-            <p>Odsyłam Ci zredagowany plik. Twoim zadaniem jest zapoznanie się ze zmianami – akceptujesz je lub odrzucasz, odpowiadasz na moje komentarze w tekście i podejmujesz ostateczne decyzje jako szef projektu.</p>
-            <p>Po Twojej akceptacji odsyłasz mi tekst do jednorazowej rewizji (sprawdzam wtedy Twoje drobne dopiski i upewniam się, że wszystko gra). Jeśli Twój pakiet to obejmuje, po rewizji tekst trafia do ostatecznej korekty (wyłapywanie ostatnich literówek i zagubionych przecinków), a stamtąd droga wolna do profesjonalnego składu DTP i wydania książki!</p>
-        </div>
-    </div>
-</section>
-
-<!-- WAŻNE ZASADY (Szare tło) -->
-<div class="rules-wrapper">
+<!-- ==========================================
+     SEKCJA: ORGANIZACJA I ZASADY OGÓLNE
+=========================================== -->
+<div id="organizacja" class="rules-wrapper anchor-target">
     <div class="rules-container">
-        <div class="section-heading" style="margin-bottom: 40px;">
+        <div class="section-heading">
+            <span class="section-tag">Kwestie organizacyjne</span>
             <h2>Co warto wiedzieć <i class="title-highlight">wcześniej?</i></h2>
+            <p>Kilka prostych zasad, dzięki którym współpraca przebiega spokojnie, terminowo i z szacunkiem dla czasu obu stron.</p>
         </div>
 
         <div class="rules-grid">
             <div class="rule-box">
-                <div class="rule-icon"><i class="las la-calendar-check"></i></div>
-                <h4>Termin to termin</h4>
-                <p>Ustalony termin realizacji jest wiążący dla obu stron. Jeśli spóźnisz się z przesłaniem materiałów, mój termin ukończenia przesuwa się proporcjonalnie.</p>
+                <div class="rule-icon"><i class="las la-clock"></i></div>
+                <h4>Godziny pracy i terminy</h4>
+                <p>Nad tekstami pracuję w dni robocze (poniedziałek–piątek) i w tym czasie odpisuję na wiadomości. Ustalony termin jest wiążący dla obu stron – opóźnienie w dosłaniu pliku przesuwa datę oddania proporcjonalnie.</p>
+            </div>
+            <div class="rule-box">
+                <div class="rule-icon"><i class="las la-comments"></i></div>
+                <h4>Bieżące update’y zamiast ciszy</h4>
+                <p>Nie znikam z Twoją książką na miesiąc. W trakcie pracy regularnie wysyłam krótkie podsumowania postępów, dzielę się pierwszymi wnioskami i od razu konsultuję miejsca, które wymagają Twojej decyzji.</p>
             </div>
             <div class="rule-box">
                 <div class="rule-icon"><i class="las la-user-shield"></i></div>
                 <h4>Pełna poufność</h4>
-                <p>Twój tekst jest objęty klauzulą poufności. Nie udostępniam go, nie cytuję i nie używam fragmentów jako portfolio bez Twojej pisemnej zgody.</p>
+                <p>Twój rękopis jest bezpieczny i objęty poufnością. Nie udostępniam go osobom trzecim, nie cytuję i nie publikuję fragmentów w portfolio bez Twojej wyraźnej zgody.</p>
             </div>
             <div class="rule-box">
-                <div class="rule-icon"><i class="las la-users"></i></div>
-                <h4>Dwie pary oczu</h4>
-                <p>Nie wykonuję redakcji i korekty tego samego tekstu pod rząd. Przy każdym kolejnym etapie potrzebna jest świeża perspektywa, czyli potrzebuję kilku dni/tygodni przerwy.</p>
+                <div class="rule-icon"><i class="las la-glasses"></i></div>
+                <h4>Świeże spojrzenie przy korekcie</h4>
+                <p>Nie wykonuję redakcji i korekty tego samego tekstu jednym ciągiem dzień po dniu. Aby drugie czytanie było maksymalnie skuteczne, zawsze zachowujemy między nimi przerwę (lub oddajesz korektę drugiej parze oczu).</p>
             </div>
             <div class="rule-box">
                 <div class="rule-icon"><i class="las la-file-invoice-dollar"></i></div>
-                <h4>Zmiana zakresu</h4>
-                <p>Jeśli w trakcie współpracy dodasz nowe rozdziały, akapity lub całkowicie zmienisz formę tekstu, przygotuję osobną wycenę dla nowego materiału lub tylko dla dopisanych fragmentów. Dopisanie 2 stron normatywnych jest w cenie redakcji.</p>
-            </div>
-            <div class="rule-box">
-                <div class="rule-icon"><i class="las la-comments"></i></div>
-                <h4>Komunikacja to podstawa</h4>
-                <p>Masz pytania, chcesz omówić poprawkę? Pytaj śmiało. Redakcja to dialog – im więcej rozmawiamy, tym lepszy będzie efekt końcowy.</p>
+                <h4>Zmiana objętości w trakcie prac</h4>
+                <p>Drobne dopiski (do ok. 2–3 stron znormalizowanych w ścieżce z rewizją) mieszczą się w cenie. Dopisanie nowych scen, rozdziałów lub przepisanie dużych partii tekstu wyceniam osobno.</p>
             </div>
             <div class="rule-box">
                 <div class="rule-icon"><i class="las la-check-circle"></i></div>
-                <h4>Decyzje należą do Ciebie</h4>
-                <p>Każda naniesiona przeze mnie zmiana to tylko merytoryczna i językowa propozycja. Masz prawo odrzucić sugestię – tekst jest Twój.</p>
+                <h4>Ostateczny głos należy do Ciebie</h4>
+                <p>Każda moja poprawka i uwaga to profesjonalna rekomendacja, a nie narzucony nakaz. Zawsze szanuję Twój styl i to Ty decydujesz o finalnym kształcie swojej książki.</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- SEKCJA: PŁATNOŚĆ I UMOWA (Białe tło) -->
+<!-- SEKCJA: PŁATNOŚĆ I UMOWA -->
 <section class="warning-section">
     <div class="warning-container">
         <div class="warning-card">
             <i class="las la-file-contract"></i>
-            <p><strong>Płatność i umowa.</strong> Nie zaczynam pracy bez podpisanej umowy i opłaconej faktury. To standard, który buduje obopólne zaufanie i pozwala mi spokojnie rezerwować czas wyłącznie dla Ciebie.</p>
+            <p><strong>Umowa i płatność przed startem.</strong> Pracę nad tekstem rozpoczynam po podpisaniu umowy (wygodnie, elektronicznie przez profil zaufany) oraz zaksięgowaniu wpłaty na podstawie faktury. To przejrzysty standard, który chroni obie strony i gwarantuje rezerwację terminu w moim kalendarzu wyłącznie dla Twojego projektu.</p>
         </div>
     </div>
 </section>
