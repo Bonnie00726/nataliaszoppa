@@ -16,6 +16,7 @@ title: FAQ - Najczęściej zadawane pytania
         font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px;
         margin-bottom: 25px; color: var(--text-muted);
     }
+    .breadcrumbs a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
     .breadcrumbs a:hover { color: var(--accent-purple); }
     .breadcrumbs i { font-size: 14px; }
     .breadcrumbs .current { color: var(--accent-purple); }
@@ -23,11 +24,13 @@ title: FAQ - Najczęściej zadawane pytania
     .page-title { font-size: 46px; line-height: 1.2; letter-spacing: -0.5px; margin-bottom: 20px; }
     .page-subtitle { font-size: 16px; color: var(--text-gray); line-height: 1.6; }
 
-    /* FAQ CREDIBILITY BAR - PROSTOKĄTNY (JAK NA ZDJĘCIU) */
+    .nowrap { white-space: nowrap; }
+
+    /* FAQ CREDIBILITY BAR - PROSTOKĄTNY */
     .faq-credibility {
         background: var(--text-black);
         padding: 25px 50px;
-        border-radius: 16px; /* Prostokątny kształt z delikatnie zaokrąglonymi rogami */
+        border-radius: 16px;
         box-shadow: 0 15px 35px rgba(0,0,0,0.1);
         max-width: 900px;
         margin: 0 auto 80px auto;
@@ -35,7 +38,7 @@ title: FAQ - Najczęściej zadawane pytania
         justify-content: center;
         align-items: center;
         gap: 50px;
-        white-space: nowrap; /* Wymusza jedną linię tekstu */
+        white-space: nowrap;
     }
     .cred-pillar { display: flex; align-items: center; gap: 12px; }
     .cred-pillar i { font-size: 22px; background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -53,13 +56,13 @@ title: FAQ - Najczęściej zadawane pytania
     .faq-toc-title i { color: var(--accent-purple); }
     .faq-toc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
     .faq-toc-section h4 { font-family: 'Mulish', sans-serif; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
-    .faq-toc-section ul { list-style: none; }
+    .faq-toc-section ul { list-style: none; padding: 0; margin: 0; }
     .faq-toc-section li { margin-bottom: 12px; }
-    .faq-toc-section a { font-size: 15px; font-weight: 600; color: var(--text-black); transition: color 0.2s; }
+    .faq-toc-section a { font-size: 15px; font-weight: 600; color: var(--text-black); text-decoration: none; transition: color 0.2s; }
     .faq-toc-section a:hover { color: var(--accent-purple); text-decoration: underline; text-underline-offset: 3px; }
 
     /* GRUPY I KARTY FAQ */
-    .faq-group { margin-bottom: 60px; }
+    .faq-group { margin-bottom: 60px; scroll-margin-top: 90px; }
     .faq-group-title { font-size: 32px; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid var(--border-color); display: flex; align-items: center; gap: 15px; }
     .faq-group-title i { color: var(--accent-purple); }
 
@@ -71,7 +74,7 @@ title: FAQ - Najczęściej zadawane pytania
         margin-bottom: 24px;
         box-shadow: 0 5px 20px rgba(0,0,0,0.02);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        scroll-margin-top: 100px; /* Margines przy kliknięciu w kotwicę z TOC */
+        scroll-margin-top: 100px;
     }
     .faq-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.06); }
     .faq-card-question { font-family: 'Mulish', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent-purple); margin-bottom: 15px; line-height: 1.4; }
@@ -80,6 +83,7 @@ title: FAQ - Najczęściej zadawane pytania
     .faq-card-answer strong { color: var(--text-black); }
     .faq-card-answer a { color: var(--accent-purple); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .faq-card-answer ul { padding-left: 20px; color: var(--text-gray); margin-bottom: 15px; line-height: 1.8; }
+    .faq-card-answer ul:last-child { margin-bottom: 0; }
     .faq-card-answer li { margin-bottom: 8px; }
 
     /* RESPONSIVE */
@@ -99,7 +103,6 @@ title: FAQ - Najczęściej zadawane pytania
             padding: 25px; 
         }
     }
-    
 
     @keyframes pulseGlow {
         0% { box-shadow: 0 0 0 0 rgba(123, 44, 191, 0.5); }
@@ -107,12 +110,11 @@ title: FAQ - Najczęściej zadawane pytania
         100% { box-shadow: 0 0 0 0 rgba(123, 44, 191, 0); }
     }
 
-    /* Dopasowanie na telefonach */
     @media (max-width: 768px) {
         .floating-contact-btn {
             bottom: 85px; 
-            left: auto; /* Usunięcie przypięcia do lewej krawędzi */
-            right: 20px; /* Przypięcie do prawej krawędzi (zgodnie z poprzednim widokiem) */
+            left: auto;
+            right: 20px;
             width: 50px;
             height: 50px;
             font-size: 26px;
@@ -122,12 +124,12 @@ title: FAQ - Najczęściej zadawane pytania
 
 <header class="page-header">
     <div class="breadcrumbs">
-        <a href="{{ '/index.html' | relative_url }}">Strona główna</a> 
+        <a href="{{ '/' | relative_url }}">Strona główna</a> 
         <i class="las la-angle-right"></i>
         <span class="current">FAQs</span>
     </div>
     <h1 class="page-title">O co najczęściej <i class="marker-highlight">pytacie?</i></h1>
-    <p class="page-subtitle">Zebrałam w jednym miejscu wszystko, co warto wiedzieć przed startem. Sprawdź, jak wyglądają kulisy naszej współpracy.</p>
+    <p class="page-subtitle">Zebrałam w jednym miejscu wyjaśnienia pojęć wydawniczych oraz wszystko, co warto wiedzieć o kulisach naszej współpracy przed podpisaniem umowy.</p>
 </header>
 
 <div class="container">
@@ -147,185 +149,237 @@ title: FAQ - Najczęściej zadawane pytania
         </div>
     </div>
 
-    <nav class="faq-toc">
+    <nav class="faq-toc" aria-label="Spis treści FAQ">
         <h3 class="faq-toc-title"><i class="las la-list-ul"></i> Szybki spis treści</h3>
         <div class="faq-toc-grid">
             <div class="faq-toc-section">
-                <h4>Wycena i płatności</h4>
+                <h4>Słowniczek i usługi</h4>
+                <ul>
+                    <li><a href="#slownik-1">Arkusz wydawniczy i zzs</a></li>
+                    <li><a href="#slownik-2">Redakcja a korekta – różnice</a></li>
+                    <li><a href="#slownik-3">Czym jest rewizja?</a></li>
+                    <li><a href="#slownik-4">Czy rewizja to korekta?</a></li>
+                    <li><a href="#slownik-5">Sama korekta bez redakcji?</a></li>
+                    <li><a href="#slownik-6">Zachowanie stylu autora</a></li>
+                    <li><a href="#slownik-7">Skład DTP, e-booki i druk</a></li>
+                </ul>
+            </div>
+            <div class="faq-toc-section">
+                <h4>Proces pracy i Word</h4>
+                <ul>
+                    <li><a href="#proces-1">Po co autodiagnoza?</a></li>
+                    <li><a href="#proces-2">Darmowa próbka tekstu</a></li>
+                    <li><a href="#proces-3">Rewizja do i powyżej 4 arkuszy</a></li>
+                    <li><a href="#proces-4">Brak rewizji w strukturalnej</a></li>
+                    <li><a href="#proces-5">Luki fabularne podczas redakcji</a></li>
+                    <li><a href="#proces-6">Ile dni trwa redakcja?</a></li>
+                    <li><a href="#proces-7">Format pliku (.docx)</a></li>
+                    <li><a href="#proces-8">Śledzenie zmian w Wordzie</a></li>
+                </ul>
+            </div>
+            <div class="faq-toc-section">
+                <h4>Wycena i formalności</h4>
                 <ul>
                     <li><a href="#wycena-1">Jak wygląda wycena?</a></li>
-                    <li><a href="#wycena-2">Płatność po wykonaniu?</a></li>
-                    <li><a href="#wycena-3">Odstąpienie od umowy</a></li>
-                    <li><a href="#wycena-4">Faktury</a></li>
-                    <li><a href="#wycena-5">Jak podpisujemy umowę?</a></li>
-                </ul>
-            </div>
-            <div class="faq-toc-section">
-                <h4>Proces pracy</h4>
-                <ul>
-                    <li><a href="#proces-1">Ile trwa redakcja?</a></li>
-                    <li><a href="#proces-2">Po co autodiagnoza?</a></li>
-                    <li><a href="#proces-3">Darmowa próbka</a></li>
-                    <li><a href="#proces-4">Co to jest rewizja?</a></li>
-                    <li><a href="#proces-5">Czy rewizja to korekta?</a></li>
-                    <li><a href="#proces-6">Różnice między pakietami</a></li>
-                    <li><a href="#proces-7">Brak rewizji w strukturalnej</a></li>
-                    <li><a href="#proces-8">Format tekstu</a></li>
-                    <li><a href="#proces-9">Śledzenie zmian</a></li>
-                </ul>
-            </div>
-            <div class="faq-toc-section">
-                <h4>Usługi</h4>
-                <ul>
-                    <li><a href="#uslugi-1">Typy redakcji</a></li>
-                    <li><a href="#uslugi-2">Zachowanie stylu</a></li>
-                    <li><a href="#uslugi-3">Skład DTP</a></li>
+                    <li><a href="#wycena-2">Płatność z góry</a></li>
+                    <li><a href="#wycena-3">Jak podpisujemy umowę?</a></li>
+                    <li><a href="#wycena-4">Odstąpienie od umowy (14 dni)</a></li>
+                    <li><a href="#wycena-5">Faktury (bez VAT)</a></li>
                 </ul>
             </div>
         </div>
     </nav>
-    
+
+    <!-- =====================================================
+         GRUPA 1: SŁOWNICZEK POJĘĆ I USŁUGI
+    ====================================================== -->
+    <div class="faq-group" id="slowniczek">
+        <span id="uslugi"></span>
+        <div class="faq-group-title"><i class="las la-book-reader"></i> Słowniczek pojęć i usługi</div>
+
+        <div class="faq-card" id="slownik-1">
+            <h3 class="faq-card-question">Co to jest arkusz wydawniczy, strona znormalizowana i skrót „zzs”?</h3>
+            <div class="faq-card-answer">
+                <p>W branży wydawniczej nie rozliczamy tekstów według liczby stron widocznych w Wordzie, bo każdy autor używa innego kroju pisma, stopnia czcionki i marginesów. Stosujemy obiektywną miarę opartą na <strong>zzs</strong>, czyli <strong>znakach ze spacjami</strong>:</p>
+                <ul>
+                    <li><strong>1 arkusz wydawniczy</strong> = <span class="nowrap">40 000 znaków</span> ze spacjami (zzs).</li>
+                    <li><strong>1 strona znormalizowana</strong> = <span class="nowrap">1 800 znaków</span> ze spacjami (dlatego 1 arkusz wydawniczy odpowiada ok. <span class="nowrap">22 stronom</span> znormalizowanym).</li>
+                </ul>
+                <p>Liczbę znaków ze spacjami swojego pliku sprawdzisz w MS Word jednym kliknięciem: na dolnym pasku stanu kliknij licznik słów (np. <em>Wyrazy: 45 200</em>) – w otwartym okienku zobaczysz pozycję <em>Znaki (ze spacjami)</em>.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-2">
+            <h3 class="faq-card-question">Czym różnią się redakcja strukturalna, redakcja językowa, korekta końcowa i korekta poskładowa?</h3>
+            <div class="faq-card-answer">
+                <p>Każda z tych usług odpowiada za zupełnie inny etap pracy nad książką:</p>
+                <ul>
+                    <li><strong>Redakcja strukturalna:</strong> analiza konstrukcji opowieści, ciągów przyczynowo-skutkowych, motywacji postaci, tempa akcji, <em>plot armor</em> czy <em>info-dumpingu</em>. Na tym etapie pracujemy w komentarzach nad fundamentami fabuły, bez poprawiania przecinków.</li>
+                    <li><strong>Redakcja językowa:</strong> głęboka praca nad językiem zamkniętej już historii – przebudowa ciężkiej składni, usuwanie powtórzeń, kalk językowych i niezręczności stylistycznych, dopracowanie dialogów, gramatyki, ortografii i interpunkcji.</li>
+                    <li><strong>Korekta końcowa:</strong> ostatnie czytanie kontrolne pliku w MS Word po wcześniejszej redakcji językowej i zatwierdzeniu zmian autora. Służy wyłapaniu pozostałych literówek, drobnych potknięć interpunkcyjnych czy gramatycznych oraz ujednoliceniu zapisu edytorskiego.</li>
+                    <li><strong>Korekta poskładowa:</strong> sprawdzenie książki już po przeniesieniu jej do makiety graficznej (na gotowym pliku PDF lub w e-booku). Eliminuje błędy łamania tekstu – tzw. wdowy, sieroty (jednoliterowe spójniki na końcu wersu), bękarty czy błędne dzielenie wyrazów. W moich pakietach DTP jest wliczona w cenę składu.</li>
+                </ul>
+                <p>Pełny opis zakresu każdej usługi oraz wariantu kompleksowego (<em>Full pakietu wydawniczego</em>) znajdziesz na stronie <a href="{{ '/zasady-wspolpracy.html' | relative_url }}">Zasady współpracy</a>.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-3">
+            <h3 class="faq-card-question">Co to jest rewizja i dlaczego u różnych redaktorów wygląda inaczej?</h3>
+            <div class="faq-card-answer">
+                <p>W pracy na pliku MS Word nie istnieje jeden sztywny, ogólnorynkowy standard rewizji – każdy redaktor definiuje ją na podstawie własnego warsztatu. Biorąc pod uwagę moje doświadczenie i to, jak wymagające bywają rękopisy, ułożyłam ten proces tak, aby był przejrzysty i uczciwy dla obu stron.</p>
+                <p>Rewizja polega u mnie na <strong>porównaniu plików i weryfikacji miejsc, w których wprowadziłaś(-eś) swoje decyzje lub zmiany</strong> względem wersji otrzymanej ode mnie. Jej zasady zależą od rodzaju usługi i objętości tekstu:</p>
+                <ul>
+                    <li><strong>Po redakcji strukturalnej:</strong> rewizja nie występuje (przebudowa fabuły oznacza w praktyce nowy rękopis).</li>
+                    <li><strong>Po redakcji językowej krótszych tekstów (do <span class="nowrap">4 arkuszy</span> wydawniczych):</strong> 1 runda rewizji jest w cenie – w porównaniu plików sprawdzam zmienione przez Ciebie miejsca oraz drobne fragmenty przepisane po swojemu do maks. <span class="nowrap">2 000 zzs</span> (ok. <span class="nowrap">1 strony</span>).</li>
+                    <li><strong>Po redakcji językowej książek (powyżej <span class="nowrap">4 arkuszy</span> wydawniczych):</strong> bezpłatna rewizja nie występuje – przy pełnej powieści skala zmian wymaga pełnego czytania, czyli osobnej korekty końcowej (lub opcjonalnej korekty weryfikacyjnej za <span class="nowrap">50% stawki</span> korekty).</li>
+                    <li><strong>Po korekcie końcowej:</strong> rewizja zamykająca plik jest wliczona w cenę – w porównaniu plików sprawdzam Twoje ostatnie ingerencje, poprawiam w nich ewentualne drobne usterki, a następnie czyszczę plik technicznie za pomocą makr (z podwójnych spacji czy zbędnych znaków), przygotowując go prosto do składu DTP.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-4">
+            <h3 class="faq-card-question">Czy rewizja to to samo co korekta?</h3>
+            <div class="faq-card-answer">
+                <p><strong>Nie, rewizja nie zastępuje korekty.</strong> Podczas rewizji nie czytam całego utworu od nowa od deski do deski – porównuję wersje dokumentu i skupiam się na miejscach, które zmieniły się podczas Twojej pracy z plikiem (oraz na czystości technicznej dokumentu).</p>
+                <p>Pełne czytanie całości tekstu świeżym okiem od pierwszego do ostatniego zdania odbywa się wyłącznie w ramach <strong>korekty końcowej</strong> (lub opcjonalnej korekty weryfikacyjnej po redakcji długiej książki).</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-5">
+            <h3 class="faq-card-question">Czy mogę zamówić samą korektę końcową bez wcześniejszej redakcji językowej?</h3>
+            <div class="faq-card-answer">
+                <p>Korekta końcowa jest przeznaczona wyłącznie dla tekstów, które przeszły już rzetelną redakcję językową (u mnie lub u innego profesjonalnego redaktora) i nie wymagają przebudowy składni ani usuwania masowych powtórzeń.</p>
+                <p>Przed potwierdzeniem zlecenia na samą korektę zawsze proszę o próbki tekstu. Jeśli zobaczę w nich surowy warsztat wymagający głębokiego przeredagowania zdań, zaproponuję najpierw redakcję językową – sama korekta literówek i przecinków nie uratowałaby wtedy jakości książki.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-6">
+            <h3 class="faq-card-question">Czy zachowasz mój styl pisania?</h3>
+            <div class="faq-card-answer">
+                <p>Wielu redaktorów to obiecuje, ale powiedzmy sobie wprost: zależy, co dokładnie nazywasz <a href="https://nataliaszoppa.com/2026/06/23/styl-autora-styl-j%C4%99zyka-vs-redakcja.html">swoim stylem</a>. Często twórcy mylą unikalny głos z błędami składniowymi, chaosem językowym czy łamaniem logiki. Jeśli o to pytasz – nie, nie zachowam ich. Zostaną usunięte. Moim zadaniem jest oczyścić Twój tekst ze złych nawyków, a nie pielęgnować je pod przykrywką „stylu”.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="slownik-7">
+            <h3 class="faq-card-question">Jak wygląda skład DTP i czy pośredniczysz w zlecaniu druku?</h3>
+            <div class="faq-card-answer">
+                <p>Oferuję profesjonalny skład DTP do druku (PDF) oraz przygotowanie e-booków (EPUB, MOBI) w dwóch wariantach: szybszym <strong>Pakiecie Standard</strong> (opartym na 1 z 4 gotowych szablonów typograficznych) oraz <strong>Projekcie Indywidualnym</strong> (dedykowana makieta z ozdobnikami, ilustracjami i 5 rundami poprawek layoutu w cenie). W obu opcjach zawarta jest korekta poskładowa.</p>
+                <p>Pamiętaj o trzech ważnych zasadach: skład wykonuję wyłącznie na <strong>całkowicie zamkniętym tekście</strong> (bez dopisywania scen w trakcie łamania), do własnych grafik i niestandardowych fontów musisz posiadać <strong>licencję komercyjną</strong>, a gotowe pliki przygotowuję pod wymogi techniczne wybranej przez Ciebie drukarni, ale <strong>nie pośredniczę w zamawianiu i rozliczaniu fizycznego druku</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         GRUPA 2: PROCES PRACY I PLIK MS WORD
+    ====================================================== -->
+    <div class="faq-group" id="proces">
+        <div class="faq-group-title"><i class="las la-clipboard-list"></i> Proces pracy i plik MS Word</div>
+
+        <div class="faq-card" id="proces-1">
+            <h3 class="faq-card-question">Po co mi autodiagnoza przed wysłaniem tekstu?</h3>
+            <div class="faq-card-answer">
+                <p>Po to, żebyś nie płaciła(-ł) mi za poprawianie rzeczy, które z powodzeniem możesz dostrzec i naprawić samodzielnie! Zanim zainwestujesz budżet w redakcję strukturalną lub językową, warto przetestować fundamenty swojej historii oraz najczęstsze nawyki językowe. Bezpłatne arkusze autodiagnostyczne i poradnik pracy z beta-czytelnikami pobierzesz na stronie <a href="{{ '/oferta.html' | relative_url }}">Oferta</a>.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-2">
+            <h3 class="faq-card-question">Na czym polega darmowa próbka tekstu i ile razy mogę z niej skorzystać?</h3>
+            <div class="faq-card-answer">
+                <p>Z darmowej próbki możesz skorzystać <strong>jeden raz</strong> przed podpisaniem umowy na dany projekt. Obejmuje ona fragment do ok. <span class="nowrap">5 400 znaków</span> ze spacjami (ok. <span class="nowrap">3 stron</span> w Wordzie). Dzięki niej zobaczysz w praktyce, jak komentuję fabułę lub jak pracuję nad składnią Twoich zdań, a ja rzetelnie ocenię stan tekstu do wyceny. Nie diagnozuję jednak za darmo kolejnych, poprawionych wersji tego samego fragmentu.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-3">
+            <h3 class="faq-card-question">Dlaczego po redakcji językowej powyżej 4 arkuszy nie ma bezpłatnej rewizji?</h3>
+            <div class="faq-card-answer">
+                <p>Książki przekraczające <span class="nowrap">4 arkusze</span> wydawnicze (powyżej <span class="nowrap">160 000 zzs</span> / ok. <span class="nowrap">90 stron</span>) przechodzą podczas redakcji językowej tysiące zmian składniowych, stylistycznych i interpunkcyjnych. Wraz z nimi otrzymujesz rozbudowany plik podsumowujący Twoje błędy oraz wskazówki, jak bezpiecznie wdrażać poprawki.</p>
+                <p>Po Twojej pracy z tak dużym plikiem pobieżne przejrzenie dokumentu nie daje bezpieczeństwa wydawniczego – potrzebne jest pełne drugie czytanie, czyli osobno wyceniana <strong>korekta końcowa</strong>. Jeśli natomiast po redakcji dopisałaś(-eś) lub przepisałaś(-eś) fragmenty po swojemu i chcesz, żebym przed oddaniem tekstu do docelowej korekty przeczytała całość i domknęła Twoje zmiany, możemy umówić się na opcjonalną <strong>korektę weryfikacyjną za <span class="nowrap">50% stawki</span> pełnoprawnej korekty</strong>.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-4">
+            <h3 class="faq-card-question">Dlaczego nie ma rewizji po redakcji strukturalnej?</h3>
+            <div class="faq-card-answer">
+                <p>W redakcji strukturalnej otrzymujesz ode mnie szczegółową mapę problemów konstrukcyjnych i sugestii kierunkowych, z którymi mierzysz się we własnym tempie. Po przeniesieniu wątków, cięciach i dopisaniu brakujących scen powstaje w praktyce zupełnie nowy rękopis, wymagający przeczytania całości od początku do końca – dlatego ewentualna ponowna analiza fabularna jest traktowana jako nowe, osobno wyceniane zlecenie.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-5">
+            <h3 class="faq-card-question">Co jeśli zamówię samą redakcję językową, a w trakcie pracy wyjdą luki fabularne?</h3>
+            <div class="faq-card-answer">
+                <p>Przed podpisaniem umowy na redakcję językową przesyłasz próbki tekstu i jasno deklarujesz, że uznajesz fabułę za zamkniętą. Ponieważ pracuję z płatnością z góry i nie rozliczam ani nie zwracam części wynagrodzenia wstecz w połowie zlecenia, w razie ujawnienia dziur logicznych <strong>realizuję zamówioną usługę językową do końca</strong>. Zauważone nieścisłości fabularne mogę krótko zasygnalizować w komentarzu, ale ich nie naprawiam – przepracowujesz je samodzielnie po otrzymaniu pliku.</p>
+                <p>Jeśli już przed startem czujesz, że konstrukcja historii wymaga wsparcia, poinformuj mnie o tym podczas wyceny – zaczniemy wtedy od <em>redakcji strukturalnej</em> albo wybierzemy <em>Full pakiet wydawniczy</em>.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-6">
+            <h3 class="faq-card-question">Ile dni trwa redakcja?</h3>
+            <div class="faq-card-answer">
+                <p>Nad tekstami pracuję od poniedziałku do piątku, więc czas realizacji zawsze podaję w dniach roboczych. Zależy on od objętości, stanu wyjściowego tekstu oraz mojego aktualnego obłożenia w kalendarzu – wiążący termin otrzymasz razem z wyceną. W trakcie pracy nie znikam bez wieści: regularnie podsyłam krótkie update’y z postępów.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-7">
+            <h3 class="faq-card-question">W jakim formacie przesłać tekst?</h3>
+            <div class="faq-card-answer">
+                <p>Przyjmuję pliki wyłącznie w edytowalnym formacie <strong>.docx (MS Word)</strong>. Nie redaguję ani nie koryguję tekstów bezpośrednio w plikach PDF (z wyjątkiem korekty poskładowej w ramach usługi DTP) – jeśli dysponujesz tylko PDF-em, przed wysłaniem tekstu przekonwertuj go na poprawny dokument Worda.</p>
+            </div>
+        </div>
+
+        <div class="faq-card" id="proces-8">
+            <h3 class="faq-card-question">Nie umiem pracować w trybie <em>Śledzenie zmian</em> – co zrobić?</h3>
+            <div class="faq-card-answer">
+                <p>Praca w trybie <em>Śledzenie zmian</em> w MS Word to standard wydawniczy i podstawa naszej współpracy – daje Ci pełną kontrolę nad każdą moją propozycją i pozwala bezpiecznie zatwierdzać lub odrzucać poprawki, np. w wygodnym widoku <em>Prosta adiustacja</em>.</p>
+                <p>Jeśli nigdy wcześniej z niego nie korzystałaś(-eś), spokojnie – przygotowałam na tę okazję bezpłatną, prostą instrukcję ze wskazówkami krok po kroku. Zapoznaj się z nią jeszcze przed startem naszej współpracy: <a href="{{ '/sledzenie-zmian-word.html' | relative_url }}">Jak pracować w trybie <em>Śledzenie zmian</em> w Wordzie →</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         GRUPA 3: WYCENA, UMOWA I PŁATNOŚCI
+    ====================================================== -->
     <div class="faq-group" id="wycena">
-        <div class="faq-group-title"><i class="las la-wallet"></i> Wycena i płatności</div>
+        <div class="faq-group-title"><i class="las la-wallet"></i> Wycena, umowa i płatności</div>
         
         <div class="faq-card" id="wycena-1">
-            <h3 class="faq-card-question">Jak wygląda wycena?</h3>
+            <h3 class="faq-card-question">Jak wygląda wycena i co przesłać w pierwszym mailu?</h3>
             <div class="faq-card-answer">
-                <p>Każde zlecenie wyceniam indywidualnie. Cena zależy od objętości tekstu, jego jakości, stopnia trudności oraz oczekiwanego terminu. Prześlij mi próbkę lub całość tekstu – odpiszę z wyceną (zazwyczaj w ciągu 48 godzin).</p>
-                <p>Stawki orientacyjne znajdziesz na stronie <a href="{{ '/cennik.html' | relative_url }}">Cennik</a>.</p>
+                <p>Każde zlecenie wyceniam indywidualnie na podstawie objętości (liczby znaków ze spacjami), kondycji językowej lub fabularnej tekstu oraz terminu. W wiadomości prześlij krótki opis projektu, łączną objętość pliku oraz <strong>trzy krótkie próbki z początku, środka i końca książki</strong> (lub cały plik do wglądu) – wrócę z wyceną zazwyczaj w ciągu 48 godzin.</p>
+                <p>Widełki cenowe poszczególnych usług sprawdzisz wcześniej w zakładce <a href="{{ '/cennik.html' | relative_url }}">Cennik</a>.</p>
             </div>
         </div>
 
         <div class="faq-card" id="wycena-2">
             <h3 class="faq-card-question">Czy mogę zapłacić po wykonaniu usługi?</h3>
             <div class="faq-card-answer">
-                <p>Nie. Pracę z tekstem rozpoczynam po opłaceniu faktury i podpisaniu umowy.</p>
+                <p>Nie. Pracę nad każdym zleceniem rozpoczynam wyłącznie po podpisaniu umowy oraz opłaceniu faktury w 100% z góry. Dzięki temu termin w moim kalendarzu jest zarezerwowany wyłącznie dla Twojej książki.</p>
             </div>
         </div>
 
         <div class="faq-card" id="wycena-3">
-            <h3 class="faq-card-question">Na czym polega odstąpienie od umowy?</h3>
+            <h3 class="faq-card-question">W jaki sposób podpisujemy umowę?</h3>
             <div class="faq-card-answer">
-                <p>Po podpisaniu umowy jako Autor masz ustawowe 14 dni, aby z niej zrezygnować. Mając to na uwadze, w tym okresie nie podejmuję się pracy nad plikiem. Przystępuję do redakcji po upłynięciu tego czasu (chyba że wyrazisz zgodę na rezygnację z tego prawa, by przyspieszyć proces).</p>
+                <p>Umowę przesyłam w zabezpieczonym pliku PDF, co chroni integralność ustalonych warunków dla obu stron. Dokument możesz podpisać na dwa wygodne sposoby:</p>
+                <ul>
+                    <li><strong>Elektronicznie:</strong> najszybsza opcja to bezpłatny podpis przez państwowy profil zaufany (ePUAP) lub inną platformę do podpisu elektronicznego.</li>
+                    <li><strong>Tradycyjnie:</strong> możesz wydrukować umowę, podpisać ją odręcznie, a następnie odesłać mi czytelny skan.</li>
+                </ul>
             </div>
         </div>
 
         <div class="faq-card" id="wycena-4">
-            <h3 class="faq-card-question">Czy wystawiasz faktury?</h3>
+            <h3 class="faq-card-question">Na czym polega ustawowe odstąpienie od umowy (14 dni)?</h3>
             <div class="faq-card-answer">
-                <p>Tak – prowadzę jednoosobową działalność gospodarczą i wystawiam faktury. Nie jestem płatnikiem VAT, więc na fakturze nie ma podatku VAT. Co to oznacza? Jeśli umówimy się na kwotę 500 złotych, taka liczba będzie też na fakturze i taką kwotę przelejesz na moje konto.</p>
+                <p>Zawierając umowę na odległość jako konsument, masz ustawowe 14 dni na odstąpienie od niej. Standardowo w tym okresie nie rozpoczynam jeszcze pracy nad plikiem – przystępuję do redakcji po upływie 14 dni, chyba że zależy Ci na szybszym starcie i w umowie wyrazisz wyraźną zgodę na rozpoczęcie świadczenia usługi przed upływem tego terminu.</p>
             </div>
         </div>
 
         <div class="faq-card" id="wycena-5">
-            <h3 class="faq-card-question">W jaki sposób podpisujemy umowę?</h3>
+            <h3 class="faq-card-question">Czy wystawiasz faktury?</h3>
             <div class="faq-card-answer">
-                <p>Umowę przesyłam zawsze w zabezpieczonym formacie PDF. Dzięki temu obie strony mają gwarancję, że nikt nie ingerował w ustalony tekst i warunki. Dokument możesz podpisać na dwa wygodne sposoby:</p>
-                <ul>
-                    <li><strong>Elektronicznie:</strong> najszyjsza opcja to wykorzystanie bezpłatnego, państwowego Profilu Zaufanego (podpis ePUAP) lub platform do e-podpisu.</li>
-                    <li><strong>Tradycyjnie:</strong> możesz wydrukować dokument, złożyć odręczny podpis, a następnie odesłać mi jego czytelny skan.</li>
-                </ul>
+                <p>Tak – prowadzę jednoosobową działalność gospodarczą i do każdego zlecenia wystawiam fakturę. Korzystam ze zwolnienia z VAT, więc na dokumencie nie doliczam podatku VAT: jeśli umawiamy się na kwotę <span class="nowrap">500 zł</span>, dokładnie taka suma widnieje na fakturze i dokładnie tyle przelewasz na konto.</p>
             </div>
         </div>
     </div>
 
-    <div class="faq-group" id="proces">
-        <div class="faq-group-title"><i class="las la-clipboard-list"></i> Proces pracy</div>
-        
-        <div class="faq-card" id="proces-1">
-            <h3 class="faq-card-question">Ile dni trwa redakcja?</h3>
-            <div class="faq-card-answer">
-                <p>Obie redakcje liczę w dniach roboczych. Wszystko zależy od tematyki i trudności tekstu. Dokładny i wiążący termin otrzymasz zawsze razem z wyceną.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-2">
-            <h3 class="faq-card-question">Po co mi autodiagnoza?</h3>
-            <div class="faq-card-answer">
-                <p>Po to, żebyś nie płacił(-a) mi za to, co możesz dostrzec i naprawić sam(-a)! Zanim przejdziesz do redakcji językowej lub strukturalnej, warto przetestować fundamenty swojej historii. To oszczędność Twojego czasu, nerwów i portfela.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-3">
-            <h3 class="faq-card-question">Ile razy mogę skorzystać z darmowej konsultacji (próbki)?</h3>
-            <div class="faq-card-answer">
-                <p>Tylko raz. W ramach próbki weryfikuję jakość i wskazuję kierunek, ale nie diagnozuję kolejnych poprawionych przez Ciebie plików za darmo.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-4">
-            <h3 class="faq-card-question">Co to jest rewizja?</h3>
-            <div class="faq-card-answer">
-                <p>Rewizja to etap następujący bezpośrednio po skończonej <strong>redakcji językowej</strong>. Gdy odeślę Ci poprawiony plik, masz czas na zapoznanie się ze zmianami, skonsultowanie ze mną ewentualnych wątpliwości oraz wdrożenie poprawek.</p>
-                <p>Następnie odsyłasz mi jeden docelowy plik (ze swoimi pytaniami w komentarzach), a ja sprawdzam wyłącznie to, <strong>czy wszystkie zmiany wprowadziły się prawidłowo</strong>. Weryfikuję kwestie czysto techniczne wynikające z akceptowania lub odrzucania poprawek – np. czy fragment zdania przypadkiem się nie uciął albo czy po usunięciu słowa nie została podwójna spacja bądź podwójna kropka. Na tym etapie nie ingeruję już w samą treść tekstu.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-5">
-            <h3 class="faq-card-question">Czy rewizja to korekta?</h3>
-            <div class="faq-card-answer">
-                <p><strong>Nie, rewizja to nie jest to samo co korekta.</strong> W trakcie rewizji nie czytam całego tekstu od nowa od deski do deski i nie wprowadzam już zmian językowych.</p>
-                <p>Rewizja skupia się jedynie na miejscach, w których wcześniej pracowaliśmy nad tekstem (sprawdzam poprawność wdrożenia zmian redakcyjnych). Nie obejmuje wyłapywania przeoczonych przecinków, literówek czy drobnych błędów w pozostałych partiach tekstu – tym zajmuję się dopiero podczas pełnoprawnej korekty.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-6">
-            <h3 class="faq-card-question">Czym różni się pakiet „redakcja + rewizja” od pakietu „redakcja + rewizja + korekta”?</h3>
-            <div class="faq-card-answer">
-                <p>Różnica polega na tym, czy po zaakceptowaniu zmian redakcyjnych tekst przechodzi jeszcze pełne drugie czytanie:</p>
-                <ul>
-                    <li><strong>Redakcja + rewizja:</strong> wykonuję redakcję językową, a Ty odsyłasz mi plik po przejrzeniu zmian. W ramach rewizji konsultujemy wątpliwości i sprawdzam technicznie miejsca wprowadzonych poprawek (czy nic się nie ucięło, czy nie ma podwójnych spacji lub kropek). Po zamknięciu tych ustaleń nasza praca nad plikiem się kończy – tekst nie jest już czytany przeze mnie po raz drugi.</li>
-                    <li><strong>Redakcja + rewizja + korekta:</strong> przechodzimy przez redakcję oraz rewizję (wspólnie uzgadniamy i zamykamy zmiany redakcyjne), a następnie przystępuję do <strong>normalnej korekty</strong>. Oznacza to, że czytam cały tekst jeszcze raz od początku do końca, wyłapując ostatnie literówki, brakujące przecinki i wszelkie drobne usterki, które mogły zostać w tekście lub pojawić się podczas pracy nad zmianami.</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-7">
-            <h3 class="faq-card-question">Dlaczego nie ma rewizji po redakcji strukturalnej?</h3>
-            <div class="faq-card-answer">
-                <p>Zostawiam Ci solidną listę błędów i adnotacji, z którymi musisz zmierzyć się samodzielnie. Rewizja po tak głębokim procesie, jakim jest praca nad całą architekturą powieści (dopisywanie i usuwanie scen), to w praktyce czytanie zupełnie nowego pliku. Jest to czasochłonne, więc takie kolejne czytanie całości to tak naprawdę nowe zamówienie tej usługi.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-8">
-            <h3 class="faq-card-question">W jakim formacie powinienem/powinnam przesłać tekst?</h3>
-            <div class="faq-card-answer">
-                <p>Przyjmuję pliki wyłącznie w formacie <strong>.docx (Word)</strong>. Nie pracuję na innych formatach ani na plikach PDF – jeśli masz PDF-a, sprawdź czy możliwa jest jego konwersja do edytowalnego formatu.</p>
-            </div>
-        </div>
-
-        <div class="faq-card" id="proces-9">
-            <h3 class="faq-card-question">Nie umiem pracować w trybie śledzenia zmian, co zrobić?</h3>
-            <div class="faq-card-answer">
-                <p>Praca w trybie „Śledzenia zmian” w MS Word to absolutny standard branżowy i podstawa naszej współpracy. Bez tego nie będziesz w stanie bezpiecznie akceptować lub odrzucać moich poprawek ani odpowiadać na komentarze.</p>
-                <p>Jeśli nigdy z tego nie korzystałeś(-aś), nie martw się – to bardzo intuicyjne narzędzie. Wymagam jednak, abyś zapoznał(-a) się z jego działaniem, <strong>zanim</strong> rozpoczniemy pracę. Wpisz w YouTube hasło „śledzenie zmian Word poradnik” i obejrzyj krótki tutorial.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="faq-group" id="uslugi">
-        <div class="faq-group-title"><i class="las la-book-reader"></i> Usługi</div>
-        
-        <div class="faq-card" id="uslugi-1">
-            <h3 class="faq-card-question">Jaka jest różnica między redakcją strukturalną i językową?</h3>
-            <div class="faq-card-answer">
-                <p><strong>Redakcja strukturalna</strong> to ocena fabuły, logiki, postaci i napięcia. Wyłapujemy na tym etapie „plot armor”, płaskie postaci i dziury w mechanice świata i wiele innych.</p>
-                <p><strong>Redakcja językowa</strong> następuje dopiero, gdy struktura jest solidna. Skupia się wyłącznie na płynności zdań, powtórzeniach i poprawnej warstwie leksykalnej.</p>
-            </div>
-        </div>
-        
-        <div class="faq-card" id="uslugi-2">
-            <h3 class="faq-card-question">Czy zachowasz mój styl pisania?</h3>
-            <div class="faq-card-answer">
-                <p>Wielu redaktorów to obiecuje, ale powiedzmy sobie wprost: zależy, co dokładnie nazywasz <a href="https://nataliaszoppa.com/2026/06/23/styl-autora-styl-j%C4%99zyka-vs-redakcja.html">swoim stylem.</a> Często twórcy mylą unikalny głos z błędami składniowymi, chaosem językowym czy łamaniem logiki. Jeśli o to pytasz – nie, nie zachowam ich. Zostaną usunięte. Moim zadaniem jest oczyścić Twój tekst ze złych nawyków, a nie pielęgnować je pod przykrywką „stylu”.</p>
-            </div>
-        </div>
-        
-        <div class="faq-card" id="uslugi-3">
-            <h3 class="faq-card-question">Czy zajmujesz się też składem DTP?</h3>
-            <div class="faq-card-answer">
-                <p>Tak! Oferuję skład DTP, czyli profesjonalne przygotowanie pliku do druku lub publikacji cyfrowej. Dbam o typografię, estetykę i czytelność na każdej stronie. Efektem jest plik gotowy do przekazania do drukarni (PDF) lub dystrybucji (e-book / EPUB).</p>
-            </div>
-        </div>
-    </div>
 </div>
