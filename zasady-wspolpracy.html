@@ -39,7 +39,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         border-radius: 4px 6px 4px 6px;
         background:
             conic-gradient(at 0 100%, rgb(123 44 191 / 42%) 1%, #fff0 3.5%) no-repeat 0 0 / auto 120%,
-            conic-gradient(from 180deg at 100% 0, #fff0, rgb(123 44 191 / 42%) 1%, #fff0 4%) no-repeat 100% 100% / auto 120%,
+            conic-gradient(from 180deg at 100% 0, #fff0, rgb(123 44 191 / 35%) 1%, #fff0 4%) no-repeat 100% 100% / auto 120%,
             linear-gradient(50deg, rgb(123 44 191 / 24%), rgb(123 44 191 / 11%) 75%, rgb(123 44 191 / 22%)) no-repeat center / auto,
             #ffffff;
         rotate: -1.5deg;
@@ -291,6 +291,18 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         text-decoration-color: var(--accent-purple);
     }
 
+    /* ===== PASEK ODSYŁAJĄCY DO SŁOWNICZKA / FAQ ===== */
+    #ed-guide .faq-bridge-band {
+        padding: 26px 0;
+        border-top: 1px solid var(--border-color);
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--text-gray);
+    }
+    #ed-guide .faq-bridge-band strong {
+        color: var(--text-black);
+    }
+
     /* ===== 1. WSTĘP I METAFORA BIZNESOWA ===== */
     #ed-guide .intro-lead-text p {
         font-size: 17px;
@@ -505,13 +517,60 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--text-muted);
     }
 
+    /* ===== POWTARZALNY MODUŁ: DODATKOWE USŁUGI W CENIE (01, 02, 03) ===== */
+    #ed-guide .extra-service-block {
+        margin-top: 34px;
+        padding-top: 34px;
+        border-top: 1px solid var(--border-color);
+    }
+    #ed-guide .extra-service-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'Mulish', sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+        color: var(--accent-purple);
+        margin-bottom: 8px;
+    }
+    #ed-guide .extra-service-label::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gradient);
+        display: inline-block;
+    }
+    #ed-guide .extra-service-block h3 {
+        font-family: 'Lora', serif;
+        font-size: 21.5px;
+        color: var(--text-black);
+        margin: 0 0 12px 0;
+        line-height: 1.35;
+    }
+    #ed-guide .extra-service-block > p {
+        font-size: 14.8px;
+        line-height: 1.72;
+        color: var(--text-gray);
+        margin: 0 0 14px 0;
+    }
+    #ed-guide .extra-service-block > p:last-child {
+        margin-bottom: 0;
+    }
+    #ed-guide .extra-service-block strong {
+        color: var(--text-black);
+    }
+
     /* ===== NOTATKI REDAKCYJNE Z PASKIEM GRADIENTOWYM ===== */
     #ed-guide .ed-callout {
         position: relative;
-        margin-top: 32px;
+        margin-top: 28px;
         padding: 4px 0 4px 22px;
     }
     #ed-guide .ed-callout.is-highlighted {
+        margin-top: 34px;
         background: var(--bg-tint);
         padding: 22px 26px 22px 28px;
         border-radius: 0 12px 12px 0;
@@ -596,7 +655,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         display: block;
     }
 
-    /* ===== PODSEKCJE WEWNĄTRZ REDAKCJI JĘZYKOWEJ (REWIZJA + PRACA W WORDZIE) ===== */
+    /* ===== PODSEKCJE WEWNĄTRZ REDAKCJI JĘZYKOWEJ (TABELA + PRACA W WORDZIE) ===== */
     #ed-guide .ed-subsection {
         margin-top: 36px;
         padding-top: 36px;
@@ -616,12 +675,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         font-size: 14.8px;
         line-height: 1.72;
         color: var(--text-gray);
-        margin: 0 0 24px 0;
+        margin: 0 0 22px 0;
     }
 
     /* Lekka tabela typograficzna */
     #ed-guide .table-scroll {
         overflow-x: auto;
+        margin-top: 20px;
     }
     #ed-guide .ed-table {
         width: 100%;
@@ -678,11 +738,11 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         padding: 24px 0 0 0;
     }
 
-    /* 5 zasad pracy w pliku MS Word + osobny akapit z instrukcją w liniach separacyjnych */
+    /* Zasady pracy w pliku MS Word + osobny akapit z instrukcją */
     #ed-guide .word-rules {
         list-style: none;
         padding: 0;
-        margin-top: 22px;
+        margin-top: 10px;
     }
     #ed-guide .word-rules li {
         display: grid;
@@ -1067,8 +1127,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         ====================================================== -->
         <section id="wstep" class="ed-section is-first anchor-target">
             <div class="intro-lead-text">
-                <p>Współpraca redaktora i autora opiera się przede wszystkim na dialogu. Brzmi kiczowato? Trochę tak. Ale już tłumaczę, o co chodzi.</p>
-                <p>Jeszcze się taki autor nie urodził, który napisałby książkę idealną i to w pierwszym podejściu.</p>
+                <p>Współpraca redaktora i autora opiera się przede wszystkim na dialogu. Brzmi kiczowato? Trochę tak. Ale już tłumaczę, o co w tym naprawdę chodzi.</p>
+                <p>Jeszcze się taki autor nie zdarzył, który napisałby książkę idealną w pierwszym podejściu – i to zupełnie w pojedynkę.</p>
             </div>
 
             <div class="intro-story-block">
@@ -1078,6 +1138,11 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 <p>Właśnie tak wygląda relacja autor – redaktor. <strong>Autor to szef, a redaktor to menedżer projektu.</strong> Trzymam rękę na pulsie, wskazuję rozwiązania i daję sugestie, które rozwiną Twoją fabułę. Jako szef możesz zrobić wiele sam, ale z profesjonalnym wsparciem zajdziesz znacznie dalej.</p>
             </div>
         </section>
+
+        <!-- Odnośnik do wyjaśnienia pojęć w FAQ na samym początku przewodnika -->
+        <div class="faq-bridge-band">
+            <strong>Pierwszy raz wydajesz książkę?</strong> Wyjaśnienie podstawowych pojęć (czym różnią się redakcja, korekta i rewizja oraz czym jest arkusz wydawniczy) znajdziesz w zakładce <a href="{{ '/faqs.html' | relative_url }}" class="inline-link">Baza wiedzy (FAQ) →</a>
+        </div>
 
         <!-- =====================================================
              2. ŚCIEŻKA AUTORA — PIONOWA LISTA KROKÓW BEZ BOKSÓW
@@ -1249,6 +1314,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
             </div>
 
+            <!-- POWTARZALNY MODUŁ: DODATKOWE USŁUGI W CENIE -->
+            <div class="extra-service-block">
+                <span class="extra-service-label">Dodatkowe usługi w cenie</span>
+                <h3>Brak (ponowne czytanie zmienionego tekstu to osobny projekt)</h3>
+                <p>Redakcja strukturalna polega na głębokiej przebudowie opowieści – po wprowadzeniu wszystkich sugerowanych zmian, dopisaniu brakujących ogniw i przepisaniu scen powstaje w praktyce nowy rękopis, który wymaga pełnego przeczytania od początku do końca. Jeśli po swoich poprawkach zechcesz ponownie poddać tekst analizie fabularnej, traktujemy to jako nowe zlecenie (osobna wycena, umowa i faktura).</p>
+            </div>
+
             <div class="ed-callout">
                 <p><strong>Co otrzymujesz po zakończeniu:</strong> swój plik źródłowy (<span class="nowrap">.docx</span>) z rozbudowanymi komentarzami i uwagami wpisanymi bezpośrednio w tekście. Od razu widzisz, co nie działa i w jakim kierunku możesz poprowadzić dany wątek.</p>
             </div>
@@ -1312,10 +1384,11 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </ul>
             </div>
 
-            <!-- Podsekcja 1: Tabela dwutorowej rewizji -->
-            <div id="rewizja" class="ed-subsection anchor-target">
-                <h3>Dwie ścieżki po redakcji językowej – jak działa rewizja?</h3>
-                <p class="ed-sublead">Przy książkach powyżej <span class="nowrap">4 arkuszy</span> liczba zmian językowych jest tak duża, że rzetelne sprawdzenie poprawek autora wymaga pełnego drugiego czytania. Dlatego przebieg współpracy po odesłaniu pliku zależy od objętości tekstu:</p>
+            <!-- POWTARZALNY MODUŁ: DODATKOWE USŁUGI W CENIE (REWIZJA) -->
+            <div id="rewizja" class="extra-service-block anchor-target">
+                <span class="extra-service-label">Dodatkowe usługi w cenie</span>
+                <h3>Rewizja zmian w cenie (do <span class="nowrap">4 arkuszy</span>) lub opcjonalna korekta weryfikacyjna za <span class="nowrap">50% stawki</span> (powyżej <span class="nowrap">4 arkuszy</span>)</h3>
+                <p>Przy dłuższych książkach liczba poprawek językowych jest na tyle duża, że rzetelne sprawdzenie wszystkich ingerencji autora wymaga pełnego czytania tekstu. Dlatego zasady rewizji po odesłaniu pliku zależą od objętości utworu (więcej o tym, jak rozumiem rewizję, przeczytasz w <a href="{{ '/faqs.html' | relative_url }}" class="inline-link">FAQ</a>):</p>
 
                 <div class="table-scroll">
                     <table class="ed-table">
@@ -1340,13 +1413,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                             </tr>
                             <tr>
                                 <td class="row-title">Co zawiera cena redakcji?</td>
-                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, indywidualny plik podsumowujący błędy, 1 zbiorczą rundę pytań oraz <strong>1 rundę rewizji w cenie</strong>.</td>
-                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, <strong>rozbudowany plik podsumowujący Twoje błędy ze wskazówkami do bezpiecznego wdrażania poprawek</strong> oraz 1 zbiorczą rundę pytań.</td>
+                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, indywidualny plik podsumowujący błędy, 1 zbiorczą rundę pytań oraz <strong>1 rewizję zmian w cenie</strong>.</td>
+                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, <strong>rozbudowany plik podsumowujący błędy ze wskazówkami do bezpiecznego wdrażania poprawek</strong> oraz 1 zbiorczą rundę pytań (bez bezpłatnej rewizji).</td>
                             </tr>
                             <tr>
-                                <td class="row-title">Co po Twojej weryfikacji?</td>
-                                <td>Odsyłasz plik z włączonym trybem <em>Śledzenie zmian</em>. Sprawdzam zmodyfikowane przez Ciebie miejsca i drobne dopiski (do ok. <span class="nowrap">3 600 zzs</span> / <span class="nowrap">2 stron</span> znormalizowanych) oraz czystość techniczną dokumentu.</td>
-                                <td><strong>Nie wykonuję rewizji po redakcji.</strong> Po zatwierdzeniu zmian kolejnym krokiem jest pełna, <strong>osobno wyceniana korekta</strong> (u mnie lub u innego korektora).</td>
+                                <td class="row-title">Co dzieje się po Twojej weryfikacji?</td>
+                                <td>Nie czytam tekstu ponownie w całości – <strong>porównuję pliki</strong> i weryfikuję miejsca zmienione przez Ciebie względem wersji po redakcji. Sprawdzam też fragmenty przepisane po swojemu (np. na moją sugestię z komentarza) <strong>do maks. <span class="nowrap">2 000 zzs</span></strong> (ok. <span class="nowrap">1 strony</span>).</td>
+                                <td>Kolejnym etapem jest pełna, osobno wyceniana <strong>korekta końcowa</strong>. Jeśli jednak po redakcji dopisujesz lub przepisujesz fragmenty i chcesz, żebym przed oddaniem pliku do korekty przeczytała całość i domknęła Twoje zmiany, możesz dokupić <strong>korektę weryfikacyjną za <span class="nowrap">50% stawki</span> pełnoprawnej korekty</strong>.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1354,34 +1427,36 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 <p class="table-caption">*<span class="nowrap">1 arkusz</span> wydawniczy = <span class="nowrap">40 000 znaków</span> ze spacjami (ok. <span class="nowrap">22 strony</span> znormalizowane). Rewizja w Ścieżce 1 obejmuje wyłącznie warstwę językową i techniczną zmienionych miejsc.</p>
             </div>
 
-            <!-- Podsekcja 2: Zasady pracy w MS Word -->
+            <!-- Podsekcja: Zasady pracy w MS Word po otrzymaniu redakcji -->
             <div id="praca-w-wordzie" class="ed-subsection after-caption anchor-target">
-                <h3>Jak pracujemy na pliku MS Word po redakcji?</h3>
+                <h3>Jak pracujemy w pliku MS Word po otrzymaniu redakcji?</h3>
+                <p class="ed-sublead">Poniżej znajdziesz najważniejsze zasady w pigułce, które ułatwią Ci spokojne przejście przez zredagowany tekst:</p>
+
                 <ol class="word-rules">
                     <li>
                         <span class="word-rule-num">01</span>
-                        <div><strong class="rule-title">Zacznij od pliku podsumowującego.</strong> Nie komentuję każdego przecinka. Przeczytaj zestawienie Twoich najczęstszych błędów, a to od razu wyjaśni większość zmian w pliku.</div>
+                        <div><strong class="rule-title">Podejdź do poprawek na spokojnie i z dystansem.</strong> Widok wielu oznaczeń przy pierwszym otwarciu pliku potrafi przytłoczyć – daj sobie chwilę oddechu. Moje poprawki i komentarze nie są oceną Ciebie, tylko propozycjami, które mają wydobyć z Twojej książki to, co najlepsze.</div>
                     </li>
                     <li>
                         <span class="word-rule-num">02</span>
-                        <div><strong class="rule-title">Pracuj w widoku <em>Prosta adiustacja</em>.</strong> W zakładce <em>Recenzja</em> przełącz widok na <em>Prosta adiustacja</em> – zobaczysz czysty tekst docelowy bez przytłaczających skreśleń. Jeśli chcesz zobaczyć, jak wygląda konkretne zdanie w widoku <em>Cała adiustacja</em>, zaznacz je i z trybu <em>Prosta adiustacja</em> przełącz na <em>Cała adiustacja</em>. Wtedy Word wyświetli to zdanie i nie przeniesie Cię na początek pliku.</div>
+                        <div><strong class="rule-title">Zacznij od pliku podsumowującego.</strong> Nie komentuję każdego przecinka. Przeczytaj najpierw zestawienie Twoich najczęstszych błędów, a od razu zrozumiesz większość zmian wprowadzonych w tekście.</div>
                     </li>
                     <li>
                         <span class="word-rule-num">03</span>
-                        <div><strong class="rule-title">Uważaj przy własnych przeróbkach.</strong> Przepisując zdanie po swojemu, przeczytaj je, aby nie zgubić przecinka czy nie zostawić podwójnej spacji. Jeśli odsyłasz plik na rewizję, a przepisujesz zdania po swojemu i chcesz, żebym je sprawdziła, pracuj w trybie <em>Śledzenie zmian</em>.</div>
+                        <div><strong class="rule-title">Pracuj w widoku <em>Prosta adiustacja</em>.</strong> W zakładce <em>Recenzja</em> przełącz widok na <em>Prosta adiustacja</em> – zobaczysz czysty tekst docelowy bez przytłaczających skreśleń. Jeśli chcesz sprawdzić konkretne zdanie w widoku <em>Cała adiustacja</em>, najpierw je zaznacz, a dopiero potem przełącz widok – dzięki temu Word nie przeniesie Cię na początek pliku.</div>
                     </li>
                     <li>
                         <span class="word-rule-num">04</span>
-                        <div><strong class="rule-title">Komentarze tylko do złożonych spraw.</strong> Nie odpisuj w komentarzach na drobne poprawki językowe – używaj ich wyłącznie przy pytaniach o sens sceny lub kluczowych wątpliwościach.</div>
+                        <div><strong class="rule-title">Uważaj przy własnych przeróbkach.</strong> Przepisując zdanie po swojemu, przeczytaj je w całości, aby nie zgubić przecinka czy nie zostawić podwójnej spacji. Jeśli odsyłasz plik na rewizję i chcesz, żebym sprawdziła przepisane przez Ciebie zdania, pracuj w trybie <em>Śledzenie zmian</em>.</div>
                     </li>
                     <li>
                         <span class="word-rule-num">05</span>
-                        <div><strong class="rule-title">Jedna zbiorcza wiadomość zwrotna.</strong> Wszystkie pytania zbierz po lekturze w <strong>jednym zbiorczym e-mailu</strong> lub jednym pliku zwrotnym.</div>
+                        <div><strong class="rule-title">Komentarze do złożonych spraw i jedna wiadomość zwrotna.</strong> Nie odpisuj w komentarzach na drobne poprawki językowe – zostaw je na pytania o sens sceny lub kluczowe wątpliwości, a po lekturze zbierz wszystkie pytania w <strong>jednym zbiorczym e-mailu</strong> lub jednym pliku zwrotnym.</div>
                     </li>
                 </ol>
 
                 <p class="word-guide-band">
-                    Instrukcję techniczną krok po kroku znajdziesz tutaj: <a href="{{ '/sledzenie-zmian-word.html' | relative_url }}" class="inline-link">Jak pracować w trybie <em>Śledzenie zmian</em> →</a>
+                    Więcej szczegółów technicznych i zrzuty ekranu krok po kroku znajdziesz w darmowym poradniku: <a href="{{ '/sledzenie-zmian-word.html' | relative_url }}" class="inline-link">Jak pracować w trybie <em>Śledzenie zmian</em> →</a>
                 </p>
             </div>
 
@@ -1403,15 +1478,16 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <section id="korekta" class="ed-section ends-with-band anchor-target">
             <span class="eyebrow">Usługa 03 • Ostateczny szlif</span>
             <h2 class="ed-h2">Korekta końcowa</h2>
-            <p class="ed-lead no-bottom">Ostatnie, uważne czytanie kontrolne dla tekstów, które są już dopracowane językowo i mają zatwierdzone wszystkie poprawki redakcyjne. Celem jest wyeliminowanie drobnych usterek przed składem lub publikacją.</p>
+            <p class="ed-lead no-bottom">Ostatnie, uważne czytanie kontrolne dla tekstów, które przeszły już redakcję strukturalną oraz językową i mają zatwierdzone wszystkie poprawki redakcyjne. Celem jest wyeliminowanie drobnych usterek językowych i edytorskich przed składem lub publikacją.</p>
 
             <div class="scope-cols">
                 <div class="scope-col">
                     <h3>Co obejmuje i kto skorzysta</h3>
                     <ul class="scope-list list-yes">
-                        <li><strong>Dla kogo:</strong> dla tekstów po profesjonalnej redakcji językowej, dopracowanych stylistycznie, wymagających jedynie ostatniego szlifu.</li>
+                        <li><strong>Dla kogo:</strong> dla tekstów po profesjonalnej redakcji językowej, dopracowanych stylistycznie, wymagających jedynie ostatniego szlifu przed składem.</li>
                         <li><strong>Co obejmuje:</strong> usunięcie pozostałych literówek, błędów ortograficznych i drobnych potknięć interpunkcyjnych,</li>
-                        <li>wyłapanie usterek powstałych podczas autorskiego wprowadzania zmian po redakcji (np. podwójnych spacji, zgubionych słów, błędów fleksyjnych),</li>
+                        <li>poprawę pojedynczych usterek gramatycznych i leksykalnych (np. błędnie użytych imiesłowów, błędów fleksyjnych czy zniekształconych frazeologizmów),</li>
+                        <li>wyłapanie drobiazgów powstałych podczas autorskiego wprowadzania zmian po redakcji (np. podwójnych spacji czy zgubionych słów),</li>
                         <li>ujednolicenie detali edytorskich (półpauz, cudzysłowów, skrótów i zapisu liczb).</li>
                     </ul>
                 </div>
@@ -1424,6 +1500,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                         <li>ingerencji w fabułę, logikę wydarzeń i strukturę rozdziałów.</li>
                     </ul>
                 </div>
+            </div>
+
+            <!-- POWTARZALNY MODUŁ: DODATKOWE USŁUGI W CENIE -->
+            <div class="extra-service-block">
+                <span class="extra-service-label">Dodatkowe usługi w cenie</span>
+                <h3>Rewizja końcowa i przygotowanie pliku do składu</h3>
+                <p>W cenę korekty końcowej wliczona jest <strong>jedna runda rewizji zamykającej plik</strong>. Po tym, jak zatwierdzisz lub odrzucisz moje poprawki i odeślesz dokument, w porównaniu plików sprawdzam wszystkie miejsca, w których wprowadziłaś(-eś) swoje zmiany, i koryguję w nich ewentualne ostatnie przecinki czy literówki. Na koniec porządkuję i formatuję tekst technicznie za pomocą makr (usuwam podwójne spacje, zbędne puste akapity i ujednolicam znaki edytorskie), po czym odsyłam Ci czysty, zamknięty plik MS Word gotowy do składu DTP.</p>
             </div>
 
             <div class="service-footer">
@@ -1507,7 +1590,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                         <ul>
                             <li><strong>1. Redakcję strukturalną</strong> całego rękopisu + czas na wprowadzenie Twoich poprawek fabularnych.</li>
                             <li><strong>2. Redakcję językową</strong> domkniętej historii wraz z indywidualnym plikiem podsumowującym błędy.</li>
-                            <li><strong>3. Korektę końcową</strong> wykonywaną po przerwie zapewniającej świeże spojrzenie.</li>
+                            <li><strong>3. Korektę końcową</strong> wykonywaną po przerwie zapewniającej świeże spojrzenie (wraz z rewizją przygotowującą plik do składu).</li>
                             <li><strong>4. Skład DTP i e-booki (opcjonalnie):</strong> przygotowanie plików do druku i dystrybucji z korektą poskładową – <em>możesz też zrezygnować ze składu DTP i zakończyć współpracę na gotowym pliku MS Word</em>.</li>
                         </ul>
                     </div>
@@ -1537,7 +1620,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         <section id="organizacja" class="ed-section is-last anchor-target">
             <span class="eyebrow">Kwestie organizacyjne</span>
             <h2 class="ed-h2">Co warto wiedzieć wcześniej?</h2>
-            <p class="ed-lead">Stałe zasady współpracy obowiązujące przy każdej pojedynczej usłudze oraz w Full pakiecie.</p>
+            <p class="ed-lead">Stałe zasady współpracy obowiązujące przy każdej pojedynczej usłudze oraz w Full pakiecie. Jeśli po lekturze masz dodatkowe pytania, zajrzyj również do zakładki <a href="{{ '/faqs.html' | relative_url }}">Baza wiedzy (FAQ)</a>.</p>
 
             <div class="rules-grid">
                 <div class="rule-item">
@@ -1558,7 +1641,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 </div>
                 <div class="rule-item">
                     <h3>Nowe fragmenty tekstu</h3>
-                    <p>Drobne przeformułowania do ok. <span class="nowrap">2 stron</span> znormalizowanych w ścieżce z rewizją mieszczą się w cenie. Dopisane nowe sceny i rozdziały wyceniam osobno.</p>
+                    <p>Drobne przeformułowania do <span class="nowrap">2 000 zzs</span> (ok. <span class="nowrap">1 strony</span>) w ścieżce z rewizją do <span class="nowrap">4 arkuszy</span> mieszczą się w cenie. Dopisane nowe sceny i rozdziały wyceniam osobno.</p>
                 </div>
                 <div class="rule-item">
                     <h3>Pełna kontrola zmian</h3>
