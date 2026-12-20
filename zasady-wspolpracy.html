@@ -46,7 +46,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         transform: skew(-6deg);
     }
 
-    /* ===== NAGŁÓWEK PODSTRONY (BEZ ZMIAN) ===== */
+    /* ===== NAGŁÓWEK PODSTRONY ===== */
     .subpage-header {
         text-align: center;
         padding: 70px 20px 32px 20px;
@@ -90,7 +90,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         line-height: 1.7;
     }
 
-    /* ===== CZARNY PASEK BEZPIECZEŃSTWA (BEZ ZMIAN) ===== */
+    /* ===== CZARNY PASEK BEZPIECZEŃSTWA ===== */
     .credibility-bar-wrapper {
         max-width: 880px;
         margin: 0 auto 56px auto;
@@ -229,7 +229,6 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         padding-top: 0;
         border-top: none;
     }
-    /* Gdy sekcja kończy się własnym pasmem z linią (np. krokami lub wierszem ceny), dolny odstęp przejmuje to pasmo */
     #ed-guide .ed-section.ends-with-band {
         padding-bottom: 0;
     }
@@ -440,7 +439,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--accent-purple);
     }
 
-    /* Symetryczny mostek przed usługami (28px nad i 28px pod tekstem) */
+    /* Symetryczny mostek przed usługami */
     #ed-guide .services-bridge {
         padding: 28px 0;
         border-top: 1px solid var(--border-color);
@@ -559,7 +558,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         margin-bottom: 0;
     }
 
-    /* ===== ROZWIJANY PODGLĄD ZRZUTU EKRANU (SYMETRYCZNY ODSTĘP 24PX) ===== */
+    /* ===== ROZWIJANY PODGLĄD ZRZUTU EKRANU ===== */
     #ed-guide .ed-details {
         margin-top: 32px;
         border-top: 1px solid var(--border-color);
@@ -620,7 +619,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         margin: 0 0 24px 0;
     }
 
-    /* Lekka tabela typograficzna z równym światłem nad i pod każdą linią */
+    /* Lekka tabela typograficzna */
     #ed-guide .table-scroll {
         overflow-x: auto;
     }
@@ -672,7 +671,6 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     #ed-guide .ed-table td strong {
         color: var(--text-black);
     }
-    /* Przypis pod tabelą — równy odstęp od dolnej linii tabeli (24px góra / 24px dół) */
     #ed-guide .table-caption {
         font-size: 12.8px;
         color: var(--text-muted);
@@ -680,7 +678,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         padding: 24px 0 0 0;
     }
 
-    /* 5 zasad pracy w pliku MS Word — każda pozycja równo 22px od górnej i dolnej linii */
+    /* 5 zasad pracy w pliku MS Word + osobny akapit z instrukcją w liniach separacyjnych */
     #ed-guide .word-rules {
         list-style: none;
         padding: 0;
@@ -706,6 +704,13 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: var(--text-black);
         font-weight: 800;
     }
+    #ed-guide .word-guide-band {
+        padding: 22px 0;
+        border-top: 1px solid var(--border-color);
+        font-size: 14.5px;
+        line-height: 1.68;
+        color: var(--text-gray);
+    }
 
     /* Wzory składu DTP */
     #ed-guide .dtp-samples {
@@ -725,7 +730,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         background: var(--bg-subtle);
     }
 
-    /* ===== WIERSZ WYCENY I PRZYCISKÓW — W JEDNEJ LINII + RÓWNE 28PX GÓRA/DÓŁ ===== */
+    /* ===== WIERSZ WYCENY I PRZYCISKÓW ===== */
     #ed-guide .service-footer {
         display: flex;
         justify-content: space-between;
@@ -736,7 +741,6 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         padding: 28px 0;
         border-top: 1px solid var(--border-color);
     }
-    /* Gdy poprzedzający element (details lub lista zasad Word) ma już własny dolny padding */
     #ed-guide .service-footer.flush-top {
         margin-top: 0;
     }
@@ -812,7 +816,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         opacity: 0.96;
     }
 
-    /* ===== FULL PAKIET — OPRAWA Z CIENKĄ LINIĄ W GRADIENCIE I SYMETRIĄ 28PX ===== */
+    /* ===== FULL PAKIET — OPRAWA Z CIENKĄ LINIĄ W GRADIENCIE ===== */
     #ed-guide .full-pack-editorial {
         padding: 38px 38px;
         border-radius: 14px;
@@ -931,677 +935,4 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             position: sticky;
             top: 0;
             z-index: 900;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            margin: 0 -24px;
-            padding: 10px 24px;
-            border-bottom: 1px solid var(--border-color);
-        }
-        #ed-guide .toc-title { display: none; }
-        #ed-guide .toc-list {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            border-left: none;
-            overflow-x: auto;
-            white-space: nowrap;
-            scrollbar-width: none;
-        }
-        #ed-guide .toc-list::-webkit-scrollbar { display: none; }
-        #ed-guide .toc-link,
-        #ed-guide .toc-link.toc-sub {
-            padding: 6px 0;
-            margin-left: 0;
-            border-left: none;
-            border-bottom: 2px solid transparent;
-            font-size: 12.5px;
-        }
-        #ed-guide .toc-link.is-active {
-            border-left: none;
-            border-bottom: 2px solid transparent;
-            border-image: var(--gradient-horizontal) 1;
-        }
-        #ed-guide .anchor-target {
-            scroll-margin-top: 72px;
-        }
-    }
-
-    @media (max-width: 720px) {
-        .subpage-title { font-size: 30px; }
-        .credibility-bar-wrapper { margin-bottom: 32px; }
-        .credibility-bar {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 18px 22px;
-        }
-        #ed-guide .scope-cols,
-        #ed-guide .full-pack-cols,
-        #ed-guide .rules-grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
-        }
-        #ed-guide .service-footer {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 16px;
-        }
-        #ed-guide .action-links {
-            flex-wrap: wrap;
-        }
-        #ed-guide .full-pack-editorial {
-            padding: 28px 22px;
-        }
-        #ed-guide .step-row {
-            grid-template-columns: 32px 1fr;
-            gap: 12px;
-        }
-        #ed-guide .upfront-gradient-card {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 28px 24px;
-            gap: 16px;
-        }
-    }
-</style>
-
-<!-- NAGŁÓWEK PODSTRONY -->
-<header class="subpage-header">
-    <div class="breadcrumbs">
-        <a href="{{ '/' | relative_url }}">STRONA GŁÓWNA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
-        <a href="{{ '/oferta.html' | relative_url }}">OFERTA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
-        <span>ZASADY WSPÓŁPRACY I USŁUGI</span>
-    </div>
-    <h1 class="subpage-title">Jak wygląda <i class="marker-highlight">współpraca?</i></h1>
-    <p class="subpage-subtitle">Sprawdź, na jakim etapie jest Twój rękopis, dobierz pojedynczą usługę albo pełny tryb wydawniczy i poznaj zasady pracy z plikiem przed podpisaniem umowy.</p>
-</header>
-
-<!-- CZARNY PASEK BEZPIECZEŃSTWA -->
-<div class="credibility-bar-wrapper">
-    <div class="credibility-bar">
-        <div class="cred-item">
-            <i class="las la-user-shield"></i>
-            <span>Pełna poufność pliku</span>
-        </div>
-        <div class="cred-item">
-            <i class="las la-file-signature"></i>
-            <span>Podpisanie umowy</span>
-        </div>
-        <div class="cred-item">
-            <i class="las la-university"></i>
-            <span>Płatność przelewem z góry</span>
-        </div>
-    </div>
-</div>
-
-<!-- GŁÓWNY UKŁAD REDAKCYJNY -->
-<div id="ed-guide" class="editorial-layout">
-
-    <!-- BOCZNY SPIS TREŚCI -->
-    <aside class="toc-sidebar" aria-label="Spis treści przewodnika">
-        <p class="toc-title">Spis treści</p>
-        <ul class="toc-list">
-            <li><a href="#wstep" class="toc-link is-active">Rola redaktora</a></li>
-            <li><a href="#drogowskaz" class="toc-link">Ścieżka autora</a></li>
-            <li><a href="#struktura" class="toc-link">01. Redakcja strukturalna</a></li>
-            <li><a href="#jezyk" class="toc-link">02. Redakcja językowa</a></li>
-            <li><a href="#rewizja" class="toc-link toc-sub">Rewizja po redakcji</a></li>
-            <li><a href="#praca-w-wordzie" class="toc-link toc-sub">Praca w Wordzie</a></li>
-            <li><a href="#korekta" class="toc-link">03. Korekta końcowa</a></li>
-            <li><a href="#dtp" class="toc-link">04. Skład DTP i e-booki</a></li>
-            <li><a href="#full-pakiet" class="toc-link">Full Pakiet wydawniczy</a></li>
-            <li><a href="#organizacja" class="toc-link">Zasady i umowa</a></li>
-        </ul>
-    </aside>
-
-    <!-- KOLUMNA TREŚCI -->
-    <main class="editorial-content">
-
-        <!-- =====================================================
-             1. WSTĘP I METAFORA SZEF – MENEDŻER PROJEKTU
-        ====================================================== -->
-        <section id="wstep" class="ed-section is-first anchor-target">
-            <div class="intro-lead-text">
-                <p>Współpraca redaktora i autora opiera się przede wszystkim na dialogu. Brzmi kiczowato? Trochę tak. Ale już tłumaczę, o co chodzi.</p>
-                <p>Jeszcze się taki autor nie urodził, który napisałby książkę idealną i to w pierwszym podejściu.</p>
-            </div>
-
-            <div class="intro-story-block">
-                <h2>Wyobraź sobie, że jako twórca jesteś szefem wielkiej firmy.</h2>
-                <p>Musisz ogarnąć dziesięciu pracowników (postaci), pilnować, żeby każdy z nich miał własne cele. Do tego dochodzi ten jeden niesforny pracownik (antagonista), którego też musisz upilnować. Na koniec musisz urządzić biuro (stworzyć świat) i dbać, by wszystko było na swoim miejscu.</p>
-                <p>A teraz zastanów się: <strong>czy prezesi wielkich firm zarządzają wszystkim całkowicie sami?</strong> Oczywiście, że nie. Mają od tego ludzi – menedżerów, którzy informują ich o postępach i proponują rozwiązania. Gdyby szef chciał robić wszystko sam, zatonąłby w papierach.</p>
-                <p>Właśnie tak wygląda relacja autor – redaktor. <strong>Autor to szef, a redaktor to menedżer projektu.</strong> Trzyma rękę na pulsie, wskazuje rozwiązania i daje sugestie, które rozwiną Twoją fabułę. Jako szef możesz zrobić wiele sam, ale z profesjonalnym wsparciem zajdziesz znacznie dalej.</p>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             2. ŚCIEŻKA AUTORA — PIONOWA LISTA KROKÓW BEZ BOKSÓW
-        ====================================================== -->
-        <section id="drogowskaz" class="ed-section ends-with-band anchor-target">
-            <span class="eyebrow">Checklista przed kontaktem</span>
-            <h2 class="ed-h2">Ścieżka autora – sprawdź swój etap</h2>
-            <p class="ed-lead no-bottom">Odhacz punkty poniżej, aby szybko ustalić, czego w tej chwili potrzebuje Twój tekst. Bezpłatne arkusze i instrukcje znajdziesz w zakładce <a href="{{ '/oferta.html' | relative_url }}">Oferta</a>.</p>
-
-            <div class="steps-timeline">
-                <!-- KROK 1 -->
-                <div class="step-row">
-                    <div class="step-num">01</div>
-                    <div class="step-body">
-                        <h3>Autodiagnoza i beta-czytelnicy</h3>
-                        <p class="step-desc">Samodzielna weryfikacja przed oddaniem tekstu w ręce redaktorki.</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Przejrzałam/przejrzałem pliki autodiagnostyczne, rozwiązałam/rozwiązałem zadania i poprawiłam/poprawiłem to, co widziałam/widziałem samodzielnie.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Porozmawiałam/porozmawiałem z beta-czytelnikami według konkretnych pytań – nikt nie zgłasza luk fabularnych czy błędów konstrukcyjnych.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Przeczytałam/przeczytałem tekst raz jeszcze po przerwie i oceniam, że fabuła jest spójna.</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- KROK 2 -->
-                <div class="step-row">
-                    <div class="step-num">02</div>
-                    <div class="step-body">
-                        <h3>Darmowa próbka tekstu</h3>
-                        <p class="step-desc">Test współpracy na fragmencie książki (do <span class="nowrap">5 400 zzs</span> / ok. 3 stron).</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Rozważam <strong>redakcję strukturalną</strong> – przesyłam fragment, żeby sprawdzić, jak analizujesz logikę i komentujesz fabułę.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Wybieram <strong>redakcję językową</strong> – chcę zobaczyć na próbce, jak pracujesz ze składnią i językiem mojego tekstu.</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- KROK 3 -->
-                <div class="step-row">
-                    <div class="step-num">03</div>
-                    <div class="step-body">
-                        <h3>Redakcja strukturalna</h3>
-                        <p class="step-desc">Praca nad fundamentami fabuły, logiką wydarzeń i postaciami.</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Rozumiem cel tego etapu: otrzymam komentarze analityczne do fabuły, a nie korektę przecinków czy literówek.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Jestem gotowy(-a) na głębokie zmiany – przenoszenie scen, dopisywanie brakujących ogniw i cięcie zbędnych wątków.</span>
-                            </label>
-                        </div>
-                        <a href="#struktura" class="step-jump">Przejdź do szczegółów usługi ↓</a>
-                    </div>
-                </div>
-
-                <!-- KROK 4 -->
-                <div class="step-row">
-                    <div class="step-num">04</div>
-                    <div class="step-body">
-                        <h3>Redakcja językowa</h3>
-                        <p class="step-desc">Głęboka praca nad składnią, czytelnością zdań, dialogami i poprawnością.</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Deklaruję, że fabuła jest zamknięta – zamawiam wyłącznie pracę nad warstwą językową tekstu.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Akceptuję, że słabe lub nieczytelne zdania zostaną przepisane dla jakości książki, i znam podstawy śledzenia zmian w Wordzie.</span>
-                            </label>
-                        </div>
-                        <a href="#jezyk" class="step-jump">Przejdź do szczegółów i zasad rewizji ↓</a>
-                    </div>
-                </div>
-
-                <!-- KROK 5 -->
-                <div class="step-row">
-                    <div class="step-num">05</div>
-                    <div class="step-body">
-                        <h3>Korekta końcowa</h3>
-                        <p class="step-desc">Ostatnie czytanie kontrolne po wcześniejszej redakcji językowej.</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Tekst przeszedł już redakcję językową, a wszystkie zmiany autorskie są w nim zatwierdzone.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Potrzebuję wyłapania ostatnich literówek, potknięć interpunkcyjnych i drobiazgów technicznych.</span>
-                            </label>
-                        </div>
-                        <a href="#korekta" class="step-jump">Przejdź do szczegółów usługi ↓</a>
-                    </div>
-                </div>
-
-                <!-- KROK 6 -->
-                <div class="step-row">
-                    <div class="step-num">06</div>
-                    <div class="step-body">
-                        <h3>Skład DTP i e-booki</h3>
-                        <p class="step-desc">Przeniesienie gotowego tekstu z Worda do makiety wydawniczej.</p>
-                        <div class="plain-checklist">
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Uznaję tekst za całkowicie zamknięty – na etapie składu nie dopisuję scen ani nie zmieniam treści akapitów.</span>
-                            </label>
-                            <label class="plain-check">
-                                <input type="checkbox">
-                                <span>Mam wybrany wariant składu (szablon Standard lub Projekt Indywidualny) oraz licencje do własnych grafik.</span>
-                            </label>
-                        </div>
-                        <a href="#dtp" class="step-jump">Przejdź do szczegółów usługi ↓</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Symetryczny mostek przed usługami -->
-        <div id="wybor-uslugi" class="services-bridge anchor-target">
-            <p>Jeśli potrzebujesz konkretnego etapu prac, poznaj szczegóły czterech pojedynczych usług poniżej. Jeśli wolisz powierzyć książkę kompleksowo od pierwszego szkicu, przejdź od razu do <a href="#full-pakiet" class="inline-link">Full Pakietu wydawniczego</a>.</p>
-        </div>
-
-        <!-- =====================================================
-             3. USŁUGA 01 — REDAKCJA STRUKTURALNA
-        ====================================================== -->
-        <section id="struktura" class="ed-section ends-with-band anchor-target">
-            <span class="eyebrow">Usługa 01 • Fundament opowieści</span>
-            <h2 class="ed-h2">Redakcja strukturalna</h2>
-            <p class="ed-lead no-bottom">Szczegółowa analiza całego utworu pod kątem jego kompozycji, logiki przyczynowo-skutkowej oraz konstrukcji narracyjnej. Zabezpiecza fundamenty opowieści przed rozpoczęciem prac nad warstwą językową.</p>
-
-            <div class="scope-cols">
-                <div class="scope-col">
-                    <h3>Co obejmuje i kto skorzysta</h3>
-                    <ul class="scope-list list-yes">
-                        <li><strong>Dla kogo:</strong> dla autorów potrzebujących ścisłej współpracy nad fabułą – gdy czują, że historia ma luki lub gubi tempo, ale nie potrafią sami wybrnąć z problemów konstrukcyjnych.</li>
-                        <li>Badanie ciągu przyczynowo-skutkowego oraz logicznego układu scen i akapitów.</li>
-                        <li>Weryfikację spójności narracji oraz motywacji i konsekwencji działań bohaterów.</li>
-                        <li>Ocenę punktów zwrotnych, dynamiki akcji, tempa oraz funkcji dialogów.</li>
-                        <li>Wskazanie miejsc z <em>plot armor</em> oraz <em>info-dumpingiem</em> (nadmiarem ekspozycji).</li>
-                        <li>Weryfikację spójności i domknięcia wątków w zakończeniu książki.</li>
-                    </ul>
-                </div>
-
-                <div class="scope-col is-excluded">
-                    <h3>Czego nie obejmuje i dla kogo nie jest</h3>
-                    <ul class="scope-list list-no">
-                        <li><strong>Kto nie skorzysta:</strong> osoby szukające poprawy przecinków i literówek albo niegotowe na cięcie, przebudowę i przepisywanie scen.</li>
-                        <li>Korekty językowej, stylistycznej, ortograficznej oraz interpunkcyjnej.</li>
-                        <li>Formatowania technicznego dokumentu oraz poprawiania zapisu dialogów.</li>
-                        <li>Pisania scen za autora, zewnętrznych tabel w Excelu ani ponownego czytania całego pliku po zmianach autora w ramach tej samej ceny.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="ed-callout">
-                <p><strong>Co otrzymujesz po zakończeniu etapu:</strong> swój plik źródłowy (<span class="nowrap">.docx</span>) z rozbudowanymi komentarzami bocznymi i uwagami wpisanymi bezpośrednio w tkscie. Od razu widzisz, co nie działa i w jakim kierunku możesz przepracować dany wątek.</p>
-            </div>
-
-            <details class="ed-details">
-                <summary>Zobacz, jak wyglądają moje komentarze strukturalne w praktyce</summary>
-                <div class="ed-details-body">
-                    <img src="https://i.imgur.com/vgcvANk.png" alt="Przykład komentarzy z redakcji strukturalnej" referrerpolicy="no-referrer">
-                </div>
-            </details>
-
-            <div class="service-footer flush-top">
-                <div class="price-info">
-                    Cena orientacyjna: <strong>od <span class="nowrap">150 zł</span></strong>
-                    <span class="price-sub">Wycena indywidualna na podstawie objętości i próbek tekstu</span>
-                </div>
-                <div class="action-links">
-                    <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20strukturalna" class="btn-gradient">Zapytaj o termin</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             4. USŁUGA 02 — REDAKCJA JĘZYKOWA + REWIZJA + WORD
-        ====================================================== -->
-        <section id="jezyk" class="ed-section ends-with-band anchor-target">
-            <span class="eyebrow">Usługa 02 • Najczęściej wybierana</span>
-            <h2 class="ed-h2">Redakcja językowa</h2>
-            <p class="ed-lead no-bottom">Głęboka praca nad warstwą językową tekstów o zamkniętej fabule. Poprawiam i przebudowuję kulejącą składnię, usuwam powtórzenia, kalki językowe oraz niezręczności stylistyczne, dbam o naturalność dialogów, gramatykę, ortografię i interpunkcję. Tam, gdzie zdanie trzeba przepisać, aby było czytelne i poprawne, proponuję jego nowe brzmienie.</p>
-
-            <div class="scope-cols">
-                <div class="scope-col">
-                    <h3>Co obejmuje i kto skorzysta</h3>
-                    <ul class="scope-list list-yes">
-                        <li><strong>Dla kogo:</strong> dla autorów pewnych zamkniętej fabuły, którzy oczekują gruntownej poprawy składni, płynności zdań, dialogów i poprawności językowej.</li>
-                        <li>Poprawność ortograficzną, interpunkcyjną (w tym zapis dialogów) oraz gramatyczną.</li>
-                        <li>Przebudowę ciężkiej składni, eliminację powtórzeń, pleonazmów i kalek językowych.</li>
-                        <li>Kontrolę związków zgody i rządu, kolokacji oraz spójności zapisu nazw własnych.</li>
-                        <li><strong>Regularne update’y</strong> w trakcie pracy oraz <strong>indywidualny plik podsumowujący</strong> Twoje najczęstsze błędy.</li>
-                    </ul>
-                </div>
-
-                <div class="scope-col is-excluded">
-                    <h3>Czego nie obejmuje i dla kogo nie jest</h3>
-                    <ul class="scope-list list-no">
-                        <li><strong>Kto nie skorzysta:</strong> teksty z dziurawą, niedopracowaną fabułą oraz autorzy, którzy nie zgadzają się na przeredagowanie słabych językowo zdań.</li>
-                        <li>Ingerencji w fabułę, łatania dziur logicznych i przebudowywania struktury rozdziałów.</li>
-                        <li>Rozwiązywania problemów konstrukcyjnych za autora (ewentualne błędy fabularne mogę jedynie zaznaczyć w komentarzu – naprawiasz je samodzielnie podczas pracy z plikiem).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Deklaracja zamkniętej fabuły i płatności z góry -->
-            <div id="luki-fabularne" class="ed-callout is-highlighted anchor-target">
-                <h4>Deklaracja zamkniętej fabuły przed startem (umowa i płatność z góry)</h4>
-                <p>Pracę rozpoczynam po podpisaniu umowy i <strong>opłaceniu usługi w 100% z góry</strong> – nie rozliczam ani nie zwracam części wynagrodzenia wstecz w połowie zlecenia. Dlatego przed podjęciem współpracy przesyłasz próbki z początku, środka i końca książki oraz <strong>jasno deklarujesz, że jesteś pewna/pewny zamkniętej fabuły</strong> i zamawiasz wyłącznie redakcję językową.</p>
-                <ul>
-                    <li><strong>Masz wątpliwości co do logiki fabuły?</strong> Poinformuj mnie o tym przed podpisaniem umowy – dobierzemy wtedy najpierw <em>Redakcję strukturalną</em> albo ustalimy szerszy pakiet łączony.</li>
-                    <li><strong>Co jeśli luki fabularne ujawnią się w trakcie redakcji językowej?</strong> Realizuję zamówioną usługę językową – zauważone nieścisłości fabularne mogę krótko zaznaczyć w komentarzu, ale ich nie naprawiam. Poprawiasz je we własnym zakresie po otrzymaniu pliku.</li>
-                </ul>
-            </div>
-
-            <!-- Podsekcja 1: Tabela dwutorowej rewizji -->
-            <div id="rewizja" class="ed-subsection anchor-target">
-                <h3>Dwie ścieżki po redakcji językowej – jak działa rewizja?</h3>
-                <p class="ed-sublead">Przy pełnowymiarowych książkach liczba zmian językowych jest tak duża, że rzetelne sprawdzenie poprawek autora wymaga pełnego drugiego czytania. Dlatego przebieg współpracy po odesłaniu pliku zależy od objętości tekstu:</p>
-
-                <div class="table-scroll">
-                    <table class="ed-table">
-                        <thead>
-                            <tr>
-                                <th>Kryterium</th>
-                                <th>
-                                    <span class="th-eyebrow">Ścieżka 1 • Krótsze teksty</span>
-                                    Do <span class="nowrap">5 arkuszy</span> wydawniczych*
-                                </th>
-                                <th>
-                                    <span class="th-eyebrow">Ścieżka 2 • Książki i dłuższe formy</span>
-                                    Powyżej <span class="nowrap">5 arkuszy</span> wydawniczych*
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="row-title">Objętość tekstu</td>
-                                <td>Do <span class="nowrap">200 000 zzs</span> (ok. <span class="nowrap">110 stron</span>) – opowiadania, krótsze e-booki, artykuły, miniporadniki.</td>
-                                <td>Powyżej <span class="nowrap">200 000 zzs</span> (pow. <span class="nowrap">110 stron</span>) – powieści, zbiory opowiadań, książki popularnonaukowe.</td>
-                            </tr>
-                            <tr>
-                                <td class="row-title">Co zawiera cena redakcji?</td>
-                                <td>Redakcję językową w trybie śledzenia zmian, indywidualny plik podsumowujący błędy, 1 zbiorczą rundę pytań oraz <strong>1 rundę rewizji w cenie</strong>.</td>
-                                <td>Redakcję językową w trybie śledzenia zmian, <strong>rozbudowany plik podsumowujący Twoje błędy ze wskazówkami do bezpiecznego wdrażania poprawek</strong> oraz 1 zbiorczą rundę pytań.</td>
-                            </tr>
-                            <tr>
-                                <td class="row-title">Co po Twojej weryfikacji?</td>
-                                <td>Odsyłasz plik z włączonym śledzeniem zmian. Sprawdzam zmodyfikowane przez Ciebie miejsca i drobne dopiski (do <span class="nowrap">3–5 tys. zzs</span> / ok. <span class="nowrap">2–3 stron</span>) oraz czystość techniczną dokumentu.</td>
-                                <td><strong>Nie wykonuję rewizji po redakcji.</strong> Po zatwierdzeniu zmian kolejnym krokiem jest pełna, <strong>osobno wyceniana korekta</strong> (u mnie po przerwie lub u innego korektora).</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="table-caption">*<span class="nowrap">1 arkusz</span> wydawniczy = <span class="nowrap">40 000 znaków</span> ze spacjami (ok. <span class="nowrap">22 strony</span> znormalizowane). Rewizja w Ścieżce 1 obejmuje wyłącznie warstwę językową i techniczną zmienionych miejsc.</p>
-            </div>
-
-            <!-- Podsekcja 2: Zasady pracy w MS Word -->
-            <div id="praca-w-wordzie" class="ed-subsection after-caption anchor-target">
-                <h3>Jak pracujemy na pliku MS Word po redakcji?</h3>
-                <ol class="word-rules">
-                    <li>
-                        <span class="word-rule-num">01</span>
-                        <div><strong class="rule-title">Zacznij od pliku podsumowującego.</strong> Nie komentuję w dymkach każdego przecinka. Przeczytanie zestawienia Twoich najczęstszych błędów od razu wyjaśni większość zmian w pliku.</div>
-                    </li>
-                    <li>
-                        <span class="word-rule-num">02</span>
-                        <div><strong class="rule-title">Pracuj w widoku „Proste adiustacje”.</strong> W zakładce <em>Recenzja</em> przełącz widok na <strong>Proste adiustacje</strong> – zobaczysz czysty tekst docelowy bez przytłaczających czerwonych skreśleń.</div>
-                    </li>
-                    <li>
-                        <span class="word-rule-num">03</span>
-                        <div><strong class="rule-title">Uważaj przy własnych przeróbkach.</strong> Przepisując zdanie po swojemu, przeczytaj je w całości, aby nie zgubić przecinka ani nie zostawić podwójnej spacji. Przy zwrocie na rewizję (do <span class="nowrap">5 ark.</span>) miej włączone <em>Śledzenie zmian</em>.</div>
-                    </li>
-                    <li>
-                        <span class="word-rule-num">04</span>
-                        <div><strong class="rule-title">Komentarze tylko do złożonych spraw.</strong> Nie odpisuj w komentarzach na drobne poprawki językowe – używaj ich wyłącznie przy pytaniach o sens sceny lub kluczowych wątpliwościach.</div>
-                    </li>
-                    <li>
-                        <span class="word-rule-num">05</span>
-                        <div><strong class="rule-title">Jedna zbiorcza wiadomość zwrotna.</strong> Wszystkie pytania zbierz po lekturze w <strong>jednym zbiorczym e-mailu</strong> lub jednym pliku zwrotnym. Instrukcję techniczną krok po kroku znajdziesz tutaj: <a href="{{ '/sledzenie-zmian-word.html' | relative_url }}" class="inline-link">Jak pracować w trybie śledzenia zmian →</a></div>
-                    </li>
-                </ol>
-            </div>
-
-            <div class="service-footer flush-top">
-                <div class="price-info">
-                    Cena orientacyjna: <strong>od <span class="nowrap">200 zł</span></strong>
-                    <span class="price-sub">Stawka za arkusz dopasowana do stanu językowego próbek tekstu</span>
-                </div>
-                <div class="action-links">
-                    <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Redakcja%20jezykowa" class="btn-gradient">Wyślij próbki do wyceny</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             5. USŁUGA 03 — KOREKTA KOŃCOWA
-        ====================================================== -->
-        <section id="korekta" class="ed-section ends-with-band anchor-target">
-            <span class="eyebrow">Usługa 03 • Ostateczny szlif</span>
-            <h2 class="ed-h2">Korekta końcowa</h2>
-            <p class="ed-lead no-bottom">Ostatnie, uważne czytanie kontrolne dla tekstów, które są już dopracowane językowo i mają zatwierdzone wszystkie poprawki redakcyjne. Celem jest wyeliminowanie drobnych usterek przed składem lub publikacją.</p>
-
-            <div class="scope-cols">
-                <div class="scope-col">
-                    <h3>Co obejmuje i kto skorzysta</h3>
-                    <ul class="scope-list list-yes">
-                        <li><strong>Dla kogo:</strong> dla tekstów po profesjonalnej redakcji językowej, dopracowanych stylistycznie, wymagających jedynie ostatniego szlifu.</li>
-                        <li>Usunięcie pozostałych literówek, błędów ortograficznych i drobnych potknięć interpunkcyjnych.</li>
-                        <li>Wyłapanie usterek powstałych podczas autorskiego wprowadzania zmian po redakcji (np. podwójnych spacji, zgubionych słów, błędów fleksyjnych).</li>
-                        <li>Ujednolicenie detali edytorskich (półpauz, cudzysłowów, skrótów i zapisu liczb).</li>
-                    </ul>
-                </div>
-
-                <div class="scope-col is-excluded">
-                    <h3>Czego nie obejmuje i dla kogo nie jest</h3>
-                    <ul class="scope-list list-no">
-                        <li><strong>Kto nie skorzysta:</strong> surowe rękopisy bez wcześniejszej redakcji językowej – jeśli w próbkach zobaczę potrzebę głębokiej przebudowy zdań, zaproponuję redakcję zamiast korekty.</li>
-                        <li>Przeredagowywania ciężkiej składni, stylu oraz usuwania masowych powtórzeń.</li>
-                        <li>Ingerencji w fabułę, logikę wydarzeń i strukturę rozdziałów.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="service-footer">
-                <div class="price-info">
-                    Wycena: <strong>na podstawie próbek pliku po redakcji</strong>
-                    <span class="price-sub">Przed potwierdzeniem samej korekty zawsze sprawdzam stan tekstu</span>
-                </div>
-                <div class="action-links">
-                    <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Korekta" class="btn-gradient">Zapytaj o korektę</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             6. USŁUGA 04 — SKŁAD DTP I E-BOOKI
-        ====================================================== -->
-        <section id="dtp" class="ed-section ends-with-band anchor-target">
-            <span class="eyebrow">Usługa 04 • Gotowa publikacja</span>
-            <h2 class="ed-h2">Skład DTP i e-booki</h2>
-            <p class="ed-lead no-bottom">Przeniesienie ostatecznie zamkniętego tekstu do profesjonalnej makiety drukarskiej (PDF) oraz plików czytnikowych (EPUB, MOBI) – zawsze wraz z korektą poskładową na gotowych kolumnach. Usługa dla autorów, którzy nie planują już dopisywać scen ani zmieniać brzmienia akapitów.</p>
-
-            <div class="scope-cols">
-                <div class="scope-col">
-                    <h3>Pakiet Standard (gotowy szablon)</h3>
-                    <ul class="scope-list list-yes">
-                        <li><strong>Zamknięta forma:</strong> wybierasz 1 z 4 gotowych wzorów typograficznych (bez zmian fontów, dodawania grafik czy dymków SMS).</li>
-                        <li><strong>Szybka realizacja:</strong> pomijamy etap projektowania indywidualnej makiety.</li>
-                        <li><strong>Plik PDF:</strong> skład w cenie <strong><span class="nowrap">200 zł</span> / arkusz</strong> (+<span class="nowrap">10 zł</span> / arkusz za parametry konkretnej drukarni).</li>
-                        <li><strong>Korekta poskładowa w cenie:</strong> eliminacja wdów, sierot, bękartów i ostatnich drobnych literówek.</li>
-                    </ul>
-                    <div class="dtp-samples">
-                        <span class="dtp-sample-tag">Wzór 1</span>
-                        <span class="dtp-sample-tag">Wzór 2</span>
-                        <span class="dtp-sample-tag">Wzór 3</span>
-                        <span class="dtp-sample-tag">Wzór 4</span>
-                    </div>
-                </div>
-
-                <div class="scope-col">
-                    <h3>Projekt Indywidualny i e-booki</h3>
-                    <ul class="scope-list list-yes">
-                        <li><strong>Pełna personalizacja:</strong> ozdobne otwarcia rozdziałów, dobór fontów, dymki wiadomości i ilustracje dopasowane do klimatu książki.</li>
-                        <li><strong>Projekt makiety (<span class="nowrap">400–500 zł</span>):</strong> dedykowany layout z <strong>5 rundami poprawek w cenie</strong>.</li>
-                        <li><strong>Zniżka <span class="nowrap">25%</span> na makietę:</strong> gdy przychodzisz z konkretnymi inspiracjami i jasnymi wytycznymi.</li>
-                        <li><strong>E-book (EPUB / MOBI):</strong> responsywny plik w cenie <strong><span class="nowrap">300 zł</span></strong> (korekta poskładowa również w cenie).</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="ed-callout is-highlighted">
-                <h4>Zamknięty tekst, drukarnia i licencje</h4>
-                <p><strong>Skład wyłącznie na zamkniętym tekście:</strong> po przeniesieniu pliku do programu graficznego nie dopisujemy scen i nie zmieniamy brzmienia akapitów. Duże zmiany treściowe w trakcie DTP oznaczają złamanie książki od nowa (płatne jak nowy skład).</p>
-                <p><strong>Druk i materiały:</strong> dostarczam pliki gotowe pod specyfikację wybranej drukarni, ale nie pośredniczę w zlecaniu druku fizycznego. Do własnych grafik i niestandardowych fontów musisz posiadać ważną <strong>licencję komercyjną</strong>.</p>
-            </div>
-
-            <div class="service-footer">
-                <div class="price-info">
-                    Skład DTP: <strong>od <span class="nowrap">200 zł</span> / arkusz</strong>
-                    <span class="price-sub">(+<span class="nowrap">10 zł/ark.</span> za przygotowanie pliku pod wymogi konkretnej drukarni)</span>
-                </div>
-                <div class="action-links">
-                    <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                    <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Sklad%20DTP" class="btn-gradient">Zapytaj o skład</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             7. FULL PAKIET WYDAWNICZY
-        ====================================================== -->
-        <section id="full-pakiet" class="ed-section anchor-target">
-            <div class="full-pack-editorial">
-                <span class="eyebrow">Kompleksowa opieka • Tryb wydawniczy</span>
-                <h2 class="ed-h2">Full Pakiet: od redakcji strukturalnej po gotową książkę</h2>
-                <p class="ed-lead no-bottom">Pełny proces wydawniczy stworzony dla osób, które napisały książkę, ale nie chcą oddawać jej beta-czytelnikom ani pokazywać surowego tekstu przypadkowym osobom – wolą od pierwszego kroku pracować bezpośrednio z profesjonalistką. To dłuższa, uporządkowana współpraca obejmująca kolejno fabułę, język, korektę oraz (opcjonalnie) skład.</p>
-
-                <div class="full-pack-cols">
-                    <div>
-                        <h3>Co obejmuje Full Pakiet</h3>
-                        <ul>
-                            <li><strong>1. Redakcję strukturalną</strong> całego rękopisu + czas na wprowadzenie Twoich poprawek fabularnych.</li>
-                            <li><strong>2. Redakcję językową</strong> domkniętej historii wraz z indywidualnym plikiem podsumowującym błędy.</li>
-                            <li><strong>3. Korektę końcową</strong> wykonywaną po przerwie zapewniającej świeże spojrzenie.</li>
-                            <li><strong>4. Skład DTP i e-booki (opcjonalnie):</strong> przygotowanie plików do druku i dystrybucji z korektą poskładową – <em>możesz też zrezygnować ze składu DTP i zakończyć współpracę na gotowym pliku MS Word</em>.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3>Dla kogo tak, a dla kogo nie</h3>
-                        <p><strong>Kto skorzysta najbardziej:</strong> autorzy chcący przejść całą drogę wydawniczą w jednym miejscu, a także osoby, które już na starcie wiedzą, że ich tekst wymaga jednoczesnego uporządkowania fabuły i głębokiej redakcji językowej.</p>
-                        <p><strong>Kto nie skorzysta:</strong> osoby liczące na ekspresowe wydanie książki w dwa tygodnie – pełny tryb wydawniczy wymaga czasu na pracę własną autora po etapie strukturalnym oraz przerwy przed korektą.</p>
-                    </div>
-                </div>
-
-                <div class="service-footer">
-                    <div class="price-info">
-                        Wycena: <strong>indywidualna wycena pakietowa</strong>
-                        <span class="price-sub">Szczegółowe zasady znajdziesz w Cenniku lub otrzymasz w odpowiedzi na zapytanie</span>
-                    </div>
-                    <div class="action-links">
-                        <a href="{{ '/cennik.html' | relative_url }}" class="btn-outline">Sprawdź cennik</a>
-                        <a href="mailto:natalia.szoppa@gmail.com?subject=Zapytanie%20-%20Full%20Pakiet%20Wydawniczy" class="btn-gradient">Zapytaj o Full Pakiet</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================
-             8. ZASADY ORGANIZACYJNE + WYRÓŻNIONY BOKS UMOWY I PŁATNOŚCI Z GÓRY
-        ====================================================== -->
-        <section id="organizacja" class="ed-section is-last anchor-target">
-            <span class="eyebrow">Kwestie organizacyjne</span>
-            <h2 class="ed-h2">Co warto wiedzieć wcześniej?</h2>
-            <p class="ed-lead">Stałe zasady współpracy obowiązujące przy każdej pojedynczej usłudze oraz w Full Pakiecie.</p>
-
-            <div class="rules-grid">
-                <div class="rule-item">
-                    <h3>Dni robocze i terminy</h3>
-                    <p>Nad tekstami pracuję od poniedziałku do piątku. Ustalony termin obowiązuje obie strony – opóźnienie w dosłaniu pliku przesuwa datę oddania proporcjonalnie.</p>
-                </div>
-                <div class="rule-item">
-                    <h3>Regularne update’y</h3>
-                    <p>Nie znikam z tekstem bez wieści. W trakcie pracy wysyłam krótkie podsumowania postępów i od razu sygnalizuję ważniejsze wnioski.</p>
-                </div>
-                <div class="rule-item">
-                    <h3>Pełna poufność</h3>
-                    <p>Twój rękopis jest objęty poufnością. Nie udostępniam go osobom trzecim i nie publikuję fragmentów w portfolio bez Twojej zgody.</p>
-                </div>
-                <div class="rule-item">
-                    <h3>Przerwa przed korektą</h3>
-                    <p>Nie wykonuję redakcji i korekty dzień po dniu jednym ciągiem – odstęp czasu zapewnia świeże spojrzenie podczas drugiego czytania.</p>
-                </div>
-                <div class="rule-item">
-                    <h3>Nowe fragmenty tekstu</h3>
-                    <p>Drobne przeformułowania do ok. <span class="nowrap">2–3 stron</span> w ścieżce z rewizją mieszczą się w cenie. Dopisane nowe sceny i rozdziały wyceniam osobno.</p>
-                </div>
-                <div class="rule-item">
-                    <h3>Pełna kontrola zmian</h3>
-                    <p>Pracuję w trybie śledzenia zmian w MS Word – masz pełny wgląd w każdą modyfikację i samodzielnie zatwierdzasz finalny kształt tekstu.</p>
-                </div>
-            </div>
-
-            <!-- WYRÓŻNIONY BOKS NA GRADIENCIE: UMOWA I PŁATNOŚĆ Z GÓRY -->
-            <div class="upfront-gradient-card">
-                <i class="las la-file-contract"></i>
-                <div class="upfront-card-body">
-                    <h3>Umowa i 100% płatności z góry przed startem prac</h3>
-                    <p>Nie rozpoczynam pracy nad tekstem bez <strong>podpisanej umowy</strong> (elektronicznie przez profil zaufany) oraz <strong>opłaconej z góry faktury</strong>. To przejrzysty standard, który zabezpiecza obie strony i rezerwuje termin w kalendarzu wyłącznie dla Twojego projektu.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-</div>
-
-<script>
-    (function () {
-        var links = Array.prototype.slice.call(document.querySelectorAll('#ed-guide .toc-link'));
-        var targets = links
-            .map(function (link) {
-                var id = link.getAttribute('href');
-                return id && id.charAt(0) === '#' ? document.querySelector(id) : null;
-            })
-            .filter(Boolean);
-
-        if (!targets.length) return;
-
-        function updateActiveLink() {
-            var triggerLine = window.scrollY + 150;
-            var currentId = targets[0].id;
-
-            for (var i = 0; i < targets.length; i++) {
-                var elTop = targets[i].getBoundingClientRect().top + window.scrollY;
-                if (elTop <= triggerLine) {
-                    currentId = targets[i].id;
-                }
-            }
-
-            links.forEach(function (link) {
-                var isMatch = link.getAttribute('href') === '#' + currentId;
-                link.classList.toggle('is-active', isMatch);
-            });
-        }
-
-        window.addEventListener('scroll', updateActiveLink, { passive: true });
-        window.addEventListener('resize', updateActiveLink, { passive: true });
-        updateActiveLink();
-    })();
-</script>
+            background: rgba(255, 255, 255, 
