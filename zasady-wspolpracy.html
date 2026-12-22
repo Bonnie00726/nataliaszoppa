@@ -2,6 +2,14 @@
 layout: default
 title: Zasady współpracy i szczegóły usług - Przewodnik
 ---
+<script>
+    if (!document.querySelector('meta[name="viewport"]')) {
+        var vp = document.createElement('meta');
+        vp.name = 'viewport';
+        vp.content = 'width=device-width, initial-scale=1.0';
+        document.head.appendChild(vp);
+    }
+</script>
 <style>
     :root {
         --bg-color: #ffffff;
@@ -17,7 +25,21 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     }
 
     html { scroll-behavior: smooth; }
-    body { background-color: var(--bg-color); }
+    body {
+        background-color: var(--bg-color);
+        overflow-x: clip;
+    }
+
+    .subpage-header,
+    .subpage-header *,
+    .credibility-bar-wrapper,
+    .credibility-bar-wrapper *,
+    #ed-guide,
+    #ed-guide *,
+    #ed-guide *::before,
+    #ed-guide *::after {
+        box-sizing: border-box;
+    }
 
     .nowrap { white-space: nowrap; }
 
@@ -29,6 +51,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         font-weight: 400;
         z-index: 1;
         white-space: nowrap;
+        max-width: 100%;
         padding: 2px 12px;
     }
     .marker-highlight::before {
@@ -50,6 +73,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     .subpage-header {
         text-align: center;
         padding: 70px 20px 32px 20px;
+        width: 100%;
         max-width: 1000px;
         margin: 0 auto;
     }
@@ -65,7 +89,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         flex-wrap: wrap;
     }
     .breadcrumbs a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
@@ -74,7 +98,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     .subpage-title {
         font-family: 'Lora', serif;
-        font-size: clamp(32px, 5vw, 46px);
+        font-size: clamp(30px, 5vw, 46px);
         color: var(--text-black);
         margin-bottom: 18px;
         line-height: 1.25;
@@ -92,6 +116,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     /* ===== CZARNY PASEK BEZPIECZEŃSTWA ===== */
     .credibility-bar-wrapper {
+        width: 100%;
         max-width: 880px;
         margin: 0 auto 56px auto;
         padding: 0 20px;
@@ -112,6 +137,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         display: flex;
         align-items: center;
         gap: 12px;
+        min-width: 0;
     }
     .cred-item i {
         font-size: 20px;
@@ -149,6 +175,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     /* ===== UKŁAD REDAKCYJNY: BOCZNY SPIS TREŚCI + KOLUMNA CZYTANIA ===== */
     #ed-guide.editorial-layout {
+        width: 100%;
         max-width: 1100px;
         margin: 0 auto 100px auto;
         padding: 0 24px;
@@ -161,6 +188,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     /* Boczny spis treści */
     #ed-guide .toc-sidebar {
+        min-width: 0;
+        max-width: 100%;
         position: sticky;
         top: 36px;
         padding-top: 4px;
@@ -191,7 +220,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         margin-left: -1px;
         border-left: 2px solid transparent;
         line-height: 1.4;
-        transition: color 0.2s ease, border-color 0.2s ease;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
     #ed-guide .toc-link.toc-sub {
         padding: 5px 0 5px 26px;
@@ -211,9 +240,12 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     /* Kolumna treści */
     #ed-guide .editorial-content {
         min-width: 0;
+        width: 100%;
+        max-width: 100%;
         font-family: 'Mulish', sans-serif;
         color: var(--text-gray);
         text-align: left;
+        overflow-wrap: break-word;
     }
 
     #ed-guide .anchor-target {
@@ -255,11 +287,12 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         height: 2px;
         background: var(--gradient-horizontal);
         border-radius: 2px;
+        flex-shrink: 0;
     }
 
     #ed-guide .ed-h2 {
         font-family: 'Lora', serif;
-        font-size: clamp(26px, 3.4vw, 34px);
+        font-size: clamp(24px, 3.4vw, 34px);
         font-weight: 600;
         color: var(--text-black);
         margin: 0 0 14px 0;
@@ -355,7 +388,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     }
     #ed-guide .step-row {
         display: grid;
-        grid-template-columns: 42px 1fr;
+        grid-template-columns: 42px minmax(0, 1fr);
         gap: 16px;
         padding: 28px 0;
         border-top: 1px solid var(--border-color);
@@ -368,6 +401,9 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         background: var(--gradient);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+    }
+    #ed-guide .step-body {
+        min-width: 0;
     }
     #ed-guide .step-body h3 {
         font-family: 'Lora', serif;
@@ -400,8 +436,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     #ed-guide .plain-check input[type="checkbox"] {
         appearance: none;
         -webkit-appearance: none;
-        width: 17px;
-        height: 17px;
+        width: 18px;
+        height: 18px;
         border: 1.5px solid #bbbbbb;
         border-radius: 4px;
         margin-top: 3px;
@@ -465,9 +501,12 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     /* ===== DWUKOLUMNOWE LISTY ZAKRESU ===== */
     #ed-guide .scope-cols {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 38px;
         margin-top: 28px;
+    }
+    #ed-guide .scope-col {
+        min-width: 0;
     }
     #ed-guide .scope-col h3 {
         font-family: 'Mulish', sans-serif;
@@ -542,6 +581,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         border-radius: 50%;
         background: var(--gradient);
         display: inline-block;
+        flex-shrink: 0;
     }
     #ed-guide .extra-service-block h3 {
         font-family: 'Lora', serif;
@@ -640,6 +680,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         font-size: 18px;
         font-weight: 400;
         color: var(--text-muted);
+        flex-shrink: 0;
     }
     #ed-guide .ed-details[open] summary::after {
         content: '−';
@@ -680,6 +721,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
     /* Lekka tabela typograficzna */
     #ed-guide .table-scroll {
+        width: 100%;
+        max-width: 100%;
         overflow-x: auto;
         margin-top: 20px;
     }
@@ -746,7 +789,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     }
     #ed-guide .word-rules li {
         display: grid;
-        grid-template-columns: 34px 1fr;
+        grid-template-columns: 34px minmax(0, 1fr);
         gap: 10px;
         padding: 22px 0;
         border-top: 1px solid var(--border-color);
@@ -833,7 +876,6 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-sizing: border-box;
         padding: 10px 18px;
         border-radius: 8px;
         border: 1px solid #d8d8d8;
@@ -854,7 +896,6 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-sizing: border-box;
         gap: 8px;
         padding: 10px 20px;
         border-radius: 8px;
@@ -887,7 +928,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     }
     #ed-guide .full-pack-cols {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 34px;
         margin-top: 28px;
         padding: 28px 0;
@@ -934,8 +975,11 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
     /* ===== ZASADY ORGANIZACYJNE ===== */
     #ed-guide .rules-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 28px 40px;
+    }
+    #ed-guide .rule-item {
+        min-width: 0;
     }
     #ed-guide .rule-item h3 {
         font-family: 'Lora', serif;
@@ -966,6 +1010,9 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         color: #ffffff;
         flex-shrink: 0;
     }
+    #ed-guide .upfront-card-body {
+        min-width: 0;
+    }
     #ed-guide .upfront-card-body h3 {
         font-family: 'Lora', serif;
         font-size: 21px;
@@ -984,61 +1031,107 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         font-weight: 800;
     }
 
-    /* ===== RESPONSYWNOŚĆ ===== */
+    /* ===== RESPONSYWNOŚĆ: TABLETY I WĘŻSZE EKRANY (<= 980PX) ===== */
     @media (max-width: 980px) {
         #ed-guide.editorial-layout {
-            grid-template-columns: 1fr;
+            display: block;
+            width: 100%;
             max-width: 780px;
-            gap: 36px;
+            padding: 0 20px;
+            margin: 0 auto 90px auto;
         }
         #ed-guide .toc-sidebar {
             position: sticky;
             top: 0;
             z-index: 900;
-            background: rgba(255, 255, 255, 0.96);
+            width: 100%;
+            max-width: 100%;
+            background: rgba(255, 255, 255, 0.97);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            margin: 0 -24px;
-            padding: 10px 24px;
+            margin: 0 0 32px 0;
+            padding: 10px 0;
             border-bottom: 1px solid var(--border-color);
         }
-        #ed-guide .toc-title { display: none; }
+        #ed-guide .toc-title {
+            display: none;
+        }
         #ed-guide .toc-list {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 8px;
+            width: 100%;
+            max-width: 100%;
             border-left: none;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             white-space: nowrap;
             scrollbar-width: none;
+            padding: 2px 0;
         }
-        #ed-guide .toc-list::-webkit-scrollbar { display: none; }
+        #ed-guide .toc-list::-webkit-scrollbar {
+            display: none;
+        }
+        #ed-guide .toc-list li {
+            flex: 0 0 auto;
+        }
         #ed-guide .toc-link,
         #ed-guide .toc-link.toc-sub {
-            padding: 6px 0;
+            padding: 7px 13px;
             margin-left: 0;
-            border-left: none;
-            border-bottom: 2px solid transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            background: var(--bg-subtle);
             font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-gray);
+            line-height: 1.25;
+            border-image: none;
         }
         #ed-guide .toc-link.is-active {
-            border-left: none;
-            border-bottom: 2px solid transparent;
-            border-image: var(--gradient-horizontal) 1;
+            background: var(--text-black);
+            border-color: var(--text-black);
+            color: #ffffff;
+            font-weight: 700;
+            border-image: none;
         }
         #ed-guide .anchor-target {
-            scroll-margin-top: 72px;
+            scroll-margin-top: 76px;
         }
     }
 
-    @media (max-width: 720px) {
-        .subpage-title { font-size: 30px; }
-        .credibility-bar-wrapper { margin-bottom: 32px; }
+    /* ===== RESPONSYWNOŚĆ: TELEFONY I WĄSKIE OKNA (<= 760PX) ===== */
+    @media (max-width: 760px) {
+        .subpage-header {
+            padding: 46px 16px 24px 16px;
+        }
+        .breadcrumbs {
+            font-size: 10px;
+            letter-spacing: 1.4px;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .subpage-title {
+            font-size: clamp(26px, 7.2vw, 32px);
+            line-height: 1.28;
+        }
+        .subpage-subtitle {
+            font-size: 15px;
+            line-height: 1.65;
+        }
+        .credibility-bar-wrapper {
+            padding: 0 16px;
+            margin-bottom: 28px;
+        }
         .credibility-bar {
             flex-direction: column;
             align-items: flex-start;
             gap: 14px;
-            padding: 18px 22px;
+            padding: 18px 20px;
+        }
+        .cred-item span {
+            white-space: normal;
+            line-height: 1.35;
         }
         #ed-guide .scope-cols,
         #ed-guide .full-pack-cols,
@@ -1053,19 +1146,146 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
         }
         #ed-guide .action-links {
             flex-wrap: wrap;
+            white-space: normal;
         }
         #ed-guide .full-pack-editorial {
             padding: 28px 22px;
         }
         #ed-guide .step-row {
-            grid-template-columns: 32px 1fr;
+            grid-template-columns: 32px minmax(0, 1fr);
             gap: 12px;
         }
         #ed-guide .upfront-gradient-card {
             flex-direction: column;
             align-items: flex-start;
-            padding: 28px 24px;
+            padding: 26px 22px;
             gap: 16px;
+        }
+        #ed-guide .upfront-gradient-card i {
+            font-size: 38px;
+        }
+    }
+
+    /* ===== TABELA ZAMIENIA SIĘ W CZYTELNE KARTY NA KOMÓRKACH (<= 640PX) ===== */
+    @media (max-width: 640px) {
+        #ed-guide .table-scroll {
+            overflow-x: visible;
+        }
+        #ed-guide .ed-table,
+        #ed-guide .ed-table tbody,
+        #ed-guide .ed-table tr,
+        #ed-guide .ed-table td {
+            display: block;
+            width: 100%;
+        }
+        #ed-guide .ed-table thead {
+            display: none;
+        }
+        #ed-guide .ed-table {
+            border-top: none;
+            border-bottom: none;
+        }
+        #ed-guide .ed-table tr {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+        #ed-guide .ed-table tr:last-child {
+            margin-bottom: 0;
+        }
+        #ed-guide .ed-table td,
+        #ed-guide .ed-table td:not(:first-child) {
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        #ed-guide .ed-table td.row-title {
+            width: 100%;
+            background: var(--bg-subtle);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 12px 16px;
+        }
+        #ed-guide .ed-table td[data-path]::before {
+            content: attr(data-path);
+            display: block;
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-purple);
+            margin-bottom: 5px;
+        }
+        #ed-guide .ed-table tr td:last-child {
+            border-bottom: none;
+        }
+    }
+
+    /* ===== PODŁUŻNE I BARDZO WĄSKIE EKRANY SMARTFONÓW (<= 480PX) ===== */
+    @media (max-width: 480px) {
+        #ed-guide.editorial-layout {
+            padding: 0 16px;
+            margin-bottom: 110px;
+        }
+        #ed-guide .ed-section {
+            padding: 36px 0;
+        }
+        #ed-guide .intro-lead-text p {
+            font-size: 15.8px;
+            line-height: 1.75;
+        }
+        #ed-guide .intro-story-block {
+            padding-left: 18px;
+        }
+        #ed-guide .intro-story-block h2 {
+            font-size: 20.5px;
+        }
+        #ed-guide .ed-lead {
+            font-size: 15px;
+            line-height: 1.72;
+        }
+        #ed-guide .step-row {
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 10px;
+            padding: 22px 0;
+        }
+        #ed-guide .step-num {
+            font-size: 18px;
+        }
+        #ed-guide .word-rules li {
+            grid-template-columns: 28px minmax(0, 1fr);
+            gap: 8px;
+            padding: 18px 0;
+        }
+        #ed-guide .ed-callout.is-highlighted {
+            padding: 18px 16px 18px 20px;
+        }
+        #ed-guide .dtp-samples {
+            padding-left: 0;
+        }
+        #ed-guide .action-links {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        #ed-guide .btn-outline,
+        #ed-guide .btn-gradient {
+            width: 100%;
+            white-space: normal;
+            text-align: center;
+            padding: 12px 18px;
+        }
+        #ed-guide .full-pack-editorial {
+            padding: 24px 16px;
+        }
+        #ed-guide .upfront-gradient-card {
+            padding: 22px 18px;
+        }
+        #ed-guide .upfront-card-body h3 {
+            font-size: 19px;
         }
     }
 </style>
@@ -1073,8 +1293,10 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 <!-- NAGŁÓWEK PODSTRONY -->
 <header class="subpage-header">
     <div class="breadcrumbs">
-        <a href="{{ '/' | relative_url }}">STRONA GŁÓWNA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
-        <a href="{{ '/oferta.html' | relative_url }}">OFERTA</a> &nbsp;<i class="las la-angle-right"></i>&nbsp;
+        <a href="{{ '/' | relative_url }}">STRONA GŁÓWNA</a>
+        <i class="las la-angle-right"></i>
+        <a href="{{ '/oferta.html' | relative_url }}">OFERTA</a>
+        <i class="las la-angle-right"></i>
         <span>ZASADY WSPÓŁPRACY I USŁUGI</span>
     </div>
     <h1 class="subpage-title">Jak wygląda <i class="marker-highlight">współpraca?</i></h1>
@@ -1408,18 +1630,18 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                         <tbody>
                             <tr>
                                 <td class="row-title">Objętość tekstu</td>
-                                <td>Do <span class="nowrap">160 000 zzs</span> (ok. <span class="nowrap">90 stron</span>) – opowiadania, krótsze e-booki, artykuły, miniporadniki.</td>
-                                <td>Powyżej <span class="nowrap">160 000 zzs</span> (pow. <span class="nowrap">90 stron</span>) – powieści, zbiory opowiadań, książki popularnonaukowe.</td>
+                                <td data-path="Ścieżka 1 • Do 4 arkuszy wydawniczych*">Do <span class="nowrap">160 000 zzs</span> (ok. <span class="nowrap">90 stron</span>) – opowiadania, krótsze e-booki, artykuły, miniporadniki.</td>
+                                <td data-path="Ścieżka 2 • Powyżej 4 arkuszy wydawniczych*">Powyżej <span class="nowrap">160 000 zzs</span> (pow. <span class="nowrap">90 stron</span>) – powieści, zbiory opowiadań, książki popularnonaukowe.</td>
                             </tr>
                             <tr>
                                 <td class="row-title">Co zawiera cena redakcji?</td>
-                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, indywidualny plik podsumowujący błędy, 1 zbiorczą rundę pytań oraz <strong>1 rewizję zmian w cenie</strong>.</td>
-                                <td>Redakcję językową w trybie <em>Śledzenie zmian</em>, <strong>rozbudowany plik podsumowujący błędy ze wskazówkami do bezpiecznego wdrażania poprawek</strong> oraz 1 zbiorczą rundę pytań (bez bezpłatnej rewizji).</td>
+                                <td data-path="Ścieżka 1 • Do 4 arkuszy wydawniczych*">Redakcję językową w trybie <em>Śledzenie zmian</em>, indywidualny plik podsumowujący błędy, 1 zbiorczą rundę pytań oraz <strong>1 rewizję zmian w cenie</strong>.</td>
+                                <td data-path="Ścieżka 2 • Powyżej 4 arkuszy wydawniczych*">Redakcję językową w trybie <em>Śledzenie zmian</em>, <strong>rozbudowany plik podsumowujący błędy ze wskazówkami do bezpiecznego wdrażania poprawek</strong> oraz 1 zbiorczą rundę pytań (bez bezpłatnej rewizji).</td>
                             </tr>
                             <tr>
                                 <td class="row-title">Co dzieje się po Twojej weryfikacji?</td>
-                                <td>Nie czytam tekstu ponownie w całości – <strong>porównuję pliki</strong> i weryfikuję miejsca zmienione przez Ciebie po mojej redakcji. Sprawdzam też fragmenty przepisane po swojemu <strong>na moją sugestię z komentarza</strong>.</td>
-                                <td>Docelowym kolejnym etapem jest pełna, osobno wyceniana <strong>korekta końcowa</strong>. Jeśli jednak chcesz sprawdzić wyłącznie zdania i fragmenty przepisane samodzielnie po redakcji, możesz dokupić <strong>korektę weryfikacyjną za <span class="nowrap">50% stawki</span> korekty</strong> (w porównaniu plików sprawdzam tylko zmienione lub wskazane miejsca, bez czytania całej książki).</td>
+                                <td data-path="Ścieżka 1 • Do 4 arkuszy wydawniczych*">Nie czytam tekstu ponownie w całości – <strong>porównuję pliki</strong> i weryfikuję miejsca zmienione przez Ciebie po mojej redakcji. Sprawdzam też fragmenty przepisane po swojemu <strong>na moją sugestię z komentarza</strong>.</td>
+                                <td data-path="Ścieżka 2 • Powyżej 4 arkuszy wydawniczych*">Docelowym kolejnym etapem jest pełna, osobno wyceniana <strong>korekta końcowa</strong>. Jeśli jednak chcesz sprawdzić wyłącznie zdania i fragmenty przepisane samodzielnie po redakcji, możesz dokupić <strong>korektę weryfikacyjną za <span class="nowrap">50% stawki</span> korekty</strong> (w porównaniu plików sprawdzam tylko zmienione lub wskazane miejsca, bez czytania całej książki).</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1664,6 +1886,7 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
 
 <script>
     (function () {
+        var tocList = document.querySelector('#ed-guide .toc-list');
         var links = Array.prototype.slice.call(document.querySelectorAll('#ed-guide .toc-link'));
         var targets = links
             .map(function (link) {
@@ -1673,6 +1896,8 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
             .filter(Boolean);
 
         if (!targets.length) return;
+
+        var lastActiveId = null;
 
         function updateActiveLink() {
             var triggerLine = window.scrollY + 150;
@@ -1685,10 +1910,21 @@ title: Zasady współpracy i szczegóły usług - Przewodnik
                 }
             }
 
-            links.forEach(function (link) {
-                var isMatch = link.getAttribute('href') === '#' + currentId;
-                link.classList.toggle('is-active', isMatch);
-            });
+            if (currentId !== lastActiveId) {
+                lastActiveId = currentId;
+                var activeEl = null;
+
+                links.forEach(function (link) {
+                    var isMatch = link.getAttribute('href') === '#' + currentId;
+                    link.classList.toggle('is-active', isMatch);
+                    if (isMatch) activeEl = link;
+                });
+
+                if (activeEl && tocList && window.innerWidth <= 980) {
+                    var targetLeft = activeEl.offsetLeft - (tocList.clientWidth / 2) + (activeEl.offsetWidth / 2);
+                    tocList.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                }
+            }
         }
 
         window.addEventListener('scroll', updateActiveLink, { passive: true });
